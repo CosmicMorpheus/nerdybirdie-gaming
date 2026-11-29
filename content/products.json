@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "note": "Permanent store product ids (founder, 29 Nov 2026). Never rename or reuse an id once it is registered in a store. Customer-facing names come from each guide's game.json, never from here. Reserved ids hold their slot for a future guide and must not be registered until a guide is assigned.",
+  "products": [
+    {
+      "id": "guide_unlock_001",
+      "status": "active",
+      "guideId": "gta-vi",
+      "grant": "guide:gta-vi",
+      "stores": { "google_play": "guide_unlock_001", "test": "guide_unlock_001" }
+    },
+    { "id": "guide_unlock_002", "status": "reserved" },
+    { "id": "guide_unlock_003", "status": "reserved" }
+  ]
+}

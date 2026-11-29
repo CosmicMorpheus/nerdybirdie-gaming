@@ -4,17 +4,21 @@ import type { AskResult } from '../lib/ask/engine';
 import { modeAllows } from '../lib/spoilers';
 import { ASK_SERVER } from '../config';
 import { useProgress } from './useProgress';
+import { useOwnership } from './useOwnership';
 import './ask.css';
 
 const NAME = 'ASK "COZMC"';
-interface Props { gameId: string; gameName: string; greeting: string; discord: string }
+/** paywall: set only for a premium guide in a paywall build. ASK then searches the free part, plus the paid part for owners. */
+interface Props { gameId: string; gameName: string; greeting: string; discord: string; paywall?: boolean }
 type Msg = { role: 'player'; text: string } | { role: 'ask'; result: AskResult; offline?: boolean };
 
 /**
  * ASK "COZMC": free guide assistant. Searches our published guide first (on the server, with approved corrections);
  * only the missing part goes to outside sources. If the server can't be reached it still answers from our guide.
  */
-export default function AskCozmc({ gameId, gameName, greeting, discord }: Props) {
+export default function AskCozmc({ gameId, gameName, greeting, discord, paywall }: Props) {
+  // Owners' paid entries come from the server; nobody else's ASK can see them (founder brief §14).
+  const own = useOwnership(gameId, !!paywall);
   const { progress } = useProgress();
   const mode = progress.prefs.spoilerMode;
   const [open, setOpen] = useState(false);
@@ -40,13 +44,15 @@ export default function AskCozmc({ gameId, gameName, greeting, discord }: Props)
   async function localAnswer(question: string, serverDown = false): Promise<AskResult> {
     index.current ??= fetch(`/data/${gameId}/ask-index.json`).then((r) => r.json());
     const idx = await index.current;
-    const g = answerFromGuide(question, idx.docs, mode);
+    const g = answerFromGuide(question, own.premium ? idx.docs.concat(own.premium.askDocs) : idx.docs, mode);
     return {
       status: g.coverage === 'answered' ? 'guide' : 'unanswered',
       guide: { coverage: g.coverage, text: g.text, actions: g.actions, spoilerGate: g.spoilerGate, confirms: g.confirms, title: g.top?.doc.title ?? null, sources: g.top?.doc.sources ?? [] },
       outside: null, outsideSpoilerHidden: false, recorded: null,
       notes: serverDown ? [`${NAME} couldn't reach its server, so this answer only uses our guide.`]
-        : g.coverage === 'answered' ? [] : ["We don't have a verified answer for that yet. Try different words, or browse the guide and map."],
+        : g.coverage === 'answered' ? [] : [paywall && own.state !== 'owned'
+          ? "We couldn't find that in the free part of the guide. It may be in the full guide; try different words, or browse the guide and map."
+          : "We don't have a verified answer for that yet. Try different words, or browse the guide and map."],
       community: g.coverage === 'answered' ? null : { label: 'Ask in the COZMC Discord', href: discord },
     };
   }
@@ -89,7 +95,7 @@ export default function AskCozmc({ gameId, gameName, greeting, discord }: Props)
         fetch(`/data/${gameId}/protected.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
         ASK_SERVER ? fetch('/api/guide-overrides?protected=1').then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : {})).catch(() => ({})) : Promise.resolve({}),
       ]);
-      setSecrets((s) => ({ ...s, ...base, ...extra }));
+      setSecrets((s) => ({ ...s, ...base, ...extra, ...(own.premium?.details ?? {}) }));
     }
     setRevealed((r) => new Set(r).add(id));
   }

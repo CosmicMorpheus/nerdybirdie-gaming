@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import CozmcInline from '../../../components/CozmcInline.astro';
 import Tracker from '../../../islands/Tracker';
-import { games, getGame, getPlatform, publicObjectives, sourcesFor } from '../../../lib/content/load';
+import { accessFor, games, getGame, getPlatform, publicObjectives, sourcesFor } from '../../../lib/content/load';
 
 export function getStaticPaths() {
   return games.map((g) => ({ params: { game: g.id } }));
@@ -14,6 +14,8 @@ const platforms = game.platforms.map((gp) => {
   return { id: p.id, label: p.label, shortLabel: p.shortLabel, objectiveNoun: p.objectiveNoun, family: p.family };
 });
 const objectiveSources = sourcesFor(game, [...new Set(objectives.flatMap((o) => o.sourceIds))]);
+const access = accessFor(game.id);
+const paywallProps = access.trackingNeedsOwnership ? { paywall: { unlockHref: `/games/${game.id}/unlock/`, guideTitle: game.shortTitle, tracking: true } } : {};
 const platformSources = sourcesFor(game, [...new Set(game.platforms.flatMap((p) => p.sourceIds))]);
 ---
 <Base gameId={game.id} title={`${game.shortTitle} achievements and trophies tracker`} current="achievements"
@@ -26,7 +28,7 @@ const platformSources = sourcesFor(game, [...new Set(game.platforms.flatMap((p) 
       <p class="muted">Tick them off as you go. Separate lists for each platform; hidden details stay hidden unless you choose otherwise.</p>
     </header>
 
-    <Tracker client:load gameId={game.id} gameShortTitle={game.shortTitle} platforms={platforms}
+    <Tracker client:load {...paywallProps} gameId={game.id} gameShortTitle={game.shortTitle} platforms={platforms}
       categories={game.categories} objectives={objectives} protectedUrl={`/data/${game.id}/protected.json`} />
 
     <section class="sources">

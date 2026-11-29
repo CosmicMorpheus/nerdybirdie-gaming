@@ -52,13 +52,23 @@ export const Game = z.strictObject({
   /** Featured on the home page. If no game is featured, every guide that isn't coming soon is shown. */
   featured: z.boolean().default(false),
   /**
-   * Who can use this guide. Founder decision A (27 Nov 2026): every guide is free. `premium` is reserved for a possible
-   * per-guide unlock (grant `guide:<id>` in src/lib/entitlements/model.ts) and is rejected by the validator until a
-   * server-side entitlement check exists and the founder approves paid guides (docs/MONETIZATION.md).
+   * Who can use this guide (founder, 29 Nov 2026: premium guides are sold per guide). Only takes effect in a paywall build
+   * (PUBLIC_PAYWALL=true, the test site for now); every other build shows the whole guide free, as before.
+   * - tier `premium` needs `grant: guide:<id>` and an active product in content/products.json.
+   * - freeSections: guide sections shown in full to everyone; every other section shows entry titles only.
+   * - map: kept separate from the guide grant so it can stay free (founder) or change later on its own.
+   * - tracking: `owners` = ticking and progress tracking need the guide; the achievement list itself stays visible.
+   * The real check happens on the server (netlify/functions/guide-content.mts); nothing in the browser is access control.
    */
   access: z
-    .strictObject({ tier: z.enum(['free', 'premium']), grant: z.string().regex(/^guide:[a-z0-9-]+$/).optional() })
-    .default({ tier: 'free' }),
+    .strictObject({
+      tier: z.enum(['free', 'premium']),
+      grant: z.string().regex(/^guide:[a-z0-9-]+$/).optional(),
+      freeSections: z.array(slug).default([]),
+      map: z.enum(['free', 'premium']).default('free'),
+      tracking: z.enum(['everyone', 'owners']).default('everyone'),
+    })
+    .default({ tier: 'free', freeSections: [], map: 'free', tracking: 'everyone' }),
   availability: z.strictObject({
     status: z.enum(['released', 'announced', 'unknown']),
     date: isoDate.nullable(),
@@ -212,7 +222,11 @@ export const Video = z.strictObject({
 export type Video = z.infer<typeof Video>;
 
 /** What the browser gets: spoiler details removed. */
-export type PublicEntry = Omit<Entry, 'details'> & { hasDetails: boolean };
+/**
+ * What the browser gets: spoiler details removed. `locked` entries (paid sections, paywall builds only) carry the title and
+ * labels but no summary, steps, facts, sources or map pins; owners load the rest from the server.
+ */
+export type PublicEntry = Omit<Entry, 'details'> & { hasDetails: boolean; locked?: boolean };
 
 /** A trusted YouTube creator the daily check follows (content/games/<game>/creators/youtube.json). */
 export const Creator = z.strictObject({

@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
 import { games } from '../../lib/content/load';
-import { COZMC, SITE_NAME } from '../../config';
+import { COZMC, PAYWALL, SITE_NAME } from '../../config';
 // The library lists every game in content/games/ (archived guides last). Adding a game = adding its folder; no page code changes.
 const ORDER = { available: 0, preview: 1, 'coming-soon': 2, archived: 3 } as const;
 const library = [...games].sort((a, b) => ORDER[a.guideStatus] - ORDER[b.guideStatus] || a.title.localeCompare(b.title));
 ---
-<Base title="Game guides" current="games" description={`Every game guide on ${SITE_NAME}: free, spoiler-safe walkthroughs, maps, checklists and trackers.`}>
+<Base title="Game guides" current="games" description={`Every game guide on ${SITE_NAME}: ${PAYWALL ? 'spoiler-safe walkthroughs, maps, checklists and trackers, with free previews' : 'free, spoiler-safe walkthroughs, maps, checklists and trackers'}.`}>
   <div class="wrap">
     <h1>Game guides</h1>
     <p class="lead muted">Pick a game to open its guide. Each guide has its own walkthroughs, checklists and trackers, and saves your progress separately.</p>

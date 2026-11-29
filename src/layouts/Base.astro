@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { INDEXABLE, SITE_NAME } from '../config';
-import { USING_FIXTURES, getGame, primaryGame } from '../lib/content/load';
+import { USING_FIXTURES, accessFor, getGame, primaryGame } from '../lib/content/load';
 import AskCozmc from '../islands/AskCozmc';
 import askConfig from '../../content/ask/config.json';
 import { COZMC } from '../config';
@@ -49,6 +49,6 @@ const robots = !INDEXABLE || noindex || USING_FIXTURES ? 'noindex, nofollow' : '
     <Header current={current} gameId={game.id} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer gameId={game.id} />
-    <AskCozmc client:load gameId={game.id} gameName={game.shortTitle} greeting={askConfig.greeting} discord={COZMC.gtaHelpChannel || COZMC.discord} />
+    <AskCozmc client:load {...(accessFor(game.id).locked ? { paywall: true } : {})} gameId={game.id} gameName={game.shortTitle} greeting={askConfig.greeting} discord={COZMC.gtaHelpChannel || COZMC.discord} />
   </body>
 </html>

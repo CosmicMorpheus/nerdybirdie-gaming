@@ -1,14 +1,14 @@
 ---
 import Prose from '../layouts/Prose.astro';
 import CozmcPanel from '../components/CozmcPanel.astro';
-import { BRAND, PARENT_SITE_URL } from '../config';
+import { BRAND, PARENT_SITE_URL, PAYWALL } from '../config';
 ---
 <Prose title="About" description="Who makes Nerdy Birdie Gaming Guides and how we check what we publish.">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset={BRAND.animatedLogo.large} type="image/webp" />
     <img src={BRAND.fullLogo} srcset={`${BRAND.fullLogo} 1x, ${BRAND.fullLogo2x} 2x`} alt="Nerdy Birdie logo: a teal bird in an orange cap, sunglasses and a starry cape, holding a card with a galaxy on its screen, in front of a planet, above the words Nerdy Birdie" width="200" height="200" class="logo" />
   </picture>
-  <p>Nerdy Birdie Gaming Guides makes free guides and trackers for players, starting with Grand Theft Auto VI. It's built to be checked on a phone
+  <p>Nerdy Birdie Gaming Guides makes {PAYWALL ? '' : 'free '}guides and trackers for players, starting with Grand Theft Auto VI. It's built to be checked on a phone
   next to the console: quick answers, no clutter, and no spoilers unless you ask for them.</p>
   {PARENT_SITE_URL && <p>It's a <a href={PARENT_SITE_URL}>NerdyBirdie LLC</a> project. Visit the main site at <a href={PARENT_SITE_URL}>nerdy-birdie.com</a>.</p>}
   <h2>How we check things</h2>
@@ -19,8 +19,15 @@ import { BRAND, PARENT_SITE_URL } from '../config';
     <li>We note when something has been tested in-game by us, on which platform.</li>
     <li>Spotted a mistake? See <a href="/corrections/">Corrections</a>. Where everything comes from is on <a href="/credits/">Credits</a>.</li>
   </ul>
+  {PAYWALL ? (<>
+  <h2>Free previews, one-time purchases</h2>
+  <p>Every guide has a free preview: all entry titles, the achievement list, the interactive map and some sections in full. The full guide is a
+  one-time purchase that belongs to your account, so it works on every device. No subscription, no ads, no wallet, and nothing to join. Browsing
+  needs no account.</p>
+  </>) : (<>
   <h2>Free, no sign-up</h2>
   <p>The guides and tracker are free. There's no account, no wallet, and nothing to join. Your progress stays on your device.</p>
+  </>)}
   <h2>Unofficial fan guide</h2>
   <p>Nerdy Birdie Gaming Guides is independent and unofficial. It is not affiliated with, endorsed or sponsored by Rockstar Games, Take-Two Interactive,
   Microsoft/Xbox or Sony Interactive Entertainment/PlayStation. Grand Theft Auto and all related names are trademarks of their owners and are

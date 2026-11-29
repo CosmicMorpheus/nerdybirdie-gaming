@@ -1,0 +1,59 @@
+---
+/**
+ * Product page for a paid guide (founder, 29 Nov 2026): what's free, what the purchase includes, where to buy. Built only for
+ * premium guides in paywall builds. Prices are never written here: Google Play shows the local price.
+ */
+import Base from '../../../layouts/Base.astro';
+import UnlockPanel from '../../../islands/UnlockPanel';
+import { accessFor, games, getGame, mapData, publicEntries, publicObjectives } from '../../../lib/content/load';
+
+export function getStaticPaths() { return games.filter((g) => accessFor(g.id).locked).map((g) => ({ params: { game: g.id } })); }
+const game = getGame(Astro.params.game!);
+const access = accessFor(game.id);
+const entries = publicEntries(game.id);
+const label = (id: string) => game.guideCategories.find((c) => c.id === id)?.label ?? id;
+const freeSections = access.freeSections.map(label);
+const paidBySection = game.guideCategories
+  .map((c) => ({ label: c.label, n: entries.filter((e) => e.category === c.id && e.locked).length }))
+  .filter((x) => x.n > 0);
+const paidTotal = paidBySection.reduce((a, b) => a + b.n, 0);
+const objectives = publicObjectives(game.id).length;
+const hasMap = mapData(game.id) !== null;
+---
+<Base gameId={game.id} title={`Get the full ${game.shortTitle} guide`} description={`What's free and what's included in the full ${game.title} guide.`} current="guides" noindex>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a> / <a href={`/games/${game.id}/`}>{game.shortTitle}</a> / <span aria-current="page">Full guide</span></nav>
+    <h1>The full {game.shortTitle} guide</h1>
+    <p class="lead muted">An independent, unofficial companion guide. One purchase, yours to keep, with updates while the guide is supported.</p>
+
+    <UnlockPanel client:load gameId={game.id} guideHref={`/games/${game.id}/guides/`} />
+
+    <section class="panel">
+      <h2>Included with the full guide</h2>
+      <ul>
+        <li><strong>Every guide entry in full</strong>: {paidTotal} more entries with steps, facts, sources and map links.</li>
+        <li><strong>Detailed walkthroughs and strategies</strong> across {paidBySection.map((s) => `${s.label} (${s.n})`).join(', ')}.</li>
+        <li><strong>Achievement and progress tracking</strong>: tick off achievements, trophies and entries, save favourites and add notes.</li>
+        <li><strong>Cloud-saved progress</strong> on your Nerdy Birdie account, so it follows you between devices.</li>
+        <li><strong>Future content updates</strong> to this guide while it's supported.</li>
+        <li><strong>The same account everywhere</strong>: the Android app and this website.</li>
+        <li><strong>Optional COZMC community access</strong>: guide-owner channels in the COZMC Discord, once they open. Never required.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Free for everyone</h2>
+      <ul>
+        <li>The guide catalog and every entry title, so you can see what's covered.</li>
+        {objectives > 0 && <li>The full achievement and trophy list ({objectives} items).</li>}
+        {freeSections.length > 0 && <li>The {freeSections.join(' and ')} sections in full.</li>}
+        {hasMap && <li>The interactive map.</li>}
+      </ul>
+      <p><a class="btn btn-quiet" href={`/games/${game.id}/guides/`}>Browse the free preview</a></p>
+    </section>
+
+    <p class="small muted">Not affiliated with or endorsed by the game's publisher. Purchases are handled by Google Play; we never see or store card details.
+      Refunds follow Google Play's refund policy. Questions? <a href="/library/">My Library</a> has purchase help.</p>
+  </div>
+</Base>
+<style> h1 { padding-top: 8px; } .narrow { max-width: 820px; display: grid; gap: 16px; } .lead { margin-top: -8px; } ul { padding-left: 20px; } li { margin: 6px 0; } </style>

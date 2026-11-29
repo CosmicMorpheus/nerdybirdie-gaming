@@ -236,3 +236,23 @@
 .ach-tip .hud-label { margin-right: 6px; color: var(--vc-sunset); }
 .ach-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 0; font-size: 14px; }
 .ach-links a { color: var(--vc-sunset); font-weight: 600; }
+
+/* Paid guides (paywall builds only): the visitor's ownership line and paid entries shown as previews. */
+.own-notice { margin: 0 0 14px; }
+.own-notice p { margin: 0; }
+.own-notice .own-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.tag.full { background: #12301e; color: var(--vc-pink); border: 1px solid currentColor; }
+.locked-entry .title { font-weight: 600; }
+.locked-entry .check { opacity: 0.45; }
+.library { display: grid; gap: 16px; }
+.library h2 { margin-top: 0; }
+.lib-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.lib-item h3 { margin: 0 0 6px; }
+.tag.own-owned { color: var(--vc-pink); border: 1px solid currentColor; }
+.tag.own-pending { color: var(--vc-sunset); border: 1px solid currentColor; }
+.tag.own-revoked { color: var(--vc-warn); border: 1px solid currentColor; }
+.test-accounts, .test-buy { border-style: dashed; }
+.ta-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.ta-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.test-buy { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--vc-line); }
+.test-buttons { display: flex; flex-wrap: wrap; gap: 8px; }

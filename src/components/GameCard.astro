@@ -4,7 +4,7 @@
  * guides) and the Games page. Every fact comes from the guide's own content, so the card can't drift from what's published.
  */
 import GameArt from './GameArt.astro';
-import { getPlatform, mapData, publicEntries, publicObjectives, updatesFor } from '../lib/content/load';
+import { accessFor, getPlatform, mapData, publicEntries, publicObjectives, updatesFor } from '../lib/content/load';
 import type { Game } from '../lib/content/schema';
 
 interface Props { game: Game; headingLevel?: 'h2' | 'h3'; quickLinks?: boolean }
@@ -23,6 +23,7 @@ const achievements = g.platforms
   .filter((x) => x.n > 0);
 const sections = new Set(entries.map((e) => e.category)).size;
 const hasMap = mapData(g.id) !== null;
+const locked = accessFor(g.id).locked;
 const base = `/games/${g.id}`;
 ---
 <article class="gcard">
@@ -32,7 +33,7 @@ const base = `/games/${g.id}`;
   </a>
   <p class="meta">
     <span class={`tag st-${g.guideStatus}`}>{STATUS[g.guideStatus]}</span>
-    {g.access.tier === 'free' && <span class="tag free">Free</span>}
+    {accessFor(g.id).locked ? <span class="tag free">Free preview</span> : <span class="tag free">Free</span>}
     <span class="muted small">{g.platforms.map((p) => getPlatform(p.platformId).shortLabel).join(' · ')}</span>
   </p>
   {g.guideStatus !== 'coming-soon' && (
@@ -46,6 +47,7 @@ const base = `/games/${g.id}`;
       <li><a href={`${base}/guides/`}>Guides</a></li>
       {hasMap && <li><a href={`${base}/map/`}>Map</a></li>}
       {objs.length > 0 && <li><a href={`${base}/achievements/`}>Achievements</a></li>}
+      {locked && <li><a href={`${base}/unlock/`}>Get the full guide</a></li>}
       <li><a href={`${base}/`}>Open guide →</a></li>
     </ul>
   )}

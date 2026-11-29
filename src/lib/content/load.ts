@@ -3,7 +3,8 @@ import { CreatorsFile, GameUpdates, Platform, type Creator, type GameUpdate, typ
 import { isPublishable, validateGameBundle, type GameBundle } from './validate';
 import { z } from 'zod';
 import { parseVideoUrl, type ParsedVideo } from '../video';
-import { SHOW_UNREVIEWED_MEDIA } from '../../config';
+import { PAYWALL, SHOW_UNREVIEWED_MEDIA } from '../../config';
+import { buildMapLinks, guideAccess, isSectionLocked, publicView, type GuideAccess, type MapLink as AccessMapLink } from './access';
 
 /** True only in the NBG_FIXTURES=1 test build, which uses content/fixtures instead of real content. */
 export const USING_FIXTURES: boolean = typeof __NBG_FIXTURES__ !== 'undefined' && __NBG_FIXTURES__;
@@ -115,7 +116,9 @@ export function protectedText(gameId: string): Record<string, { title: string; s
   const b = bundles.find((x) => x.game.id === gameId);
   const out: Record<string, { title: string; summary: string; steps?: string[] }> = {};
   for (const o of b?.objectives ?? []) if (o.protected && visible(o)) out[o.id] = o.protected;
-  for (const e of b?.entries ?? []) if (e.details && entryVisible(e)) out[e.id] = { title: e.title, summary: e.details.summary, steps: e.details.steps };
+  // Spoiler details of entries in paid sections are part of the premium payload (guide-content function), never this file.
+  const a = b ? accessFor(b.game.id) : null;
+  for (const e of b?.entries ?? []) if (e.details && entryVisible(e) && !(a && isSectionLocked(e.category, a))) out[e.id] = { title: e.title, summary: e.details.summary, steps: e.details.steps };
   for (const p of b?.map?.pins ?? []) if (p.exact && p.spoiler !== 'none' && p.note) out[p.id] = { title: p.name, summary: p.note };
   return out;
 }
@@ -125,10 +128,27 @@ function entryVisible(e: { status: string }): boolean {
   return e.status === 'published' || USING_FIXTURES;
 }
 
-/** Guide entries for the browser, in file order, with spoiler details removed. */
+/** Who can see what in this build (src/lib/content/access.ts). Unlocked for every guide unless this is a paywall build. */
+export function accessFor(gameId: string): GuideAccess {
+  return guideAccess(getGame(gameId), PAYWALL);
+}
+
+/**
+ * Guide entries for the browser, in file order, with spoiler details removed. In a paywall build, entries in a premium
+ * guide's paid sections are previews (title and labels only); owners get the rest from the guide-content function.
+ */
 export function publicEntries(gameId: string): PublicEntry[] {
   const b = bundles.find((x) => x.game.id === gameId);
-  return (b?.entries ?? []).filter(entryVisible).map(({ details, ...e }) => ({ ...e, hasDetails: details !== null }));
+  return publicView((b?.entries ?? []).filter(entryVisible), accessFor(gameId));
+}
+
+/**
+ * Source publishers and pages behind every published entry, paid or not, for the Credits page (which shows counts
+ * per publisher, never entry text). Credit is owed whether or not a section is paid.
+ */
+export function entrySourcePublishers(gameId: string): string[][] {
+  const b = bundles.find((x) => x.game.id === gameId);
+  return (b?.entries ?? []).filter(entryVisible).map((e) => e.sources.map((s) => s.publisher));
 }
 
 /** A video as the browser gets it: editor notes removed, provider id parsed, unreviewed flagged. */
@@ -193,30 +213,10 @@ export function creatorsFor(gameId: string): Creator[] {
 }
 
 /** A "Show on map" link for a guide entry. */
-export interface MapLink { href: string; label: string }
+export type MapLink = AccessMapLink;
 
-/**
- * Map links for guide entries, worked out at build time from each entry's mapPinIds:
- * up to 6 places get a link each (named, so players can tell them apart); more get one link that shows them all, labelled
- * with how many places are mapped (community data can be incomplete, so never "all").
- * A set that is exactly every pin of its categories uses the category filter (?c=); any other set uses ?show=.
- */
+/** "Show on map" links for guide entries, worked out at build time (rules in buildMapLinks, src/lib/content/access.ts). */
 export function entryMapLinks(gameId: string, entries: { id: string; mapPinIds: string[] }[]): Record<string, MapLink[]> {
   const m = mapData(gameId);
-  if (!m) return {};
-  const base = `/games/${gameId}/map/`;
-  const byId = new Map(m.pins.map((p) => [p.id, p]));
-  const out: Record<string, MapLink[]> = {};
-  for (const e of entries) {
-    const pins = e.mapPinIds.map((id) => byId.get(id)).filter((p): p is MapPin => !!p);
-    if (!pins.length) continue;
-    if (pins.length <= 6) {
-      out[e.id] = pins.map((p) => ({ href: `${base}?pin=${p.src}`, label: p.area && !p.name.includes(p.area) ? `${p.name} · ${p.area}` : p.name }));
-      continue;
-    }
-    const kinds = [...new Set(pins.map((p) => p.kind))];
-    const wholeKinds = m.pins.filter((p) => kinds.includes(p.kind)).length === pins.length;
-    out[e.id] = [{ href: wholeKinds ? `${base}?c=${kinds.join(',')}` : `${base}?show=${pins.map((p) => p.src).join(',')}`, label: `${pins.length} places on the map` }];
-  }
-  return out;
+  return m ? buildMapLinks(gameId, m.pins, entries) : {};
 }

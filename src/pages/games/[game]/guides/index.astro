@@ -3,11 +3,14 @@ import Base from '../../../../layouts/Base.astro';
 import CozmcInline from '../../../../components/CozmcInline.astro';
 import GuideBoard from '../../../../islands/GuideBoard';
 import EntryBrowser from '../../../../islands/EntryBrowser';
-import { games, getGame, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
+import { accessFor, games, getGame, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
 export function getStaticPaths() { return games.map((g) => ({ params: { game: g.id } })); }
 const game = getGame(Astro.params.game!);
 const entries = publicEntries(game.id);
 const categories = game.guideCategories.map((c) => ({ ...c, entryIds: entries.filter((e) => e.category === c.id).map((e) => e.id) }));
+const access = accessFor(game.id);
+// Only a premium guide in a paywall build gets these, so every other build renders exactly as before.
+const paywallProps = access.locked ? { paywall: { unlockHref: `/games/${game.id}/unlock/`, guideTitle: game.shortTitle, tracking: access.trackingNeedsOwnership } } : {};
 ---
 <Base gameId={game.id} title={`${game.shortTitle} guides`} current="guides" description={`Spoiler-safe ${game.title} guide entries you can check off. Every entry lists its sources and when they were checked.`}>
   <div class="wrap">
@@ -24,7 +27,7 @@ const categories = game.guideCategories.map((c) => ({ ...c, entryIds: entries.fi
     </p>
     <GuideBoard client:load gameId={game.id} base={`/games/${game.id}/guides/`} categories={categories} />
     <h2 class="browse-h">Search all guides</h2>
-    <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} />
+    <EntryBrowser client:load {...paywallProps} gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} />
     <div style="margin-top:32px"><CozmcInline text="Found something? Share it in the community." /></div>
   </div>
 </Base>

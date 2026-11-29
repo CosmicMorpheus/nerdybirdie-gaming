@@ -9,6 +9,8 @@ import { StorageNotice } from './StorageNotice';
 import { SaveStatus } from './SaveStatus';
 import { useProgress } from './useProgress';
 import './tracker.css';
+import { useOwnership } from './useOwnership';
+import { OwnershipNotice } from './OwnershipNotice';
 
 interface PlatformInfo { id: string; label: string; shortLabel: string; objectiveNoun: string; family: string }
 interface Props {
@@ -18,11 +20,15 @@ interface Props {
   categories: { id: string; label: string }[];
   objectives: PublicObjective[];
   protectedUrl: string;
+  /** Premium guide in a paywall build only: the list stays free, ticking, saving and notes need the guide (founder, 29 Nov 2026). */
+  paywall?: { unlockHref: string; guideTitle: string; tracking: boolean };
 }
 type Status = 'all' | 'todo' | 'done';
 type Protected = Record<string, { title: string; summary: string }>;
 
-export default function Tracker({ gameId, gameShortTitle, platforms, categories, objectives, protectedUrl }: Props) {
+export default function Tracker({ gameId, gameShortTitle, platforms, categories, objectives, protectedUrl, paywall }: Props) {
+  const own = useOwnership(gameId, !!paywall?.tracking);
+  const canTrack = !paywall?.tracking || own.state === 'owned';
   const state = useProgress();
   const { progress, update, remember, ready } = state;
   useEffect(() => { if (ready) remember((s) => setResume(s, { href: location.pathname, label: `${gameShortTitle} achievements & trophies`, at: new Date().toISOString() })); }, [ready]);
@@ -111,6 +117,7 @@ export default function Tracker({ gameId, gameShortTitle, platforms, categories,
 
   return (
     <div class="tracker">
+      {paywall?.tracking && <OwnershipNotice own={own} unlockHref={paywall.unlockHref} guideTitle={paywall.guideTitle} what="ticking, saved items, notes and progress tracking" />}
       <div class="controls">
         <fieldset class="seg-field">
           <legend>Platform</legend>
@@ -215,7 +222,7 @@ export default function Tracker({ gameId, gameShortTitle, platforms, categories,
               const inputId = `o-${o.id.replace(/[^a-z0-9]/g, '-')}`;
               return (
                 <li key={o.id} class={`row${done ? ' done' : ''}`}>
-                  <input id={inputId} class="check" type="checkbox" checked={done} disabled={!ready}
+                  <input id={inputId} class="check" type="checkbox" checked={done} disabled={!ready || !canTrack}
                     onChange={(e) => {
                       const on = (e.target as HTMLInputElement).checked;
                       update((s) => setCompleted(s, key, o.id, on));
@@ -252,6 +259,7 @@ export default function Tracker({ gameId, gameShortTitle, platforms, categories,
                         if (d) setRevealed((r) => new Set(r).add(o.id));
                       }}>Reveal<span class="sr-only"> details for {o.safeTitle}</span></button>
                     )}
+                    {canTrack && (<>
                     <button type="button" class="act" aria-pressed={saved}
                       onClick={() => update((s) => setBookmark(s, key, o.id, !saved))}>
                       {saved ? '★' : '☆'}<span class="sr-only"> Save {t.title}</span>
@@ -260,6 +268,7 @@ export default function Tracker({ gameId, gameShortTitle, platforms, categories,
                       onClick={() => setOpenNote(openNote === o.id ? null : o.id)}>
                       ✎<span class="sr-only"> Note for {t.title}</span>
                     </button>
+                    </>)}
                   </div>
                 </li>
               );

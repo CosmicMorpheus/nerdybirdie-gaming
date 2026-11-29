@@ -15,7 +15,7 @@ export interface PlayProductPurchase {
 
 export function fromPlayPurchase(token: string, storeProductId: string, r: PlayProductPurchase): VerifiedPurchase {
   const state: PurchaseState = r.purchaseState === 0 ? 'purchased' : r.purchaseState === 2 ? 'pending' : 'canceled';
-  // A consumed purchase is not a permanent unlock (we never consume Pro); treat it as revoked rather than owned.
+  // A consumed purchase is not a permanent unlock (we never consume a guide unlock); treat it as revoked rather than owned.
   const finalState: PurchaseState = state === 'purchased' && r.consumptionState === 1 ? 'revoked' : state;
   return { store: 'google_play', token, storeProductId: r.productId ?? storeProductId, orderId: r.orderId ?? null, state: finalState, acknowledged: r.acknowledgementState === 1 };
 }

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { parseVideoUrl } from '../video';
+import { productForGuide } from '../entitlements/model';
 import { Entry, Game, Objective, Platform, Video, type Entry as EntryT, type Objective as Obj, type Video as VideoT } from './schema';
 
 export interface GameBundle {
@@ -37,9 +38,7 @@ export function validateGameBundle(
   const objectives = os.data;
   const entries = gs.data;
   const videos = vs.data;
-  // Paid guides need a server-side entitlement check and founder approval first; a client-side flag is never access control.
-  if (game.access.tier !== 'free')
-    problems.push(`game ${game.id}: access tier "${game.access.tier}" is not allowed yet (every guide is free; see docs/MONETIZATION.md)`);
+  problems.push(...accessProblems(game));
   const platformIds = new Set(platforms.map((p) => p.id));
   const gamePlatforms = new Set(game.platforms.map((p) => p.platformId));
   const sourceIds = new Set<string>();
@@ -119,4 +118,29 @@ export function validateGameBundle(
 
   if (problems.length) throw new Error(`Content problems in ${game.id}:\n` + problems.join('\n'));
   return { game, objectives, entries, videos };
+}
+
+/**
+ * Paid-guide settings that would sell something we can't deliver, or lock something the founder kept free, fail the build.
+ * Premium content is only ever released by the server after an ownership check; these rules keep the config honest.
+ */
+export function accessProblems(game: Game): string[] {
+  const a = game.access;
+  const out: string[] = [];
+  const at = `game ${game.id}: access`;
+  const sections = new Set(game.guideCategories.map((c) => c.id));
+  for (const s of a.freeSections) if (!sections.has(s)) out.push(`${at}: free section "${s}" is not a guide section`);
+  // Founder, 29 Nov 2026: the map stays free until its data's commercial rights are confirmed.
+  if (a.map !== 'free') out.push(`${at}: a paid map is not approved (the map stays free until its data rights are confirmed)`);
+  if (a.tier === 'free') {
+    if (a.grant) out.push(`${at}: a free guide has no grant`);
+    if (a.tracking !== 'everyone') out.push(`${at}: a free guide can't limit tracking to owners`);
+    return out;
+  }
+  if (a.grant !== `guide:${game.id}`) out.push(`${at}: a premium guide needs grant "guide:${game.id}"`);
+  const product = productForGuide(game.id);
+  if (!product) out.push(`${at}: a premium guide needs an active product in content/products.json`);
+  else if (!product.grants.includes(`guide:${game.id}`)) out.push(`${at}: product ${product.id} doesn't grant guide:${game.id}`);
+  if (a.freeSections.length === sections.size) out.push(`${at}: every section is free, so nothing is premium`);
+  return out;
 }

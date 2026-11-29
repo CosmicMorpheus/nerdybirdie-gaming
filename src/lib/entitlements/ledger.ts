@@ -1,4 +1,4 @@
-import type { AuditEntry, EntitlementStatus, Grant, PurchaseRecord, PurchaseState, Repo, Store, VerifiedPurchase } from './model';
+import type { AuditEntry, EntitlementSource, EntitlementStatus, Grant, PurchaseRecord, PurchaseState, Repo, Store, VerifiedPurchase } from './model';
 import { PRODUCTS, productForStoreId } from './model';
 
 export type RecordResult =
@@ -58,14 +58,22 @@ export async function grantManually(repo: Repo, adminId: string, userId: string,
   await audit(repo, { at, actor: adminId, action: 'grant.added', target: `${userId}:${grant}`, detail: reason.trim() });
 }
 
-/** The one question the server asks before returning anything Pro-only. */
+/** The one question the server asks before returning anything a customer has to own. */
 export async function statusFor(repo: Repo, userId: string, grant: Grant): Promise<EntitlementStatus> {
   if ((await repo.grantsFor(userId)).some((g) => g.active && g.grant === grant)) return 'owned';
   const productIds = new Set(PRODUCTS.filter((p) => p.grants.includes(grant)).map((p) => p.id));
   const mine = (await repo.purchasesFor(userId)).filter((p) => productIds.has(p.productId));
   if (mine.some((p) => UNLOCKS.has(p.state))) return 'owned';
   if (mine.some((p) => p.state === 'pending')) return 'pending';
+  if (mine.some((p) => isFinal(p.state))) return 'revoked';
   return 'none';
+}
+
+/** Status plus how it was obtained, for My Library and the admin view. A manual grant is never shown as a purchase. */
+export async function ownership(repo: Repo, userId: string, grant: Grant): Promise<{ status: EntitlementStatus; via: EntitlementSource | null }> {
+  if ((await repo.grantsFor(userId)).some((g) => g.active && g.grant === grant)) return { status: 'owned', via: 'grant' };
+  const status = await statusFor(repo, userId, grant);
+  return { status, via: status === 'none' ? null : 'purchase' };
 }
 
 export const hasAccess = async (repo: Repo, userId: string, grant: Grant) => (await statusFor(repo, userId, grant)) === 'owned';
@@ -75,5 +83,5 @@ export const needsAcknowledgement = (p: PurchaseRecord) => p.state === 'purchase
 
 const isFinal = (s: PurchaseState) => s === 'refunded' || s === 'revoked';
 /** Audit entries never hold the full token. */
-const tokenRef = (store: Store, token: string) => `${store}:…${token.slice(-8)}`;
+export const tokenRef = (store: Store, token: string) => `${store}:…${token.slice(-8)}`;
 const audit = (repo: Repo, e: AuditEntry) => repo.audit(e);

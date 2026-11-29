@@ -7,7 +7,11 @@
   "guideStatus": "available",
   "featured": true,
   "access": {
-    "tier": "free"
+    "tier": "premium",
+    "grant": "guide:gta-vi",
+    "freeSections": ["tips", "settings"],
+    "map": "free",
+    "tracking": "owners"
   },
   "availability": {
     "status": "released",

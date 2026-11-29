@@ -1,5 +1,5 @@
 ---
-import { BRAND, COZMC, PARENT_SITE_URL, SITE_NAME } from '../config';
+import { BRAND, COZMC, PARENT_SITE_URL, PAYWALL, SITE_NAME } from '../config';
 import { mapData, publicObjectives } from '../lib/content/load';
 interface Props { current?: string; gameId: string }
 const { current, gameId } = Astro.props;
@@ -12,6 +12,8 @@ const nav = [
   // Shown once a verified achievement list exists (the page itself stays reachable from the game page).
   ...(publicObjectives(gameId).length ? [{ href: `${g}/achievements/`, label: 'Achievements', key: 'achievements' }] : []),
   { href: '/progress/', label: 'My Progress', key: 'progress' },
+  // Paid guides (paywall builds only): the customer's purchased guides and account.
+  ...(PAYWALL ? [{ href: '/library/', label: 'My Library', key: 'library' }] : []),
   { href: '/updates/', label: 'Updates', key: 'updates' },
 ];
 ---

@@ -1,5 +1,6 @@
--- Optional Pro unlock (founder decision A, 27 Nov 2026). The guides stay free; this records verified store purchases and
--- manual grants, so a Pro owner keeps access on every device. NOT applied anywhere yet: run it in the staging project first.
+-- Guide purchases (founder, 29 Nov 2026: per-guide purchases; replaces the 27 Nov Pro unlock before this was ever applied).
+-- Records verified store purchases and manual grants, so an owner keeps access on every device.
+-- NOT applied anywhere yet: run it in the staging project first.
 --
 -- Rules enforced HERE, not in the app:
 --   * Customers can read only their own purchases and grants. They can never write them.
@@ -26,7 +27,7 @@ create index if not exists purchases_unacknowledged_idx on public.purchases (sta
 create table if not exists public.grants (
   id          bigint generated always as identity primary key,
   user_id     uuid not null references auth.users (id) on delete cascade,
-  grant_key   text not null check (grant_key ~ '^(pro|guide:[a-z0-9-]+)$'),
+  grant_key   text not null check (grant_key ~ '^(guide|map):[a-z0-9-]+$'),
   granted_by  uuid not null references auth.users (id),
   reason      text not null check (length(trim(reason)) > 0),
   active      boolean not null default true,
