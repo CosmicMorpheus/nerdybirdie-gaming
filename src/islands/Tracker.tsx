@@ -117,7 +117,7 @@ export default function Tracker({ gameId, gameShortTitle, platforms, categories,
 
   return (
     <div class="tracker">
-      {paywall?.tracking && <OwnershipNotice own={own} unlockHref={paywall.unlockHref} guideTitle={paywall.guideTitle} what="ticking, saved items, notes and progress tracking" />}
+      {paywall?.tracking && <OwnershipNotice own={own} unlockHref={paywall.unlockHref} guideTitle={paywall.guideTitle} what="tick off achievements, save favourites, add notes and track your progress" />}
       <div class="controls">
         <fieldset class="seg-field">
           <legend>Platform</legend>
