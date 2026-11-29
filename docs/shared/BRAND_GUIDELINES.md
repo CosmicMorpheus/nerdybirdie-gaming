@@ -14,6 +14,7 @@ Last updated: 27 November 2026 (Gaming Guides repo). Detailed visual tokens for 
 ## Logo rules
 
 - Masters live unedited in `assets/brand/supplied-<date>/`. Only web-sized copies are made; never recolour, redesign or distort.
+- Current Nerdy Birdie logo (founder, 29 Nov 2026): `assets/brand/supplied-2026-11-29/nerdy-birdie-logo.png`, plus the animated card-galaxy version (`nerdy-birdie-card-galaxy.gif`). The animated logo is used where the logo is large (footer, About) and never for viewers who ask for reduced motion; small sizes (header, favicon, app icons) stay still.
 - Small sizes use the founder-approved crop of the bird (no wordmark); the full logo appears where there's room (footer, About).
 - All logo paths are in `src/config.ts` → `BRAND`.
 

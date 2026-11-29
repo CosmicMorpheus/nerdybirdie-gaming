@@ -324,3 +324,19 @@ test('guide entries link to their map places: one named link per place, or one l
   const set = delights.getByRole('link', { name: /Show \d+ places on the map/ });
   await expect(set).toHaveAttribute('href', /\/games\/gta-vi\/map\/\?show=card-delights-/);
 });
+
+test('logo: animated card-galaxy version in the footer and on About, still logo when reduced motion is on', async ({ browser }) => {
+  for (const [motion, expected] of [['no-preference', /nerdy-birdie-logo-animated-(192|400)\.webp$/], ['reduce', /nerdy-birdie-logo-(192|384|512|1024)\.webp$/]] as const) {
+    const ctx = await browser.newContext({ reducedMotion: motion });
+    const page = await ctx.newPage();
+    await page.goto(REAL + '/about/');
+    const about = page.locator('main img.logo');
+    await expect(about).toHaveJSProperty('complete', true);
+    expect(await about.evaluate((i: HTMLImageElement) => i.currentSrc)).toMatch(expected);
+    const foot = page.locator('footer img.nb-logo');
+    await foot.scrollIntoViewIfNeeded();
+    await expect(foot).toHaveJSProperty('complete', true);
+    expect(await foot.evaluate((i: HTMLImageElement) => i.currentSrc)).toMatch(expected);
+    await ctx.close();
+  }
+});

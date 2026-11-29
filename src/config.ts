@@ -28,7 +28,8 @@ export const INDEXABLE = import.meta.env.PUBLIC_INDEXABLE === 'true';
 
 /**
  * Brand images. Masters supplied by the founder live in assets/brand/supplied-<date>/ (never edited); these are web-sized
- * copies. Nerdy Birdie logo updated 2026-11-25 (assets/brand/supplied-2026-11-25/nerdy-birdie-logo.webp).
+ * copies. Nerdy Birdie logo updated 2026-11-29 (assets/brand/supplied-2026-11-29/nerdy-birdie-logo.png; animated card-galaxy
+ * version: nerdy-birdie-card-galaxy.gif). Earlier masters stay in their dated folders.
  * To swap one, replace the file at the same path or point the setting at a new file.
  */
 export const BRAND = {
@@ -39,6 +40,9 @@ export const BRAND = {
   /** Large full logo for the About page. */
   fullLogo: '/brand/nerdy-birdie-logo-512.webp',
   fullLogo2x: '/brand/nerdy-birdie-logo-1024.webp',
+  /** Animated logo (only the galaxy on the bird's card moves), for places the logo is shown large: footer (96px) and About (200px).
+   * Served only to viewers who haven't asked for reduced motion; everyone else gets the still logo above. */
+  animatedLogo: { small: '/brand/nerdy-birdie-logo-animated-192.webp', large: '/brand/nerdy-birdie-logo-animated-400.webp' },
   /** COZMC wordmark (912×241 master), shown 28–36px tall. */
   cozmcWordmark: { src: '/brand/cozmc/cozmc-wordmark-36.webp', src2x: '/brand/cozmc/cozmc-wordmark-72.webp', ratio: 912 / 241 },
   /** COZMC mascots (128px masters), shown at 64px. */

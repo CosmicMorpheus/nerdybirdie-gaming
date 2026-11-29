@@ -8,7 +8,10 @@ const g = `/games/${Astro.props.gameId}`;
   <div class="wrap">
     <div class="cols">
       <div class="brand">
-        <img src={BRAND.logo.src} srcset={`${BRAND.logo.src} 1x, ${BRAND.logo.src2x} 2x`} alt="Nerdy Birdie logo" width="96" height="96" loading="lazy" decoding="async" />
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" srcset={BRAND.animatedLogo.small} type="image/webp" />
+          <img class="nb-logo" src={BRAND.logo.src} srcset={`${BRAND.logo.src} 1x, ${BRAND.logo.src2x} 2x`} alt="Nerdy Birdie logo" width="96" height="96" loading="lazy" decoding="async" />
+        </picture>
         <p class="muted small">Free, spoiler-safe guides and trackers for players. {PARENT_SITE_URL ? <>A <a href={PARENT_SITE_URL}>NerdyBirdie LLC</a> site.</> : null}</p>
         <div class="bbb">
           <span class="sr-only">Brick by Brick, WE Build.</span>
@@ -42,7 +45,7 @@ const g = `/games/${Astro.props.gameId}`;
 <style>
   .ftr { border-top: 1px solid var(--vc-line); margin-top: 72px; padding: 40px 0 56px; background: var(--nb-black); }
   .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
-  .brand img:first-child { width: 96px; height: 96px; border-radius: 14px; }
+  .brand .nb-logo { display: block; width: 96px; height: 96px; border-radius: 14px; }
   .brand .bbb { width: min(340px, 100%); margin-top: 14px; }
   .bbb-anim, .bbb-still { display: block; width: 100%; height: auto; }
   .bbb-still { display: none; }

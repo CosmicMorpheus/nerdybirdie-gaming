@@ -129,13 +129,15 @@ IDs are permanent (`gta-vi:xbox:...`); never rename one, or players lose that ti
 ## Brand kit (logos)
 
 All logo paths are in `src/config.ts` under `BRAND`. Masters are kept unedited in `assets/brand/supplied-<date>/`; the current Nerdy Birdie logo
-is `assets/brand/supplied-2026-11-25/nerdy-birdie-logo.webp` (1254×1254). Web copies are made from it:
+is `assets/brand/supplied-2026-11-29/nerdy-birdie-logo.png` (1254×1254), with an animated version `nerdy-birdie-card-galaxy.gif`
+(only the galaxy on the bird's card moves; 60 frames, 3-second loop). Web copies are made from them:
 
 | File | Where it shows | Made from |
 |---|---|---|
 | `public/brand/nerdy-birdie-mark-96.webp`, `-192.webp` | Header mark (40px) | The bird, cropped above the wordmark so it stays legible small |
 | `public/brand/nerdy-birdie-logo-192.webp`, `-384.webp` | Footer (96px) | Full logo |
 | `public/brand/nerdy-birdie-logo-512.webp`, `-1024.webp` | About page (200px) | Full logo |
+| `public/brand/nerdy-birdie-logo-animated-192.webp`, `-400.webp` | Footer and About, for viewers who haven't turned on reduced motion | Animated card-galaxy GIF, as small animated WebP (20 KB / 55 KB) |
 | `public/favicon-32.png` | Browser tab | The bird's head |
 | `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png` | Phone home screen, installed app | Full logo |
 | `public/brand/brick-by-brick.mp4`, `public/brand/brick-by-brick.webp`, `-680.webp` (poster/still at display size) | Footer banner | Looping video made from the founder's animated GIF (master in assets/brand/supplied-2026-11-25/); the still image is used with reduced motion |
