@@ -1,5 +1,7 @@
 # Optional Pro unlock (Android)
 
+> **Superseded 29 Nov 2026:** the founder replaced decision A with per-guide purchases. See `docs/COMMERCIAL_FOUNDATION_M1.md`. Kept for history.
+
 **Founder decision A (27 Nov 2026):** the website and every guide stay free for everyone. Money comes from an optional, one-time **Pro** purchase
 in the Android app. Pro belongs to the account, so it also works in the browser and on a new phone after signing in. No subscriptions, no ads,
 no crypto, nothing Discord-gated.

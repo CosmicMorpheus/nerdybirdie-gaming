@@ -1,5 +1,7 @@
 # Commercial platform: Milestone 1 audit and plan
 
+> **29 Nov 2026:** the founder chose the per-guide paywall (option 2). The updated report is `docs/COMMERCIAL_FOUNDATION_M1.md`; sections it points back to here still apply.
+
 27 November 2026. Response to the "Master Development README — Commercial Platform Foundation" brief (from GPT, supplied by the founder).
 This is the Milestone 1 report the brief asks for. Nothing commercial has been built: no accounts, payments, paywall or Android work.
 Prices and policies below were checked by web search on this date; confirm them on the official pages before acting.

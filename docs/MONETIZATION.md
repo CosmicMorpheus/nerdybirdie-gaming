@@ -1,5 +1,7 @@
 # Monetization architecture and platform billing
 
+> **Updated direction 29 Nov 2026:** per-guide purchases replace the optional Pro unlock (decision A). Platform billing notes below still apply; the architecture is in `docs/COMMERCIAL_FOUNDATION_M1.md`.
+
 27 November 2026. Covers §6 of the founder's ecosystem brief. **Nothing here is switched on.** No payments, paywall or live sign-in exist.
 
 ## 1. Where things stand
