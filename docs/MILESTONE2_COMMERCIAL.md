@@ -1,5 +1,7 @@
 # Milestone 2: commercial foundation (test site)
 
+**Status: approved by the founder, 30 Nov 2026, after hands-on acceptance testing (no defects).**
+
 29 November 2026. Built on branch `claude/nifty-goldberg-mbaaze` from the founder's decisions of 29 Nov (per-guide purchases, free preview,
 map free, `guide_unlock_001`, Google Play first, Discord prepared, test accounts) and the Nerdy Birdie / COZMC payment separation.
 **Production was not touched.** Nothing was bought.

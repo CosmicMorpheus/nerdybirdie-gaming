@@ -131,5 +131,5 @@ Checked by Claude on the local test site before handing over (30 Nov 2026): G1�
 | Phone tested on (device, browser) | |
 | Desktop tested on (browser) | |
 | Defects found (number, where) | None reported (founder, 30 Nov 2026: "everything tested well") |
-| Milestone 2 approved? | ☐ Yes ☐ Yes, with fixes listed ☐ No |
+| Milestone 2 approved? | ☑ Yes (founder, 30 Nov 2026: "Approved, Milestone 2") |
 | Date and initials | 30 Nov 2026: testing passed, as reported by the founder in chat |
