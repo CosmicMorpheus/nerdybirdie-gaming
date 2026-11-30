@@ -20,7 +20,7 @@ staging project exists.** Nothing here touches the live site: account pages and 
 - **Kept, detached:** purchase records (guide, store, date, status) with the account link set to empty and the deletion time stamped,
   for accounting, tax and fraud prevention. **The retention period must be set by the founder and lawyer** and stated in the Privacy Policy.
 - **Restoring later:** a detached Google Play purchase re-verified by Google attaches to the customer's new account, so nobody pays twice
-  (founder decision pending, see `docs/DECISIONS.md`).
+  (founder approved, 30 Nov 2026).
 - A sign-in token issued before deletion stays valid until it expires (Supabase can't revoke it), but it unlocks nothing: ownership is
   looked up by account, and nothing belongs to the deleted account any more. Tested.
 
