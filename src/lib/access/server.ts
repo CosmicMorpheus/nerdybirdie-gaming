@@ -12,6 +12,7 @@ import { productForGuide, type EntitlementSource, type EntitlementStatus, type G
 import { testVerifier } from '../entitlements/stores';
 import { planDiscordRoles, type DiscordRoleMap } from '../discord/roles';
 import type { Identity } from './test-auth';
+import type { AccountStore } from './supabase';
 
 export interface GuideInfo { id: string; title: string; grant: Grant; productId: string; freeSections: readonly string[] }
 
@@ -24,6 +25,8 @@ export interface ServerDeps {
   premium(gameId: string): PremiumPayload | null;
   /** Discord role ids per guide, once the founder sets them up. Empty = roles not configured (nothing is assigned). */
   discordRoles?: DiscordRoleMap;
+  /** Account deletion. Present only where real accounts exist (Supabase); absent on the test site's persona accounts. */
+  accounts?: AccountStore;
 }
 
 /** The premium guides this caller owns (empty when signed out). */
@@ -131,4 +134,27 @@ export async function handleAdminCustomer(req: Request, deps: ServerDeps): Promi
   }));
   const grants = (await deps.repo.grantsFor(userId)).map((g) => ({ grant: g.grant, grantedBy: g.grantedBy, reason: g.reason, active: g.active, createdAt: g.createdAt }));
   return json({ user: userId, purchases, grants });
+}
+
+/**
+ * POST /api/account/delete { confirm: "DELETE" }: delete the caller's own account (Google Play requires deletion both in the
+ * app and on the web). Only ever the signed-in caller's account; an administrator can't delete someone else's here.
+ * Logged without the email. Purchase records are kept, detached, for accounting and fraud prevention (see supabase.ts).
+ */
+export async function handleAccountDelete(req: Request, deps: ServerDeps): Promise<Response> {
+  if (req.method !== 'POST') return fail(405, 'method-not-allowed');
+  if (!deps.accounts) return fail(503, 'accounts-not-available');
+  const who = await deps.identify(req);
+  if (!who) return fail(401, 'sign-in-required');
+  let body: { confirm?: unknown };
+  try { body = await req.json(); } catch { return fail(400, 'bad-json'); }
+  if (body.confirm !== 'DELETE') return fail(400, 'confirmation-required');
+  await deps.repo.audit({ at: new Date().toISOString(), actor: who.userId, action: 'account.delete-requested', target: who.userId });
+  try {
+    await deps.accounts.deleteAccount(who.userId);
+  } catch {
+    return fail(502, 'delete-failed');
+  }
+  await deps.repo.audit({ at: new Date().toISOString(), actor: 'system', action: 'account.deleted', target: who.userId });
+  return json({ deleted: true });
 }

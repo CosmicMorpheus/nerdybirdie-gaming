@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { ANDROID_APP_URL, TEST_ACCOUNTS } from '../config';
+import { ANDROID_APP_URL, TEST_ACCOUNTS, TEST_PURCHASES } from '../config';
 import { testPurchase } from '../lib/access/client';
 import { refreshOwnership, useOwnership } from './useOwnership';
 import './tracker.css';
@@ -35,7 +35,7 @@ export default function UnlockPanel({ gameId, guideHref }: Props) {
         </>
       )}
       {own.state === 'revoked' && <p class="notice error">Your earlier purchase was refunded or revoked.</p>}
-      {TEST_ACCOUNTS && own.state !== 'signed-out' && own.state !== 'loading' && (
+      {TEST_PURCHASES && own.state !== 'signed-out' && own.state !== 'loading' && (
         <div class="test-buy">
           <p class="hud-label">Test site only: simulated Google Play outcomes</p>
           <p class="test-buttons">
@@ -47,7 +47,7 @@ export default function UnlockPanel({ gameId, guideHref }: Props) {
           {msg && <p class="small" role="status">{msg}</p>}
         </div>
       )}
-      {TEST_ACCOUNTS && own.state === 'signed-out' && <p class="small muted">Test site: <a href="/library/">pick a test account</a> to try a simulated purchase.</p>}
+      {TEST_PURCHASES && own.state === 'signed-out' && <p class="small muted">Test site: <a href="/library/">{TEST_ACCOUNTS ? 'pick a test account' : 'sign in'}</a> to try a simulated purchase.</p>}
     </section>
   );
 }

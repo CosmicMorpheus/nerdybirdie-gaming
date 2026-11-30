@@ -1,3 +1,5 @@
+import { ACCOUNTS_ENABLED } from './lib/account/config';
+
 /**
  * Site settings: the one file to edit for links and names.
  * Never put a link here that hasn't been checked. An empty string means "not configured" and the
@@ -40,7 +42,16 @@ export const PAYWALL = import.meta.env.PUBLIC_PAYWALL === 'true';
  * Test accounts on the test site (Milestone 2): a persona picker instead of real sign-in, until the Supabase project exists.
  * The server side refuses outright off staging (src/lib/access/test-auth.ts); this flag only shows the picker.
  */
-export const TEST_ACCOUNTS = STAGING && import.meta.env.PUBLIC_TEST_ACCOUNTS === 'true';
+export const TEST_ACCOUNTS = STAGING && import.meta.env.PUBLIC_TEST_ACCOUNTS === 'true' && !ACCOUNTS_ENABLED;
+
+/**
+ * Simulated purchase buttons (test site only): with the test personas, or with real test accounts once Supabase is on
+ * (PUBLIC_TEST_STORE=true). The server refuses them on production hosts either way.
+ */
+export const TEST_PURCHASES = STAGING && (TEST_ACCOUNTS || import.meta.env.PUBLIC_TEST_STORE === 'true');
+
+/** "Continue with Google" on the sign-in form. Off until the Google provider is configured in Supabase (PUBLIC_GOOGLE_SIGNIN=true). */
+export const GOOGLE_SIGNIN = ACCOUNTS_ENABLED && import.meta.env.PUBLIC_GOOGLE_SIGNIN === 'true';
 
 /** Google Play listing for the Android app. Empty until the app is published; the button stays hidden until then. */
 export const ANDROID_APP_URL = '';

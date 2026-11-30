@@ -7,7 +7,7 @@ import { createServer, type IncomingMessage } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
-import { handleAdminCustomer, handleGuideContent, handleLibrary, handleTestPurchase, json, type ServerDeps } from '../src/lib/access/server';
+import { handleAccountDelete, handleAdminCustomer, handleGuideContent, handleLibrary, handleTestPurchase, json, type ServerDeps } from '../src/lib/access/server';
 import { bearer, issueTestSession, PERSONAS, personaSeedRecords, verifyTestSession } from '../src/lib/access/test-auth';
 import { memoryRepo } from '../src/lib/entitlements/memory';
 import { premiumFor, premiumGuides } from '../netlify/lib/access/content.mts';
@@ -43,6 +43,8 @@ async function api(r: Request): Promise<Response | null> {
   if (path === '/api/me/library') return handleLibrary(r, deps);
   if (path === '/api/admin/customer') return handleAdminCustomer(r, deps);
   if (path === '/api/test/purchase') return handleTestPurchase(r, deps);
+  // Test personas have no real accounts to delete, so this answers 503 like the test site does.
+  if (path === '/api/account/delete') return handleAccountDelete(r, deps);
   if (path === '/api/test/session') {
     if (r.method === 'GET') return json({ personas: PERSONAS.map((p) => ({ id: p.id, label: p.label, description: p.description })) });
     const body = await r.json().catch(() => ({})) as { persona?: string; reset?: boolean };

@@ -103,7 +103,16 @@ test('ASK only answers from paid entries for owners', async ({ page }) => {
   expect(entryDocs.every((d: { category: string }) => ['Beginner tips & basics', 'Settings & controls'].includes(d.category))).toBe(true);
 });
 
-for (const path of ['/library/', '/games/gta-vi/unlock/', '/games/gta-vi/guides/walkthrough/']) {
+test('account deletion page works without the app and says honestly that accounts are not open yet', async ({ page }) => {
+  await page.goto(SITE + '/account/delete/');
+  await expect(page.getByRole('heading', { name: 'Delete your account', level: 1 })).toBeVisible();
+  await expect(page.getByText("Accounts aren't open yet")).toBeVisible();
+  await expect(page.getByRole('heading', { name: "What's kept" })).toBeVisible();
+  // No sign-in, no delete: the endpoint refuses where real accounts aren't set up.
+  expect((await page.request.post(SITE + '/api/account/delete', { data: { confirm: 'DELETE' } })).status()).toBeGreaterThanOrEqual(400);
+});
+
+for (const path of ['/library/', '/games/gta-vi/unlock/', '/games/gta-vi/guides/walkthrough/', '/account/delete/']) {
   test(`axe: no serious accessibility issues on the test site's ${path}`, async ({ page }) => {
     await page.goto(SITE + path);
     await page.waitForTimeout(600);
@@ -113,7 +122,7 @@ for (const path of ['/library/', '/games/gta-vi/unlock/', '/games/gta-vi/guides/
 }
 
 test('@phone test site pages fit a phone: no sideways scroll', async ({ page }) => {
-  for (const path of ['/library/', '/games/gta-vi/unlock/', '/games/gta-vi/guides/walkthrough/']) {
+  for (const path of ['/library/', '/games/gta-vi/unlock/', '/games/gta-vi/guides/walkthrough/', '/account/delete/']) {
     await page.goto(SITE + path);
     await page.waitForTimeout(400);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

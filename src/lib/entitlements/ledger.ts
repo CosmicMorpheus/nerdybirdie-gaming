@@ -16,6 +16,14 @@ export async function recordPurchase(repo: Repo, userId: string, v: VerifiedPurc
   if (!product) return { ok: false, reason: 'unknown-product' };
   const at = now.toISOString();
   const existing = await repo.findPurchase(v.store, v.token);
+  // A purchase whose account was deleted is detached (no owner). The store has just re-verified the token for this caller
+  // (it only reaches us from the store account that made the purchase), so it can attach to their new account: restoring
+  // after deleting an account never means paying twice. Logged, so support can see what happened.
+  const reattached = !!existing && existing.userId === '';
+  if (existing && reattached) {
+    await audit(repo, { at, actor: userId, action: 'purchase.reattached', target: tokenRef(v.store, v.token), detail: 'detached purchase restored to a new account' });
+    existing.userId = userId;
+  }
   if (existing && existing.userId !== userId) {
     await audit(repo, { at, actor: userId, action: 'purchase.refused', target: tokenRef(v.store, v.token), detail: 'token belongs to another account' });
     return { ok: false, reason: 'token-belongs-to-another-account' };
@@ -27,7 +35,7 @@ export async function recordPurchase(repo: Repo, userId: string, v: VerifiedPurc
     ...v, state, userId, productId: product.id, acknowledged: v.acknowledged || Boolean(existing?.acknowledged),
     createdAt: existing?.createdAt ?? at, updatedAt: at,
   };
-  const changed = !existing || existing.state !== purchase.state || existing.acknowledged !== purchase.acknowledged;
+  const changed = !existing || reattached || existing.state !== purchase.state || existing.acknowledged !== purchase.acknowledged;
   if (changed) {
     await repo.savePurchase(purchase);
     await audit(repo, { at, actor: userId, action: existing ? 'purchase.updated' : 'purchase.recorded', target: tokenRef(v.store, v.token), detail: purchase.state });

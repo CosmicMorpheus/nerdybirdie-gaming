@@ -1,6 +1,7 @@
 import { ANDROID_APP_URL, COZMC, SUPPORT_EMAIL, TEST_ACCOUNTS } from '../config';
 import { ACCOUNTS_ENABLED } from '../lib/account/config';
-import { useOwnership } from './useOwnership';
+import { refreshOwnership, useOwnership } from './useOwnership';
+import { SignInForm } from './SignInForm';
 import './tracker.css';
 
 interface Guide { id: string; title: string; href: string; unlockHref: string }
@@ -21,11 +22,18 @@ export default function LibraryPanel({ guides }: Props) {
   return (
     <div class="library">
       {!lib?.signedIn ? (
-        <section class="panel"><h2>Sign in to see your guides</h2><p>Guides you buy belong to your Nerdy Birdie account, so they're here on every device and in the browser. {signInHint}</p></section>
+        <section class="panel"><h2>Sign in to see your guides</h2><p>Guides you buy belong to your Nerdy Birdie account, so they're here on every device and in the browser. {!ACCOUNTS_ENABLED || TEST_ACCOUNTS ? signInHint : null}</p>
+          {ACCOUNTS_ENABLED && !TEST_ACCOUNTS && <SignInForm returnTo="/library/" />}</section>
       ) : (
         <section class="panel" aria-labelledby="acct-h">
           <h2 id="acct-h">Signed in</h2>
           <p class="muted small">{lib.user?.email}{lib.user?.role === 'admin' ? ' · Administrator' : ''}</p>
+          {ACCOUNTS_ENABLED && !TEST_ACCOUNTS && (
+            <p class="own-actions">
+              <button type="button" class="btn btn-quiet" onClick={async () => { const { signOut } = await import('../lib/account/client'); await signOut(); refreshOwnership(); }}>Sign out</button>
+              <a href="/account/delete/">Delete my account</a>
+            </p>
+          )}
         </section>
       )}
 

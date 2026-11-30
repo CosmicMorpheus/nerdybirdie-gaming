@@ -22,11 +22,12 @@ function storage(): Storage | null { try { return window.localStorage; } catch {
 
 /** The current session token: a test-persona token on the test site, the Supabase access token once accounts are on. */
 export async function sessionToken(): Promise<string | null> {
-  if (TEST_ACCOUNTS) { try { return storage()?.getItem(TEST_SESSION_KEY) ?? null; } catch { return null; } }
+  // Real accounts take precedence; the test personas only exist while accounts are off (TEST_ACCOUNTS is false then).
   if (ACCOUNTS_ENABLED) {
     const { supabase } = await import('../account/client');
     return (await supabase().auth.getSession()).data.session?.access_token ?? null;
   }
+  if (TEST_ACCOUNTS) { try { return storage()?.getItem(TEST_SESSION_KEY) ?? null; } catch { return null; } }
   return null;
 }
 

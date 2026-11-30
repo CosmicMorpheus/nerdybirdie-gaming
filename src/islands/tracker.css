@@ -256,3 +256,7 @@
 .ta-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .test-buy { margin-top: 16px; padding: 12px 14px; border: 1px dashed var(--vc-line); border-radius: 10px; }
 .test-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.signin { display: grid; gap: 8px; }
+.signin-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.signin-row input { flex: 1 1 220px; min-height: 44px; }
+.delete-panel input { min-height: 44px; max-width: 240px; }
