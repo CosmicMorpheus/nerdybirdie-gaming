@@ -13,7 +13,7 @@ import { testVerifier } from '../entitlements/stores';
 import { planDiscordRoles, type DiscordRoleMap } from '../discord/roles';
 import type { Identity } from './test-auth';
 
-export interface GuideInfo { id: string; title: string; grant: Grant; productId: string }
+export interface GuideInfo { id: string; title: string; grant: Grant; productId: string; freeSections: readonly string[] }
 
 export interface ServerDeps {
   /** Who is calling, from a verified session token; null when signed out or the token is invalid. */
@@ -24,6 +24,25 @@ export interface ServerDeps {
   premium(gameId: string): PremiumPayload | null;
   /** Discord role ids per guide, once the founder sets them up. Empty = roles not configured (nothing is assigned). */
   discordRoles?: DiscordRoleMap;
+}
+
+/** The premium guides this caller owns (empty when signed out). */
+export async function ownedGuideIds(req: Request, deps: ServerDeps): Promise<Set<string>> {
+  const who = await deps.identify(req);
+  const owned = new Set<string>();
+  if (!who) return owned;
+  for (const g of deps.guides) if ((await ownership(deps.repo, who.userId, g.grant)).status === 'owned') owned.add(g.id);
+  return owned;
+}
+
+/**
+ * Can this caller read this guide entry in full? Free sections: everyone. Paid sections of a premium guide: owners only.
+ * Server side this is deliberately fail-closed: a premium guide's paid sections are treated as locked on every deploy, even
+ * one whose pages were built without the paywall, so a server feature can never hand out paid text by mistake.
+ */
+export function entryVisibleTo(e: { gameId: string; category: string }, guides: readonly GuideInfo[], owned: ReadonlySet<string>): boolean {
+  const g = guides.find((x) => x.id === e.gameId);
+  return !g || owned.has(g.id) || g.freeSections.includes(e.category);
 }
 
 const HEADERS = { 'content-type': 'application/json', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex', vary: 'authorization' };

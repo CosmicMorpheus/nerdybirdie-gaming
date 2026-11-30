@@ -19,6 +19,11 @@ export interface AskDeps {
   researcher: Researcher | null;
   config: AskConfig;
   community: { label: string; href: string } | null;
+  /**
+   * Which guide entries this player may read in full (paid guides: owners only). Approved corrections the player can't read
+   * are left out, so ASK never answers from, or sends to live research, paid text the player doesn't own. Default: all.
+   */
+  canSee?: (e: { gameId: string; category: string }) => boolean;
   now?: Date;
 }
 export interface AskResult {
@@ -41,7 +46,8 @@ export async function ask(question: string, spoilerMode: SpoilerMode, visitor: s
   const notes: string[] = [];
 
   // Approved corrections apply immediately, ahead of the next site build.
-  const overrides = await getOverrides(deps.store);
+  const canSee = deps.canSee ?? (() => true);
+  const overrides = Object.fromEntries(Object.entries(await getOverrides(deps.store)).filter(([, o]) => canSee(o.entry)));
   const docs = deps.docs.filter((d) => !overrides[d.id]).concat(Object.values(overrides).map((o) => entryDoc(o.entry, deps.sectionLabels[o.entry.category] ?? o.entry.category)));
   const g = answerFromGuide(q, docs, spoilerMode);
   const guide = { coverage: g.coverage, text: g.text, actions: g.actions, spoilerGate: g.spoilerGate, confirms: g.confirms, title: g.top?.doc.title ?? null, sources: g.top?.doc.sources ?? [] };

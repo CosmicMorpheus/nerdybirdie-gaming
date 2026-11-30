@@ -34,7 +34,8 @@ export function setTestSession(token: string | null) {
   try { if (token) storage()?.setItem(TEST_SESSION_KEY, token); else storage()?.removeItem(TEST_SESSION_KEY); } catch { /* storage blocked: stays signed out */ }
 }
 
-async function authed(path: string, init: RequestInit = {}): Promise<Response> {
+/** fetch() with the session token, for any endpoint whose answer depends on what the customer owns. */
+export async function authed(path: string, init: RequestInit = {}): Promise<Response> {
   const token = await sessionToken();
   return fetch(path, { ...init, credentials: 'same-origin', cache: 'no-store', headers: { ...(init.headers ?? {}), ...(token ? { authorization: `Bearer ${token}` } : {}) } });
 }

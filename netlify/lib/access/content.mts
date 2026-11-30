@@ -29,7 +29,7 @@ function load() {
     if (game.id !== id || game.access.tier !== 'premium') continue;
     const product = productForGuide(game.id);
     if (!product) continue;
-    guides.push({ id: game.id, title: game.title, grant: `guide:${game.id}` as Grant, productId: product.id });
+    guides.push({ id: game.id, title: game.title, grant: `guide:${game.id}` as Grant, productId: product.id, freeSections: game.access.freeSections });
     payloads.set(game.id, premiumPayload(game, z.array(Entry).parse(src.entries), src.pins?.pins ?? []));
   }
   cache = { guides, payloads };

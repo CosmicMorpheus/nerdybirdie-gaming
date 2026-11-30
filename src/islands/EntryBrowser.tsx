@@ -12,6 +12,7 @@ import { useProgress } from './useProgress';
 import VideoEmbed from './VideoEmbed';
 import { ASK_SERVER } from '../config';
 import { useOwnership } from './useOwnership';
+import { authed } from '../lib/access/client';
 import { OwnershipNotice } from './OwnershipNotice';
 import './tracker.css';
 
@@ -73,7 +74,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   const [approved, setApproved] = useState<PublicEntry[]>([]);
   useEffect(() => {
     if (!ASK_SERVER) return;
-    fetch('/api/guide-overrides').then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : [])).then((list: PublicEntry[]) => {
+    authed('/api/guide-overrides').then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : [])).then((list: PublicEntry[]) => {
       if (Array.isArray(list)) setApproved(list.filter((e) => !fixedCategory || e.category === fixedCategory));
     }).catch(() => {});
   }, []);
@@ -92,7 +93,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
     if (details) return Promise.resolve(details);
     loading.current ??= Promise.all([
       fetch(protectedUrl).then((r) => (r.ok ? r.json() : Promise.reject())),
-      approved.length ? fetch('/api/guide-overrides?protected=1').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : Promise.resolve({}),
+      approved.length ? authed('/api/guide-overrides?protected=1').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : Promise.resolve({}),
     ]).then(([base, extra]: [Details, Details]) => ({ ...base, ...extra }))
       .then((d: Details) => { setDetails(d); setDetailsError(false); return d; })
       .catch(() => { loading.current = null; setDetailsError(true); return null; });

@@ -5,6 +5,7 @@ import { modeAllows } from '../lib/spoilers';
 import { ASK_SERVER } from '../config';
 import { useProgress } from './useProgress';
 import { useOwnership } from './useOwnership';
+import { authed } from '../lib/access/client';
 import './ask.css';
 
 const NAME = 'ASK "COZMC"';
@@ -73,7 +74,7 @@ export default function AskCozmc({ gameId, gameName, greeting, discord, paywall 
       return;
     }
     try {
-      const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question, spoilerMode: mode }), signal: AbortSignal.timeout(45000) });
+      const r = await authed('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question, spoilerMode: mode }), signal: AbortSignal.timeout(45000) });
       if (!r.ok || !r.headers.get('content-type')?.includes('json')) throw new Error(String(r.status));
       result = await r.json();
     } catch {
@@ -93,7 +94,7 @@ export default function AskCozmc({ gameId, gameName, greeting, discord, paywall 
     if (!secrets[id]) {
       const [base, extra] = await Promise.all([
         fetch(`/data/${gameId}/protected.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-        ASK_SERVER ? fetch('/api/guide-overrides?protected=1').then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : {})).catch(() => ({})) : Promise.resolve({}),
+        ASK_SERVER ? authed('/api/guide-overrides?protected=1').then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : {})).catch(() => ({})) : Promise.resolve({}),
       ]);
       setSecrets((s) => ({ ...s, ...base, ...extra, ...(own.premium?.details ?? {}) }));
     }

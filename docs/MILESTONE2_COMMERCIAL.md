@@ -33,8 +33,8 @@ library, Discord-linked library, product page on a phone, test-purchase panel.
   the new project; anyone could otherwise pick the "owner" test account and read the paid guide).
 - **Settings:** `NB_ENV=staging`, `PUBLIC_PAYWALL=true`, `PUBLIC_TEST_ACCOUNTS=true`, `NB_TEST_ACCOUNTS=on`, `NB_TEST_AUTH_SECRET` (secret,
   production context, functions scope). The secret isn't stored anywhere in the repo.
-- **Not deployed yet:** the deploy command was refused by this session's permission system. The founder can allow it, or deploy the
-  branch from Netlify (see the report message for the steps).
+- **Deployed 30 Nov 2026** on the founder's go-ahead (deploy ids in `docs/DECISIONS.md`). Acceptance checklist:
+  `docs/qa/MILESTONE2_ACCEPTANCE.md`.
 - On staging the canonical address is the staging URL, nothing is indexable, and no sitemap is built (`astro.config.mjs`, `src/config.ts`).
 
 ## How to run it locally
@@ -80,8 +80,9 @@ npm run test-site:serve   # http://localhost:4400, pick a test account on My Lib
 - Admin lookup: role checked on the server; every lookup written to the audit log; purchase tokens masked.
 - Test features: 404 in production; the test-site password stops the public from using the test accounts.
 - Known limit: an owner can copy what they're allowed to read. This protects against unpaid access, not against owners.
-- The ASK server features (off) must stay off on a paywall site until they respect ownership: `/api/guide-overrides` could otherwise
-  return paid entries. Listed under outstanding.
+- ASK server features (off): since 30 Nov, `/api/guide-overrides` and `/api/ask` give paid-section content only to signed-in owners,
+  fail-closed on the server (`tests/unit/ask-entitlements.test.ts`).
+- This repository is public: the test-site password and every secret stay out of it (Netlify settings and chat only).
 
 ## Estimated operating costs
 
@@ -91,10 +92,9 @@ a few kilobytes in Blobs). Expected extra cost: about $0 a month at test volumes
 
 ## Outstanding
 
-- Deploy the test site (blocked here; founder action or permission).
+- Founder's hands-on acceptance testing (`docs/qa/MILESTONE2_ACCEPTANCE.md`).
 - Supabase staging project (founder creates the account) → real sign-in, Postgres ledger, cloud progress, account deletion (Milestone 3).
 - Google Play verification, acknowledgement and Real-time Developer Notifications: need the Play Console account and service account.
-- ASK server features: make `/api/guide-overrides` and `/api/ask` ownership-aware before they're switched on with the paywall.
 - Privacy policy, Terms, purchase/refund and account-deletion pages: drafts need the legal company name, address and support email.
 - Commercial rights audit of map data (CC BY 4.0), guide sources and creator content before taking payments.
 - Product page claims cloud-saved progress: it must exist (Milestone 3) before any real sale.
@@ -105,7 +105,7 @@ a few kilobytes in Blobs). Expected extra cost: about $0 a month at test volumes
 
 | # | Decision | Recommendation |
 |---|---|---|
-| 1 | Allow the test-site deploy (or deploy the branch from Netlify yourself) | Yes, so you can try the six test accounts on your phone |
+| 1 | Hands-on acceptance testing, then approve Milestone 2 (or list fixes) | Use the checklist |
 | 2 | Create the Supabase account (free plan, staging) | Yes; it unblocks Milestone 3 |
 | 3 | Legal details for the policy pages (company name, address, support email) | Needed for Milestone 4 drafts |
 | 4 | Review the free/paid split on the test site | Confirm before Milestone 3 |
