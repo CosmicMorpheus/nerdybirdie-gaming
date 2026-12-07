@@ -6,17 +6,17 @@ import type { SearchDoc } from '../../lib/search';
 export const GET: APIRoute = () => {
   const docs: SearchDoc[] = [];
   for (const g of games) {
-    docs.push({ id: g.id, title: g.title, text: g.summary, url: `/games/${g.id}/`, kind: 'Game' });
-    docs.push({ id: `${g.id}:tracker`, title: `${g.shortTitle} achievements & trophies tracker`, text: 'Track achievements and trophies, spoiler-free', url: `/games/${g.id}/achievements/`, kind: 'Tracker' });
-    docs.push({ id: `${g.id}:guides`, title: `${g.shortTitle} guides (quest board)`, text: g.guideCategories.map((c) => c.label).join(', '), url: `/games/${g.id}/guides/`, kind: 'Guides' });
+    docs.push({ id: g.id, title: g.title, text: g.summary, url: `/games/${g.id}/`, kind: 'Game', game: g.shortTitle });
+    docs.push({ id: `${g.id}:tracker`, title: `${g.shortTitle} achievements & trophies tracker`, text: 'Track achievements and trophies, spoiler-free', url: `/games/${g.id}/achievements/`, kind: 'Tracker', game: g.shortTitle });
+    docs.push({ id: `${g.id}:guides`, title: `${g.shortTitle} guides (quest board)`, text: g.guideCategories.map((c) => c.label).join(', '), url: `/games/${g.id}/guides/`, kind: 'Guides', game: g.shortTitle });
     for (const e of publicEntries(g.id)) {
       // Spoiler-free fields only (never `details`).
       const cat = g.guideCategories.find((c) => c.id === e.category)?.label ?? '';
-      docs.push({ id: e.id, title: e.title, text: `${cat} · ${e.summary}`, url: `/games/${g.id}/guides/${e.category}/`, kind: cat || 'Guide' });
+      docs.push({ id: e.id, title: e.title, text: `${cat} · ${e.summary}`, url: `/games/${g.id}/guides/${e.category}/#entry-${e.slug}`, kind: cat || 'Guide', game: g.shortTitle });
     }
     for (const o of publicObjectives(g.id)) {
       const platforms = o.platformIds.map((p) => getPlatform(p).shortLabel).join(', ');
-      docs.push({ id: o.id, title: o.safeTitle, text: `${o.safeSummary} · ${platforms}`, url: `/games/${g.id}/achievements/`, kind: getPlatform(o.platformIds[0]!).objectiveNoun.replace(/s$/, '') });
+      docs.push({ id: o.id, title: o.safeTitle, text: `${o.safeSummary} · ${platforms}`, url: `/games/${g.id}/achievements/`, kind: getPlatform(o.platformIds[0]!).objectiveNoun.replace(/s$/, ''), game: g.shortTitle });
     }
   }
   docs.push({ id: 'progress', title: 'My progress', text: 'Back up and restore your saved progress', url: '/progress/', kind: 'Page' });

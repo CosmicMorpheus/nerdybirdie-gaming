@@ -256,5 +256,101 @@
     "mapPinIds": [],
     "objectiveIds": [],
     "status": "draft"
+  },
+  {
+    "id": "gta-vi:entry:fx-fun-1",
+    "gameId": "gta-vi",
+    "slug": "fx-fun-1",
+    "category": "fun",
+    "title": "Fixture entry fx-fun-1",
+    "summary": "Test data: a quick, chill idea for the next-up picker.",
+    "steps": [
+      "Fixture step one."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "Test fixture",
+        "title": "Test fixture source",
+        "url": "https://example.com/fixture",
+        "checkedAt": "2026-11-24"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "where": "Fixture Beach",
+    "needs": [
+      "Fixture boat"
+    ],
+    "reward": "Fixture reward",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chill"
+      ]
+    }
+  },
+  {
+    "id": "gta-vi:entry:fx-controls-1",
+    "gameId": "gta-vi",
+    "slug": "fx-controls-1",
+    "category": "controls",
+    "title": "Fixture entry fx-controls-1",
+    "summary": "Test data: a controls table.",
+    "steps": [
+      "Fixture step."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "Test fixture",
+        "title": "Test fixture source",
+        "url": "https://example.com/fixture",
+        "checkedAt": "2026-11-24"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "controls": [
+      {
+        "action": "Fixture duck",
+        "ps5": "Circle",
+        "xbox": "B",
+        "press": "hold",
+        "when": "In a vehicle",
+        "classic": {
+          "ps5": "Square",
+          "xbox": "X"
+        }
+      },
+      {
+        "action": "Fixture horn",
+        "ps5": "L3",
+        "xbox": "LS",
+        "press": "tap"
+      }
+    ],
+    "play": {
+      "time": "hour",
+      "moods": [
+        "challenge"
+      ]
+    }
   }
 ]

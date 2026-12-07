@@ -52,7 +52,7 @@ describe('content', () => {
 
 describe('entries', () => {
   it('fixture entries and videos are valid', () => {
-    expect(validateGameBundle(fxGame, fxObjectives, P, fxEntries, fxVideos).entries.length).toBe(7);
+    expect(validateGameBundle(fxGame, fxObjectives, P, fxEntries, fxVideos).entries.length).toBe(9);
   });
   it('every real entry cites a source with a check date, and only confirmed entries are published', () => {
     const b = validateGameBundle(realGame, realObjectives, P, realEntries, realVideos);
@@ -75,10 +75,30 @@ describe('entries', () => {
     ['source without check date', (es: any[]) => { delete es[0].sources[0].checkedAt; }],
     ['rumor calling itself confirmed', (es: any[]) => { es[2].summary = 'This is confirmed.'; }],
     ['bad verification value', (es: any[]) => (es[0].verification = 'probably')],
+    ['fan theory calling itself confirmed', (es: any[]) => { es[0].verification = 'theory'; es[0].title = 'Confirmed: aliens'; }],
+    ['limited-time without an end date', (es: any[]) => { es[0].timing = 'limited-time'; }],
+    ['end date on a permanent entry', (es: any[]) => { es[0].until = '2027-01-01'; }],
+    ['published online entry while the game has no online mode yet', (es: any[]) => { es[0].mode = 'online'; }],
+    ['platform the game is not on', (es: any[]) => { es[0].platformIds = ['switch-2']; }],
+    ['empty controls table', (es: any[]) => { es[0].controls = []; }],
+    ['unknown button-press type', (es: any[]) => { es[0].controls = [{ action: 'x', ps5: 'X', xbox: 'A', press: 'mash' }]; }],
+    ['play tag without a mood', (es: any[]) => { es[0].play = { time: 'quick', moods: [] }; }],
+    ['spoiler details repeated on the card', (es: any[]) => { es[4].where = es[4].details.summary; }],
   ])('rejects: %s', (_n, mutate) => {
     const es = clone(fxEntries) as any[];
     mutate(es);
     expect(() => validateGameBundle(fxGame, fxObjectives, P, es, fxVideos)).toThrow();
+  });
+  it('accepts a limited-time entry with an end date and a console-only entry', () => {
+    const es = clone(fxEntries) as any[];
+    Object.assign(es[0], { timing: 'limited-time', until: '2027-01-01', platformIds: ['ps5'] });
+    expect(validateGameBundle(fxGame, fxObjectives, P, es, fxVideos).entries[0]!.until).toBe('2027-01-01');
+  });
+  it('real game lists GTA Online as not out yet, with a dated source', () => {
+    const online = validateGameBundle(realGame, realObjectives, P).game.modes?.find((m) => m.id === 'online');
+    expect(online?.available).toBe(false);
+    expect(online?.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(online?.sourceIds.length).toBeGreaterThan(0);
   });
   it('rejects a malformed YouTube id', () => {
     const vs = clone(fxVideos) as any[];

@@ -89,18 +89,46 @@
     },
     {
       "id": "secrets",
-      "label": "Secrets & easter eggs",
-      "blurb": "Hidden surprises. Spoiler-gated."
+      "label": "Easter eggs & secrets",
+      "blurb": "Hidden encounters, mysteries, references and strange discoveries: where to go, how to trigger them, and spoilers kept behind Reveal."
     },
     {
       "id": "settings",
-      "label": "Settings & controls",
-      "blurb": "Recommended settings for each platform."
+      "label": "Better gameplay settings",
+      "blurb": "Camera, aiming, accessibility, display and HDR: what each option changes, so you can choose what feels best."
     },
     {
       "id": "videos",
       "label": "Videos",
       "blurb": "Credited videos we've checked and found useful."
+    },
+    {
+      "id": "fun",
+      "label": "Fun things to do",
+      "blurb": "Side activities, stunts, cheats, challenges and exploration routes, sorted by how much time you have."
+    },
+    {
+      "id": "controls",
+      "label": "Controls people miss",
+      "blurb": "Useful actions the game barely explains, with PS5 and Xbox buttons and whether to tap or hold."
+    }
+  ],
+  "modes": [
+    {
+      "id": "story",
+      "label": "Story Mode",
+      "available": true,
+      "sourceIds": []
+    },
+    {
+      "id": "online",
+      "label": "GTA Online",
+      "available": false,
+      "note": "GTA VI launched as a single-player game. Rockstar hasn't released or dated an online mode for it, so there are no GTA Online guides here. GTA Online for GTA V is a different game and isn't covered.",
+      "checkedAt": "2026-12-07",
+      "sourceIds": [
+        "gamesradar-online-status"
+      ]
     }
   ],
   "sources": [
@@ -120,6 +148,15 @@
       "title": "Test fixture source",
       "checkedAt": "2026-11-24",
       "supportedClaim": "Nothing. Test data only.",
+      "official": false
+    },
+    {
+      "id": "gamesradar-online-status",
+      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-online-multiplayer/",
+      "publisher": "GamesRadar+",
+      "title": "When is GTA 6 Online and multiplayer coming out?",
+      "checkedAt": "2026-12-07",
+      "supportedClaim": "GTA 6 launched single-player only; there is no online mode at the time of writing and no release date for online or multiplayer has been announced.",
       "official": false
     }
   ]

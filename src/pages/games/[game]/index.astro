@@ -1,7 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CozmcInline from '../../../components/CozmcInline.astro';
-import { games, getGame, getPlatform, mapData, publicEntries, publicObjectives, sourcesFor } from '../../../lib/content/load';
+import NextUp from '../../../islands/NextUp';
+import { games, getGame, getPlatform, mapData, nextUpIdeas, publicEntries, publicObjectives, sourcesFor } from '../../../lib/content/load';
 
 export function getStaticPaths() { return games.map((g) => ({ params: { game: g.id } })); }
 const game = getGame(Astro.params.game!);
@@ -15,6 +16,7 @@ const guidesHref = `/games/${game.id}/guides/`;
 const allQuests = game.guideCategories.map((c) => ({ ...c, count: entries.filter((e) => e.category === c.id).length }));
 const quests = allQuests.filter((q) => q.count > 0);
 const soon = allQuests.filter((q) => q.count === 0);
+const ideas = nextUpIdeas(game.id);
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base gameId={game.id} title={game.title} current="games" description={`${game.title}: platforms, achievement tracker and verified guides. Spoiler-free by default.`}>
@@ -36,6 +38,8 @@ const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US'
       {hasMap && <li><a href={`/games/${game.id}/map/`}><strong>Map</strong><span>Find and mark collectibles and activities</span></a></li>}
       <li><a href="/progress/"><strong>My progress</strong><span>Back up or restore your ticks</span></a></li>
     </ul>
+
+    {ideas.length > 0 && <NextUp client:visible gameId={game.id} ideas={ideas} categories={game.guideCategories} base={guidesHref} />}
 
     <section class="block" aria-labelledby="quests-h">
       <div class="head-row"><h2 id="quests-h">Quest board</h2><a href={guidesHref}>All guides →</a></div>

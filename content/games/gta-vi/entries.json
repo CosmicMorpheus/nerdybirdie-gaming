@@ -7329,30 +7329,63 @@
     "slug": "secret-malibu-club-1986",
     "category": "secrets",
     "title": "The Malibu Club easter egg (Tommy Vercetti's shirt)",
-    "summary": "A timed power-station puzzle that ends with a trip to a recreated 1986 Malibu Club. It rewards Tommy Vercetti's Hawaiian shirt for Jason and Lucia, the Malibu Zombie Bobber motorcycle and its \"American Glory\" livery.",
+    "summary": "A long, careful puzzle that starts at a radio tower in Key Lento and ends with a trip into a pixel-perfect 1986 Vice City. Rewards: Tommy Vercetti's Hawaiian shirt and the Malibu Zombie Bobber motorcycle (the \"American Glory\" bike), for both Jason and Lucia.",
     "steps": [
-      "Start by pressing the button at the Badger R&D Tower.",
-      "Visit all 12 LPL power substations in order, flipping the correct switch at each, then go to the T.H. Power Station, all within 24 in-game hours.",
-      "Don't fast travel, sleep or wait: they skip time. A RydeMe ride is fine as long as you don't fast travel.",
-      "A wrong switch or an out-of-order station resets the puzzle; go back to the tower. Don't press the tower button or its lever again once you've started.",
-      "Reach the reactor at the end to travel to the Malibu Club."
+      "Climb the Badger R&D radio tower in Key Lento (look for the LPL and JoySystem posters). Flip the power-box lever to ON, then press the button on the switchboard. A \"Malibu\" signal on the TV means it's active.",
+      "Visit 12 LPL substations in a fixed order and press one marked button at each. The letters on the buildings spell a classic Vice City cheat phrase.",
+      "Drive everywhere yourself: RydeMe fast travel and auto-drive break the puzzle. Getting arrested or wasted will very likely reset it, and staff call the police if you hang around.",
+      "When an \"Unknown\" text arrives, go to Reactor 2 at the T.H. Power Station (an island east of Hamlet) between 7 PM and 6 AM, as one character, and pull the lever by the door.",
+      "Register the bike at a Pay 'n' Spray or park it in one of your garages so you keep it."
     ],
     "facts": [
       {
-        "label": "Time limit",
-        "value": "24 in-game hours"
+        "label": "Substations",
+        "value": "12, in order, then the T.H. Power Station"
       },
       {
-        "label": "Stations",
-        "value": "12 + T.H. Power Station"
+        "label": "Reactor window",
+        "value": "7 PM to 6 AM"
+      },
+      {
+        "label": "Breaks it",
+        "value": "RydeMe fast travel, auto-drive"
       }
     ],
     "chapter": null,
     "mode": "story",
-    "spoilerLevel": "none",
-    "details": null,
-    "verification": "unconfirmed",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "The order spells \"Life Is Passing Me By\". At each station, press the button marked in brackets.",
+      "steps": [
+        "1 L: Downtown, under the big overpass intersection (Press D).",
+        "2 iF: Balsero, by Ron Gas (Press D).",
+        "3 Ei: Key Lento, north of Kenton's scuba shop. An alarm goes off (Press •).",
+        "4 S: Penmarch Isle, north side (Press A).",
+        "5 P: Crosstown, north-east of Tyrone. Use the outdoor levers on the side (Press •).",
+        "6 A: Port Gellhorn, two blocks north of Moses' workshop (Press A).",
+        "7 Ss: Hamlet, behind Big Shots (Press A).",
+        "8 iN: Gloriana Key water treatment plant (Press A).",
+        "9 G: west Hamlet, north of Boone Speedway (Press •).",
+        "10 Me: by Gellhorn Raceway, north-west of Whisler Motorsport (Press W).",
+        "11 B: south Hamlet, west of Hamlet Thrift and Pawn (Press D).",
+        "12 Y: North Mariana County, south of Breakwater Quarry (Press W).",
+        "The text reads \"U-235 REACTOR2 19-06\". Behind the bar inside, Kent Paul (Danny Dyer) is back."
+      ]
+    },
+    "verification": "confirmed",
     "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6: Full Vice City retro easter egg walkthrough, all rewards",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-vice-city-retro-easter-egg-walkthrough-rewards/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Vice City Easter Egg Walkthrough & Tommy Vercetti Shirt Unlock",
+        "url": "https://www.pushsquare.com/guides/gta-6-vice-city-easter-egg-walkthrough",
+        "checkedAt": "2026-12-07"
+      },
       {
         "publisher": "GTA Series Videos (YouTube)",
         "title": "GTA 6 - Tommy Vercetti Shirt Unlock & Full Malibu Club Easter Egg Guide (All Kent Paul Calls)",
@@ -7361,11 +7394,23 @@
         "supports": "Steps, timer rules and rewards, from the video description"
       }
     ],
-    "platformNote": "Single source so far: the switch for each station is shown in the video. Not yet checked against a second source.",
+    "platformNote": "VGC and Push Square give the same 12 stations and buttons. The older video description mentions a 24-hour limit; neither guide does, so we don't rely on it.",
     "gameVersion": null,
     "mapPinIds": [],
     "objectiveIds": [],
-    "status": "published"
+    "status": "published",
+    "where": "Starts at the Badger R&D radio tower, Key Lento",
+    "needs": [
+      "Time to drive everywhere yourself"
+    ],
+    "reward": "Tommy Vercetti's shirt and the Malibu Zombie Bobber",
+    "play": {
+      "time": "long",
+      "moods": [
+        "explore",
+        "challenge"
+      ]
+    }
   },
   {
     "id": "gta-vi:entry:money-sell-product-fast",
@@ -7859,6 +7904,270 @@
     "mapPinIds": [],
     "objectiveIds": [],
     "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:settings-easier-combat-driving",
+    "gameId": "gta-vi",
+    "slug": "settings-easier-combat-driving",
+    "category": "settings",
+    "title": "Make fights and driving easier (without losing trophies)",
+    "summary": "Rockstar added an \"easy mode\" in the accessibility settings: Accessible Combat (weaker enemies) and Reduced Vehicle Damage (sturdier cars). You can turn them on or off any time, and they don't lock trophies.",
+    "steps": [
+      "Open Settings > Gameplay and find the accessibility options.",
+      "Accessible Combat: enemies have less health and do less damage. It isn't invincibility.",
+      "Reduced Vehicle Damage: your cars take more punishment before they break.",
+      "Simplified Mini Games makes the mini games easier.",
+      "You'll see a warning before saving. That's normal; trophies still unlock."
+    ],
+    "facts": [
+      {
+        "label": "Trophies",
+        "value": "Still unlock"
+      },
+      {
+        "label": "Change any time",
+        "value": "Yes"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6 Has an Easy Mode Buried in an Impressive Range of Accessibility Options",
+        "url": "https://www.pushsquare.com/news/2026/11/gta-6-has-an-easy-mode-buried-in-an-impressive-range-of-accessibility-options",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Easy Mode: Does GTA 6 have difficulty options?",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "GTA 6 Cheats",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "The 930.087.001 patch (Nov 30) also adjusted reduced vehicle damage.",
+    "gameVersion": "930.087.001",
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:settings-aim-assist-lockon",
+    "gameId": "gta-vi",
+    "slug": "settings-aim-assist-lockon",
+    "category": "settings",
+    "title": "Aim assist, lock-on and easier inputs",
+    "summary": "If aiming feels twitchy, the Gameplay and accessibility settings let you change aim assist and lock-on. You can also make button taps and holds less tiring.",
+    "steps": [
+      "Try a stronger aim assist or lock-on while you learn, then turn it down once aiming feels natural.",
+      "If holding buttons hurts your hands, the accessibility options can make some taps and holds less demanding."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6 Has an Easy Mode Buried in an Impressive Range of Accessibility Options",
+        "url": "https://www.pushsquare.com/news/2026/11/gta-6-has-an-easy-mode-buried-in-an-impressive-range-of-accessibility-options",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "Rockstar's own accessibility page couldn't be reached from our research environment, so option names follow Push Square's report.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:settings-see-better",
+    "gameId": "gta-vi",
+    "slug": "settings-see-better",
+    "category": "settings",
+    "title": "Too dark? Fix the picture (HDR and brightness)",
+    "summary": "GTA VI ignores the PS5's system HDR settings, so many players find it too dark. Use the game's own HDR calibration screen and judge by its two boat images, not the logo.",
+    "steps": [
+      "Go to Options > Settings > Display > HDR Calibration.",
+      "Ignore the logo test. Adjust using the two boat sample images, pressing R1 to switch between the light and dark one, until both look natural.",
+      "Still too dark? The accessibility settings include a one-toggle brightness modifier, plus low-vision and high-contrast options."
+    ],
+    "facts": [
+      {
+        "label": "Uses PS5 system HDR settings",
+        "value": "No"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Why Is It Too Dark? Here's How to Fix HDR Settings",
+        "url": "https://www.pushsquare.com/news/2026/11/gta-6-too-dark-heres-how-to-fix-it-on-ps5",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6 Has an Easy Mode Buried in an Impressive Range of Accessibility Options",
+        "url": "https://www.pushsquare.com/news/2026/11/gta-6-has-an-easy-mode-buried-in-an-impressive-range-of-accessibility-options",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "Push Square's method comes from HDTV Test. We don't give exact numbers: the right values depend on your TV.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:settings-hud-minimap",
+    "gameId": "gta-vi",
+    "slug": "settings-hud-minimap",
+    "category": "settings",
+    "title": "Clean up the screen: Dynamic HUD and compass",
+    "summary": "Dynamic HUD hides the minimap and stat bars until you need them, which is great for screenshots and immersion. Turn off the minimap and you get a compass instead.",
+    "steps": [
+      "Switch Dynamic HUD on or off in Settings.",
+      "With it on, press D-pad Down to bring the minimap back for a moment.",
+      "If you turn the minimap off, a compass appears instead. GPS Voice tells you the turns."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "GamesRadar+",
+        "title": "16 things you missed in GTA 6",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-things-you-missed/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:settings-30fps-console-facts",
+    "gameId": "gta-vi",
+    "slug": "settings-30fps-console-facts",
+    "category": "settings",
+    "title": "Frame rate and PS5 Pro: what to expect",
+    "summary": "GTA VI targets 30fps on every console, including PS5 Pro. There's no 60fps or 40fps mode. On PS5 Pro you get ray-traced shadows and sharper PSSR upscaling; Series S has less detail.",
+    "steps": [
+      "Don't look for a performance mode: there isn't one on any console.",
+      "On PS5 Pro the extras switch on by themselves."
+    ],
+    "facts": [
+      {
+        "label": "Target",
+        "value": "30fps on PS5, PS5 Pro, Xbox Series X|S"
+      },
+      {
+        "label": "PS5 Pro extras",
+        "value": "Ray-traced shadows, PSSR"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6 PS5 Pro Features Revealed, 30fps Target on Both Consoles",
+        "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-pro-features-revealed-30fps-target-on-both-consoles",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "VGC",
+        "title": "Rockstar says PS5 Pro can't handle GTA 6 at 60 FPS",
+        "url": "https://www.videogameschronicle.com/news/rockstar-says-ps5-pro-cant-handle-gta-6-at-60-fps/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "Rockstar could add modes in a future update. We'll update this if they do.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "timing": "may-change"
+  },
+  {
+    "id": "gta-vi:entry:settings-first-person-glitch",
+    "gameId": "gta-vi",
+    "slug": "settings-first-person-glitch",
+    "category": "settings",
+    "title": "Playing in first person (a glitch, for now)",
+    "summary": "There's no official first-person mode. Players found a glitch that gets you one, Rockstar patched it, and now there's a new version of the trick.",
+    "steps": [
+      "Drive to a garage where one of your personal vehicles is stored.",
+      "Get into that vehicle, take out your phone, and drive out."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "GamesRadar+",
+        "title": "How to play GTA 6 in first-person mode: FPS glitch explained",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-first-person-mode-explained/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: How to Go First-Person",
+        "url": "https://www.pushsquare.com/guides/gta-6-how-to-go-first-person",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "GTA 6 930.087.001 Patch Notes: November 30, 2026",
+        "url": "https://www.ign.com/wikis/gta-6/GTA_6_930.087.001_Patch_Notes:_November_30,_2026",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "The first version was patched in 930.087.001 (Nov 30). This newer method is from GamesRadar's Dec 4 update; the next patch could remove it.",
+    "gameVersion": "930.087.001",
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "timing": "may-change",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "explore"
+      ]
+    }
   },
   {
     "id": "gta-vi:entry:weapons-unique-variants",
@@ -11386,6 +11695,354 @@
     "status": "published"
   },
   {
+    "id": "gta-vi:entry:tip-escape-the-police",
+    "gameId": "gta-vi",
+    "slug": "tip-escape-the-police",
+    "category": "tips",
+    "title": "Escape the police like a pro",
+    "summary": "Break their line of sight, don't drive in a straight line, and hide inside the search area until the stars turn red.",
+    "steps": [
+      "Turn often and use back roads. Driving straight lets them get roadblocks ahead of you.",
+      "Once they lose sight of you, hide in the search circle. The stars turn red and the search winds down.",
+      "Switch cars somewhere quiet, or swap outfits from your trunk.",
+      "A sports bike cuts through traffic better than a car.",
+      "Someone filming you? Knock their phone away with Square/X.",
+      "Pay 'n' Spray clears your vehicle's heat."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Wanted Guide - How to Escape the Cops and Clear Heat",
+        "url": "https://www.ign.com/wikis/gta-6/Wanted_Guide_-_How_to_Escape_the_Cops_and_Clear_Heat",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "GTA 6 Wanted Levels and Heat system explained",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Beginner's Guide - 67 Tips and Tricks",
+        "url": "https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:tip-pre-crime-checklist",
+    "gameId": "gta-vi",
+    "slug": "tip-pre-crime-checklist",
+    "category": "tips",
+    "title": "The 30-second checklist before a crime",
+    "summary": "A few seconds of prep means much less heat afterwards.",
+    "steps": [
+      "Wear a mask so nobody gets a look at your face.",
+      "Check for CCTV cameras and avoid them or shoot them out.",
+      "Have a spare outfit in the trunk and a different car nearby to switch into.",
+      "Plan to split up with your partner afterwards. That clears their heat.",
+      "Bank your cash first: getting busted or wasted costs you the cash in your pocket, plus a little from your checking account."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Wanted Guide - How to Escape the Cops and Clear Heat",
+        "url": "https://www.ign.com/wikis/gta-6/Wanted_Guide_-_How_to_Escape_the_Cops_and_Clear_Heat",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "What Happens If You Get Arrested",
+        "url": "https://www.ign.com/wikis/gta-6/What_Happens_If_You_Get_Arrested",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:tip-night-is-easier",
+    "gameId": "gta-vi",
+    "slug": "tip-night-is-easier",
+    "category": "tips",
+    "title": "Commit crimes at night",
+    "summary": "The police respond more slowly at night, so you get more time to finish and get away.",
+    "steps": [
+      "Sleep in a bed to pick when you wake up. Be careful: missions with an hourglass icon have a time window you could sleep through."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Beginner's Guide - 67 Tips and Tricks",
+        "url": "https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "How to Change Time",
+        "url": "https://www.ign.com/wikis/gta-6/How_to_Change_Time",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "How to skip time in GTA 6",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-skip-time-pass/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:tip-saving",
+    "gameId": "gta-vi",
+    "slug": "tip-saving",
+    "category": "tips",
+    "title": "How saving works (and why to keep several saves)",
+    "summary": "You get 15 manual save slots plus one autosave. There's no \"quit to menu\" button, so save before you stop playing.",
+    "steps": [
+      "Save in a bed or at a safehouse. Rotate between a few slots so one bad save never costs you everything.",
+      "Always make a manual save before trying cheats: they turn off saving until you reload."
+    ],
+    "facts": [
+      {
+        "label": "Slots",
+        "value": "15 manual + 1 autosave"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "GamesRadar+",
+        "title": "GTA 6: How to save your game progress",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-how-to-save/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Beginner's Guide - 67 Tips and Tricks",
+        "url": "https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "All GTA 6 cheats and how to unlock them",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:tip-cars-tolls-repairs",
+    "gameId": "gta-vi",
+    "slug": "tip-cars-tolls-repairs",
+    "category": "tips",
+    "title": "Car tips: tolls, repairs and electronic keys",
+    "summary": "Small things that save money and hassle on the road.",
+    "steps": [
+      "Toll roads cost $5, but they're free if the car is stolen.",
+      "Mod shops and gas stations can repair your car.",
+      "Cars with electronic keys need the Key Cloner. Cars with advanced trackers report you if you stay stopped in them.",
+      "Hotwiring: move both sticks the same way at the same time.",
+      "Buildings you can enter are outlined on the minimap."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Beginner's Guide - 67 Tips and Tricks",
+        "url": "https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "How to Repair Your Vehicle",
+        "url": "https://www.ign.com/wikis/gta-6/How_to_Repair_Your_Vehicle",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Tips & Tricks You Need to Know",
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:tip-dogs-and-compounds",
+    "gameId": "gta-vi",
+    "slug": "tip-dogs-and-compounds",
+    "category": "tips",
+    "title": "Dealing with guard dogs and guarded places",
+    "summary": "Guard dogs are the biggest surprise in many robberies. You don't have to hurt them.",
+    "steps": [
+      "Shoot the ground near a dog to scare it off.",
+      "Pet treats from convenience stores distract guard dogs.",
+      "At guarded compounds, try coming in from the roof. Fewer guards watch it."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Beginner's Guide - 67 Tips and Tricks",
+        "url": "https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Tips & Tricks You Need to Know",
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:tip-keep-your-weapons",
+    "gameId": "gta-vi",
+    "slug": "tip-keep-your-weapons",
+    "category": "tips",
+    "title": "Keep the weapons you find",
+    "summary": "Weapons you pick up but don't own are lost unless you store them in your personal vehicle's trunk. Unique weapons (highlighted yellow in Focus) are yours forever.",
+    "steps": [
+      "After a fight, put good guns you picked up in your trunk.",
+      "Look out for yellow highlights in Focus: those are unique weapons you keep."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Beginner's Guide - 67 Tips and Tricks",
+        "url": "https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:tip-music-anywhere",
+    "gameId": "gta-vi",
+    "slug": "tip-music-anywhere",
+    "category": "tips",
+    "title": "Listen to the radio on foot",
+    "summary": "Buy earbuds at Zeke's Gadgets (about $150) and you can listen to the radio anywhere, not just in cars.",
+    "steps": [
+      "Buy earbuds at Zeke's Gadgets.",
+      "Double-tap D-pad Left to toggle the radio, or hold it for the radio menu."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "How to Listen to Music Outside of Your Car",
+        "url": "https://www.ign.com/wikis/gta-6/How_to_Listen_to_Music_Outside_of_Your_Car",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Secret Controls the Game Doesn't Tell You",
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chill"
+      ]
+    },
+    "reward": "Radio everywhere"
+  },
+  {
     "id": "gta-vi:entry:side-ufo-abduction",
     "gameId": "gta-vi",
     "slug": "side-ufo-abduction",
@@ -11428,7 +12085,14 @@
     "gameVersion": null,
     "mapPinIds": [],
     "objectiveIds": [],
-    "status": "published"
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "spooky",
+        "explore"
+      ]
+    }
   },
   {
     "id": "gta-vi:entry:side-gellhorns-missing-tourists",
@@ -12238,6 +12902,741 @@
     "status": "published"
   },
   {
+    "id": "gta-vi:entry:secret-cursed-knife-ghost-ship",
+    "gameId": "gta-vi",
+    "slug": "secret-cursed-knife-ghost-ship",
+    "category": "secrets",
+    "title": "The lighthouse mystery on Little Hardin Island",
+    "summary": "A foggy night-time mystery around an old lighthouse in north-east Leonard County. Follow the clues and you can find a cursed knife, and later see something strange out at sea.",
+    "steps": [
+      "Go to the lighthouse on Little Hardin Island (north-east Leonard County) any time after 10 PM. It seems to work solo, without your partner.",
+      "Take a photo at the bottom of the lighthouse, then find the journal by the fireplace in the ruined house to the north-west.",
+      "Bring scuba gear and a metal detector for the next part. The Key Cloner also helps."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "Dive east of the lighthouse: the fog rolls in and your engine cuts out. Use the metal detector on the seabed to find the Cursed Knife.",
+      "steps": [
+        "After 1 AM, climb to the top of the lighthouse with binoculars and look north-east. A ghost ship appears."
+      ]
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6: Find the Cursed Knife and Ghost Ship easter egg walkthrough",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-cursed-knife-ghost-ship-easter-egg-walkthrough/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "One detailed guide so far (VGC). Not yet checked against a second source.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "spooky",
+        "explore"
+      ]
+    },
+    "where": "Little Hardin Island lighthouse, NE Leonard County",
+    "needs": [
+      "After 10 PM",
+      "Scuba gear",
+      "Metal detector"
+    ],
+    "reward": "A unique knife"
+  },
+  {
+    "id": "gta-vi:entry:secret-mushroom-trip",
+    "gameId": "gta-vi",
+    "slug": "secret-mushroom-trip",
+    "category": "secrets",
+    "title": "The mushroom trip at Lake Tallaloko",
+    "summary": "A very strange package at a lakeside construction site sends you on a trip, with a lasting reward at the end. You can do it any time once the open world is unlocked.",
+    "steps": [
+      "Go to the construction site on the south-east shore of Lake Tallaloko, north of Millport in Lummox County.",
+      "Find the campsite and the middle orange shipping container. The package is on the workbench inside.",
+      "Interact with the package to start the trip."
+    ],
+    "facts": [
+      {
+        "label": "Reward is per character",
+        "value": "Only the character who does it gets the boost"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "In the trip: pull the lever, cross the logs and floating containers, then swim. You can't drown here. Jump into the container at the end to finish.",
+      "steps": []
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Mushroom Trip: Find the secret mission and get a permanent Stamina boost",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-mushroom-trip-secret-mission/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Mushroom Easter Egg",
+        "url": "https://www.powerpyx.com/gta-6-mushroom-easter-egg/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "spooky",
+        "explore"
+      ]
+    },
+    "where": "SE shore of Lake Tallaloko, Lummox County",
+    "reward": "Permanent stamina boost and a tattoo"
+  },
+  {
+    "id": "gta-vi:entry:secret-hell-hole",
+    "gameId": "gta-vi",
+    "slug": "secret-hell-hole",
+    "category": "secrets",
+    "title": "The party at the \"Hell Hole\" in Port Gellhorn",
+    "summary": "A late-night house party in northern Port Gellhorn goes very wrong, in the best way. The reward is a permanent health boost and a unique gun. It's one of the game's biggest secrets.",
+    "steps": [
+      "Finish Chapter 2 first.",
+      "Between midnight and 4 AM, go to northern Port Gellhorn. Look for a yellow house with a red-lit garage and a \"Welcome to the Hell Hole\" sign.",
+      "Talk to the partygoers: choose \"Having Fun?\", sit down for a beer, then \"It's Good\". Wait for Steve's van and choose \"Get In\".",
+      "At the bonfire, hold L2/LT to stare into it. Have your best weapons and armour ready."
+    ],
+    "facts": [],
+    "chapter": 2,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "You fight waves of demons. The boss's health bar stays black (invulnerable) until the headless demons it summons explode near it, so keep moving and lure them in.",
+      "steps": [
+        "Afterwards, collect the Hellspawn Comshot 12 by the throne.",
+        "You also get a Circles of Hell shirt and demon tattoos."
+      ]
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Hell Mission Guide: How to get a permanent health boost",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-hell-mission-guide-how-to-get-a-permanent-health-boost/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "VGC",
+        "title": "All Paranormal, Hidden and Secret missions in GTA 6",
+        "url": "https://www.videogameschronicle.com/guide/all-paranormal-and-creepy-missions-in-gta-6/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "Details from VGC's guide and its round-up of paranormal missions (same publisher).",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "spooky",
+        "chaos"
+      ]
+    },
+    "where": "Northern Port Gellhorn",
+    "needs": [
+      "Chapter 2 finished",
+      "Midnight to 4 AM",
+      "Weapons and armour"
+    ],
+    "reward": "Permanent health boost and a unique gun"
+  },
+  {
+    "id": "gta-vi:entry:secret-capri-pentagram",
+    "gameId": "gta-vi",
+    "slug": "secret-capri-pentagram",
+    "category": "secrets",
+    "title": "The pentagram in the Capri warehouse",
+    "summary": "An abandoned warehouse on Tortoise Lake hides a ritual circle. To set it off you need to bring someone. There's no known reward; you do it for the scare.",
+    "steps": [
+      "Go to the abandoned warehouse in Capri, on the north-west bank of Tortoise Lake.",
+      "Find the pentagram outside. The ritual needs a \"sacrifice\": carry the vagrant out to it.",
+      "Bring fire: a molotov or a jerrycan of fuel."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Your partner gets possessed upstairs (quick-time event). The demons that follow don't take bullet damage, only fire.",
+      "steps": []
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Satanic Ritual guide: Where to find the Capri pentagram and how to defeat the demon",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-satanic-ritual-guide-where-to-find-the-capri-pentagram-and-how-to-defeat-the-demon/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "One source so far (VGC). No reward reported.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "spooky"
+      ]
+    },
+    "where": "Abandoned warehouse, NW Tortoise Lake, Capri",
+    "needs": [
+      "A molotov or jerrycan"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:secret-killer-karen",
+    "gameId": "gta-vi",
+    "slug": "secret-killer-karen",
+    "category": "secrets",
+    "title": "Strange crime scenes around Lake Bonner",
+    "summary": "After midnight, the houses around Lake Bonner near Waning Sands start telling a dark story. There are four scenes to find, and then a neighbour you should not turn your back on.",
+    "steps": [
+      "Go to Lake Bonner, near Waning Sands, after midnight.",
+      "Bring the Cut-Off Tool: one scene is locked.",
+      "Visit the four scenes (VGC calls them White Wash, Garden Waste, Filthy Fornicator and Noise Pollution). Each has a clue that points to the next.",
+      "Keep a weapon ready when you go into the last house."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "The killer is a neighbour, Karen. Her notebook is in her house on the north-west side (use the side door). She attacks with pepper spray and a knife.",
+      "steps": [
+        "White Wash: south side.",
+        "Garden Waste: north side, in a garage.",
+        "Filthy Fornicator: south-west, by a pool.",
+        "Noise Pollution: in a SCOOP container at a construction site."
+      ]
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Killer Karen mission guide: How to find all four victims and kill the serial killer",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-killer-karen-mission-guide/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "VGC isn't sure the scenes must be done in a set order. Some sites say there's a stat reward; we haven't confirmed it, so we don't list one.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "spooky"
+      ]
+    },
+    "where": "Lake Bonner, near Waning Sands",
+    "needs": [
+      "After midnight",
+      "Cut-Off Tool"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:secret-hyde-island-manhunt",
+    "gameId": "gta-vi",
+    "slug": "secret-hyde-island-manhunt",
+    "category": "secrets",
+    "title": "The hunter on Hyde Island",
+    "summary": "A remote island at the mouth of the Moreau River, in northern Lummox County, is home to someone who hunts people for sport. Survive and you leave with his rifle.",
+    "steps": [
+      "Take a boat to Hyde Island, in northern Lummox County near the mouth of the Moreau River.",
+      "VGC says a random event in Vice City (helping move a couch) can also take you there.",
+      "You'll start with almost nothing, so save before you go."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "You wake up tranquilised with a pistol and two bullets. Grab the shotgun at the container outpost, take out the dog (Caesar) first, and remember the Hunter has night vision.",
+      "steps": [
+        "Loot the Island Poacher FF-50 sniper rifle from his body, and the Hunter's knife.",
+        "Your gear is waiting back at the boathouse."
+      ]
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Manhunt mission: How to find Hyde Island and kill the Hunter",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-manhunt-mission-how-to-find-hyde-island-and-kill-the-hunter/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "challenge",
+        "spooky"
+      ]
+    },
+    "where": "Hyde Island, northern Lummox County",
+    "needs": [
+      "A boat"
+    ],
+    "reward": "A unique sniper rifle and knife"
+  },
+  {
+    "id": "gta-vi:entry:secret-final-flush",
+    "gameId": "gta-vi",
+    "slug": "secret-final-flush",
+    "category": "secrets",
+    "title": "The \"No Flushers\" poster puzzle",
+    "summary": "Strange \"No Flushers\" posters with QR codes lead to a phone conversation, a code and a hidden room in a waffle restaurant. The reward is a permanent stamina boost.",
+    "steps": [
+      "Scan a No Flushers poster's QR code with WAiNK. VGC found them at the Corsair Key toilet block (north-east of Key Lento) and the campground east of Watson Bay.",
+      "Reply TRUTH to the message you get.",
+      "Follow the code you're sent to Frank's Waffles in Tequesta."
+    ],
+    "facts": [
+      {
+        "label": "Reward is per character",
+        "value": "Only the character who does it gets the boost"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "The code is 00-00-02. In the back room, press the middle and bottom-left buttons until three lights are green, then pull the lever.",
+      "steps": []
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 The Final Flush questline walkthrough: Get a permanent stamina upgrade",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-the-final-flush-guide/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "explore"
+      ]
+    },
+    "where": "Starts at any No Flushers poster; ends in Tequesta",
+    "needs": [
+      "Phone (WAiNK app)"
+    ],
+    "reward": "Permanent max stamina boost"
+  },
+  {
+    "id": "gta-vi:entry:secret-frampton-bunker",
+    "gameId": "gta-vi",
+    "slug": "secret-frampton-bunker",
+    "category": "secrets",
+    "title": "The bunker on the Frampton Islands",
+    "summary": "A green bunker door on the north-east coast of the Frampton Islands opens with a keypad code. What you find inside changes depending on whether you've done the No Flushers puzzle.",
+    "steps": [
+      "Head to the north-east coast of the Frampton Islands and find the green door.",
+      "The keypad code is in the spoiler section below."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "Code: 3612. The bodies inside depend on whether you finished The Final Flush. VGC suggests they were \"flushed\" here, but that's a fan theory, not confirmed. No reward is known.",
+      "steps": []
+    },
+    "verification": "theory",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Frampton Islands Bunker Code: How to open the bunker and Easter egg explained",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-frampton-islands-bunker-code/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "VGC got in with this code. What the scene inside means is a theory, which is why this card is labelled Fan theory.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "spooky",
+        "explore"
+      ]
+    },
+    "where": "NE coast, Frampton Islands",
+    "needs": [
+      "A boat"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:secret-evergreen-cabin",
+    "gameId": "gta-vi",
+    "slug": "secret-evergreen-cabin",
+    "category": "secrets",
+    "title": "The locked Evergreen Cabin at Lake Tallaloko",
+    "summary": "A gated cabin on the west side of Lake Tallaloko has a four-digit keypad. The digits are spread across monuments around the map, and two emails point you to them. Inside is a unique knife and a lot of jewellery.",
+    "steps": [
+      "Finish Chapter 2 first.",
+      "Photograph Zanda Burg's email at the underwater BURG facility west of Mile Zero Air Station (look for a yellow buoy; you need scuba gear).",
+      "Photograph Marcus Fielding's email in the back office of Poppers Convenience in Watson Bay.",
+      "Visit the monuments the emails point to and note each digit, then go to the cabin at night (it's gated)."
+    ],
+    "facts": [],
+    "chapter": 2,
+    "mode": "story",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "Digits: Blanco Memorial 7, Big Entrance on Dalton Island 3, the Tallaloko Amphitheater bell 0, the Monument of Leonidan Supremacy 4. The code is 7304.",
+      "steps": []
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "How to Open the Evergreen Cabin and Get the Tallaloko Knife in GTA 6",
+        "url": "https://www.videogameschronicle.com/guide/how-to-open-the-evergreen-cabin-and-get-the-tallaloko-knife-in-gta-6/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "explore"
+      ]
+    },
+    "where": "West side of Lake Tallaloko",
+    "needs": [
+      "Chapter 2 finished",
+      "Scuba gear",
+      "Camera (phone)"
+    ],
+    "reward": "The Tallaloko Knife and over $62,000 in jewellery"
+  },
+  {
+    "id": "gta-vi:entry:secret-presidents-bunker",
+    "gameId": "gta-vi",
+    "slug": "secret-presidents-bunker",
+    "category": "secrets",
+    "title": "The President's Bunker conspiracy",
+    "summary": "An old man at a war memorial Downtown has a theory about what really happened to President Russo. Following it up leads to two hidden bunkers, two unique guns and a tank you can drive away.",
+    "steps": [
+      "Go to the Friends of Freedom memorial on Catalan Boulevard, east Downtown Vice City. Talk to Jose Bermudez, choosing \"What really happened?\" then \"Russo?\".",
+      "Visit his apartment in Little Cuba (NW 4th Avenue; a salmon-coloured building with Cuban flags). Check the blueprint, play the whole recording and look at the photo.",
+      "Take a boat to Sharktooth Island, north of Waning Sands. The bunker is on the north shore.",
+      "Bring a flashlight: both bunkers are dark. The safe puzzle inside gives you its own code; we don't print safe codes."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Sharktooth door: 010317. Turn the power on (right-hand tunnel), then search the desk. A photo in the safe says OBSESS. That's the code for the second bunker, an IAA black site near Big Pine in North Mariana County.",
+      "steps": [
+        "The second bunker's keypad is on a tree by a hidden hatch. OBSESS in seven-segment digits is 085355.",
+        "Follow the left wall to the power panel, listen to the recordings, crouch through the gap and press the red button to open the hangar.",
+        "Rewards: Russo's 1922 Pistol (in the safe), the Cold War 556 Assault Rifle and a Hauners Ridgway tank. You can't register the tank, but you can come back for another.",
+        "Then look for the TV and chair in the black site. That starts a second part, covered in \"The brainwashing experiment\"."
+      ]
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 President's Bunker questline walkthrough: All Locations, Codes, Puzzles and Rewards",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "long",
+      "moods": [
+        "explore",
+        "chaos"
+      ]
+    },
+    "where": "Starts at the war memorial on Catalan Boulevard, Downtown",
+    "needs": [
+      "A boat",
+      "A flashlight"
+    ],
+    "reward": "Two unique guns and a tank"
+  },
+  {
+    "id": "gta-vi:entry:secret-brainwashing",
+    "gameId": "gta-vi",
+    "slug": "secret-brainwashing",
+    "category": "secrets",
+    "title": "The brainwashing experiment",
+    "summary": "The hidden second half of the President's Bunker trail: a looping first-person nightmare full of phones, clocks and puzzles. Finish it for a permanent Focus boost.",
+    "steps": [
+      "Finish the President's Bunker trail first.",
+      "Go back into the second bunker and look for a chair facing a TV that's now switched on. Sit in it.",
+      "Walking in circles is intended. Answer every red phone and listen closely: the clues matter."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Hold L2/LT on the reception clock to switch between the past and a ruined future. Use Focus in the bed room to match the three candidates to the numbers on the wall. The keypad code is 090607.",
+      "steps": [
+        "Computer login: President, Russo, 0612. Choose \"Find the Source\".",
+        "In the future lab, stare at your character's photo to take a pistol.",
+        "Back in the past, choose \"Break the Cycle\" and go through the red doors.",
+        "Rewards: the Brainwasher 1922 pistol, a Brainwashed tattoo and a permanent max Focus boost."
+      ]
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Brainwashing questline walkthrough: How to get a permanent Focus boost",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-brainwashing-questline-walkthrough-how-to-get-a-permanent-focus-boost/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "spooky",
+        "challenge"
+      ]
+    },
+    "needs": [
+      "President's Bunker trail finished"
+    ],
+    "reward": "Permanent Focus boost, a unique pistol and a tattoo"
+  },
+  {
+    "id": "gta-vi:entry:secret-marbelle-hotel",
+    "gameId": "gta-vi",
+    "slug": "secret-marbelle-hotel",
+    "category": "secrets",
+    "title": "The Marbelle Hotel (a horror-game homage)",
+    "summary": "A boarded-up hotel in southern Crosstown turns eerie when you climb to the roof. It's a nod to classic survival horror, and there's a safe downstairs worth opening.",
+    "steps": [
+      "Go to the Marbelle Hotel on NW 8th Street in southern Crosstown, near the Nine1Nine nightclub. The front is locked, so go round the back.",
+      "Head upstairs until a door opens on its own, then keep going to the roof.",
+      "The note you find on the roof gives you the safe code. We don't print safe codes."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "The lights flicker out, red symbols and whispers fill the stairwell, and you kick open the door to find Vice City covered in fog: a Silent Hill homage.",
+      "steps": []
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Marbelle Hotel location and safe code: How to find the Silent Hill Easter egg",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "How to Find the Marbelle Hotel - Location and Safe Code",
+        "url": "https://www.ign.com/wikis/gta-6/How_to_Find_the_Marbelle_Hotel",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "spooky"
+      ]
+    },
+    "where": "NW 8th Street, southern Crosstown",
+    "reward": "Cash and a Crowex watch from the safe"
+  },
+  {
+    "id": "gta-vi:entry:secret-movie-tv-nods",
+    "gameId": "gta-vi",
+    "slug": "secret-movie-tv-nods",
+    "category": "secrets",
+    "title": "Movie and TV nods players have found",
+    "summary": "Two pop-culture references reported in the first week, both from players' clips, so treat them as unconfirmed until we've seen them ourselves.",
+    "steps": [
+      "A car styled after Brian O'Conner's Eclipse from the Fast and Furious films: break into a garage on Vespucci Island for a chance at it. GamesRadar says it's in every version.",
+      "A Dexter nod: an apartment in the Trinity Apartments complex on Washington Island, with his tools of the trade on the roof."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "GamesRadar+",
+        "title": "GTA 6 is a movie and TV goldmine, as players discover everything from Fast and Furious cars to Dexter's apartment",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-is-a-movie-and-tv-goldmine-as-players-discover-everything-from-fast-and-furious-cars-to-dexters-apartment/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "GamesRadar is reporting players' social posts. Not yet checked in-game.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "explore"
+      ]
+    },
+    "where": "Vespucci Island and Washington Island"
+  },
+  {
+    "id": "gta-vi:entry:secret-spaceship-and-ufo-barn",
+    "gameId": "gta-vi",
+    "slug": "secret-spaceship-and-ufo-barn",
+    "category": "secrets",
+    "title": "Odd houses: the spaceship, the UFO barn and the year-round holidays",
+    "summary": "Some homes in Leonida are stranger than others. They're WAiNK Curiosities, so they also count toward a challenge.",
+    "steps": [
+      "Spaceship House: west Ambrosia, at Maple Ln and Cedar St.",
+      "Unidentified Animal Pen: a UFO-shaped barn on Kingston Rd, north Watson Bay.",
+      "Halloween House: central Capri. Christmas House: central Key Lento.",
+      "Scan each one with WAiNK."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All WAiNK Curiosities and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Curiosities",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "explore",
+        "chill"
+      ]
+    },
+    "needs": [
+      "Phone (WAiNK app)"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:secret-green-ooze",
+    "gameId": "gta-vi",
+    "slug": "secret-green-ooze",
+    "category": "secrets",
+    "title": "The green ooze and the pet cemetery",
+    "summary": "Two of the creepier Curiosities: a glowing green substance by some sewer stairs, and a roadside pet cemetery.",
+    "steps": [
+      "Intriguing Substance: by the sewer stairs in south East Lummox.",
+      "Pet Cemetery: on SR-73 in south Grayson.",
+      "The Selkie Hole is another Curiosity worth a look.",
+      "Scan them with WAiNK."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All WAiNK Curiosities and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Curiosities",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "spooky",
+        "explore"
+      ]
+    },
+    "needs": [
+      "Phone (WAiNK app)"
+    ]
+  },
+  {
     "id": "gta-vi:entry:vehicles-throwback-vehicles",
     "gameId": "gta-vi",
     "slug": "vehicles-throwback-vehicles",
@@ -12274,6 +13673,1719 @@
         "url": "https://www.ign.com/wikis/gta-6/Standout_Vehicles",
         "checkedAt": "2026-11-26",
         "supports": "Vehicle, location, access, type and sell value"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:fun-stunt-jump-tour",
+    "gameId": "gta-vi",
+    "slug": "fun-stunt-jump-tour",
+    "category": "fun",
+    "title": "Hit a stunt jump (and its bonus challenge)",
+    "summary": "Leonida has 130 stunt jumps on ramps, dirt mounds and construction sites. Each one also has its own bonus challenge, like clearing 250 ft or doing it in a particular vehicle, such as a yellow taxi.",
+    "steps": [
+      "Pick something fast and sturdy, then look for ramps around building sites and dirt tracks. Most jumps are in Vice-Dale County.",
+      "While you fly, the left stick steers the car and the right stick changes the speed of the cinematic camera. Click the right stick to leave the slow-motion camera.",
+      "Read the bonus challenge for that jump, then try again to clear it."
+    ],
+    "facts": [
+      {
+        "label": "Stunt jumps",
+        "value": "130 (of 397 stunts in total)"
+      },
+      {
+        "label": "Counts for",
+        "value": "100% completion and a trophy/achievement"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All Stunts in GTA 6",
+        "url": "https://www.ign.com/wikis/gta-6/Stunts",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "All GTA 6 Stunt Jumps and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "GTA 6 930.087.001 Patch Notes: November 30, 2026",
+        "url": "https://www.ign.com/wikis/gta-6/GTA_6_930.087.001_Patch_Notes:_November_30,_2026",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "A November 30 patch (930.087.001) fixed stunt jumps that registered wrongly and didn't give their reward. If an old jump never counted, try it again.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chaos",
+        "challenge"
+      ]
+    },
+    "where": "All five counties, mostly Vice-Dale County",
+    "needs": [
+      "A fast car or bike"
+    ],
+    "reward": "Counts toward 100% and the stunts trophy"
+  },
+  {
+    "id": "gta-vi:entry:fun-base-jumps",
+    "gameId": "gta-vi",
+    "slug": "fun-base-jumps",
+    "category": "fun",
+    "title": "BASE jump off the tallest towers",
+    "summary": "There are 25 BASE jumps, from skyscrapers to mountain tops. You fly through rings and try to beat a par time.",
+    "steps": [
+      "Find a BASE jump start, such as a tall apartment tower in the city or a peak like Mount Kalaga.",
+      "Jump, then press Cross/A to open your parachute.",
+      "Use L2/LT and R2/RT to turn. Push the left stick up to dive faster and pull it down to slow down. Go through every ring and land before the par time."
+    ],
+    "facts": [
+      {
+        "label": "BASE jumps",
+        "value": "25"
+      },
+      {
+        "label": "Goal",
+        "value": "Rings and a par time"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All GTA 6 BASE Jump Locations",
+        "url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "All Stunts in GTA 6",
+        "url": "https://www.ign.com/wikis/gta-6/Stunts",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "challenge",
+        "explore"
+      ]
+    },
+    "where": "Rooftops and peaks across Leonida",
+    "reward": "Counts toward 100% completion",
+    "controls": [
+      {
+        "action": "Open parachute",
+        "ps5": "Cross",
+        "xbox": "A",
+        "press": "tap",
+        "when": "After jumping"
+      },
+      {
+        "action": "Turn",
+        "ps5": "L2 / R2",
+        "xbox": "LT / RT",
+        "press": "hold",
+        "when": "Parachute open"
+      },
+      {
+        "action": "Faster / slower",
+        "ps5": "Left stick up / down",
+        "xbox": "Left stick up / down",
+        "press": "stick",
+        "when": "Parachute open"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:fun-aerial-stunts",
+    "gameId": "gta-vi",
+    "slug": "fun-aerial-stunts",
+    "category": "fun",
+    "title": "Fly under bridges and knife-edge between buildings",
+    "summary": "Two kinds of flying stunt: 202 Under the Bridge runs, where you take an aircraft through tight gaps, and 40 Knife Flights, where you tip the wings 90° to squeeze between buildings.",
+    "steps": [
+      "Get a plane or helicopter. A small, slow aircraft is easier to control.",
+      "Under the Bridge: line up early and fly level through the gap.",
+      "Knife Flights: roll the aircraft onto its side just before the gap between two buildings, then level out."
+    ],
+    "facts": [
+      {
+        "label": "Under the Bridge",
+        "value": "202"
+      },
+      {
+        "label": "Knife Flights",
+        "value": "40"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All Stunts in GTA 6",
+        "url": "https://www.ign.com/wikis/gta-6/Stunts",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "challenge",
+        "chaos"
+      ]
+    },
+    "needs": [
+      "An aircraft"
+    ],
+    "reward": "Counts toward 100% completion"
+  },
+  {
+    "id": "gta-vi:entry:fun-drone-races",
+    "gameId": "gta-vi",
+    "slug": "fun-drone-races",
+    "category": "fun",
+    "title": "Race a Top Fun drone through pink rings",
+    "summary": "There are 42 drone races. You start each one from a van, pay a flat fee, and fly a drone through every pink ring to the finish under a par time.",
+    "steps": [
+      "Find a Top Fun van and pay to enter. Once you've paid you can retry for free.",
+      "Don't miss a ring. Beating par unlocks the next race in that area.",
+      "They're hard. Treat the first run as practice to learn the route."
+    ],
+    "facts": [
+      {
+        "label": "Races",
+        "value": "42"
+      },
+      {
+        "label": "To unlock the next",
+        "value": "Beat par"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All GTA 6 Top Fun Drone Races",
+        "url": "https://www.ign.com/wikis/gta-6/Top_Fun_Drones",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "challenge"
+      ]
+    },
+    "needs": [
+      "Entry fee (cash)"
+    ],
+    "reward": "Rewards per race; all 42 count toward 100%"
+  },
+  {
+    "id": "gta-vi:entry:fun-shooting-ranges",
+    "gameId": "gta-vi",
+    "slug": "fun-shooting-ranges",
+    "category": "fun",
+    "title": "Shooting ranges with zombies, aliens and cops",
+    "summary": "There are 12 shooting ranges at two hubs: Rodgers Ranch & Shooting Range and Griffin Shooting Range. Each range lends you weapons and gives medals for meeting set conditions. Some ranges have themes like Zombies, Cops & Robbers and Aliens.",
+    "steps": [
+      "Go to either hub and pick a range.",
+      "Read the medal conditions before you start. Gold usually means speed and accuracy.",
+      "It's also a good way to practise aiming and train your Focus."
+    ],
+    "facts": [
+      {
+        "label": "Ranges",
+        "value": "12 at 2 hubs"
+      },
+      {
+        "label": "Later bonus",
+        "value": "Shooting-range medals unlock some combat cheats after the story"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All GTA 6 Shooting Ranges and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Shooting_Ranges",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Activities",
+        "url": "https://www.ign.com/wikis/gta-6/Activities",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "GTA 6 Cheats",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "challenge",
+        "chaos"
+      ]
+    },
+    "where": "Rodgers Ranch & Shooting Range, Griffin Shooting Range",
+    "reward": "Medals; trains Focus"
+  },
+  {
+    "id": "gta-vi:entry:fun-street-races",
+    "gameId": "gta-vi",
+    "slug": "fun-street-races",
+    "category": "fun",
+    "title": "Enter a street race",
+    "summary": "IGN lists 40 races across Leonida, each with a buy-in and its own rewards. Some races have other requirements too.",
+    "steps": [
+      "Check the map for a race, pay the buy-in, and pick a car that suits the course.",
+      "Learn the route on your first try. Winning pays more than placing."
+    ],
+    "facts": [
+      {
+        "label": "Races",
+        "value": "40"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All Race Locations in GTA 6",
+        "url": "https://www.ign.com/wikis/gta-6/Racing",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "challenge",
+        "money"
+      ]
+    },
+    "needs": [
+      "Buy-in (cash)",
+      "A car"
+    ],
+    "reward": "Cash and race rewards"
+  },
+  {
+    "id": "gta-vi:entry:fun-arcades-and-sports",
+    "gameId": "gta-vi",
+    "slug": "fun-arcades-and-sports",
+    "category": "fun",
+    "title": "Play the arcade games and sports",
+    "summary": "When you want a break from crime, there's mini golf, bowling, pool, golf, basketball, fishing and hunting, plus playable arcade cabinets like Bang For Your Buck and Street Trash 3: Dezombifier.",
+    "steps": [
+      "Look for an arcade cabinet in bars and arcades, or a mini golf course, bowling alley or pool table.",
+      "Fishing, pool, golf and petting animals also train your Focus."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All Playable Video Games and Arcades",
+        "url": "https://www.ign.com/wikis/gta-6/Games",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "All Sports in GTA 6",
+        "url": "https://www.ign.com/wikis/gta-6/Sports",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Activities",
+        "url": "https://www.ign.com/wikis/gta-6/Activities",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Fitness and Wellness Explained - How to Workout",
+        "url": "https://www.ign.com/wikis/gta-6/Fitness_and_Wellness_Explained",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chill"
+      ]
+    },
+    "reward": "Some count toward 100%; several train Focus"
+  },
+  {
+    "id": "gta-vi:entry:fun-train-your-stats",
+    "gameId": "gta-vi",
+    "slug": "fun-train-your-stats",
+    "category": "fun",
+    "title": "Train your stats: gym, cardio and Focus",
+    "summary": "Your three stats grow with practice. Lifting weights builds Health, cardio builds Stamina, and calm activities build Focus. A good thing to do between missions.",
+    "steps": [
+      "Health: lift weights.",
+      "Stamina: run, swim or cycle (cardio).",
+      "Focus: go fishing, play pool or golf, use a shooting range, or pet animals.",
+      "For a quick boost before a big mission, drink water and eat an apple. Together they top up all three stats."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Fitness and Wellness Explained - How to Workout",
+        "url": "https://www.ign.com/wikis/gta-6/Fitness_and_Wellness_Explained",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Beginner's Guide - 67 Tips and Tricks",
+        "url": "https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "How Focus Works",
+        "url": "https://www.ign.com/wikis/gta-6/How_Focus_Works",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chill"
+      ]
+    },
+    "reward": "Permanently higher stats"
+  },
+  {
+    "id": "gta-vi:entry:fun-curiosity-hunt",
+    "gameId": "gta-vi",
+    "slug": "fun-curiosity-hunt",
+    "category": "fun",
+    "title": "Go on a WAiNK curiosity hunt",
+    "summary": "Your phone's WAiNK app has 35 Curiosities: odd things around Leonida worth a photo. You get a notification when one is nearby, and scanning any four completes a challenge. A perfect relaxed hour.",
+    "steps": [
+      "When the notification pops up, open your phone (D-pad Up), choose WAiNK and scan the thing.",
+      "An easy first loop: the Spaceship House in west Ambrosia (Maple Ln/Cedar St), the UFO-shaped Unidentified Animal Pen on Kingston Rd in north Watson Bay, the Halloween House in central Capri and the Christmas House in central Key Lento.",
+      "Other good ones: the Desert Island Piano (far west Shoeless Keys), the Mermaid Display (Oceanarium, Catalan Key docks) and the Promotional Sand Vehicles (east Ocean Beach)."
+    ],
+    "facts": [
+      {
+        "label": "Curiosities",
+        "value": "35"
+      },
+      {
+        "label": "Challenge",
+        "value": "Scan any 4"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All WAiNK Curiosities and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Curiosities",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "explore",
+        "chill"
+      ]
+    },
+    "needs": [
+      "Phone (WAiNK app)"
+    ],
+    "reward": "A challenge for scanning 4"
+  },
+  {
+    "id": "gta-vi:entry:fun-strange-carcasses",
+    "gameId": "gta-vi",
+    "slug": "fun-strange-carcasses",
+    "category": "fun",
+    "title": "Find the three strange creature carcasses",
+    "summary": "Three of the WAiNK Curiosities are carcasses of creatures nobody can identify, washed up on remote shores. Nobody has explained them yet, which is exactly why they're fun.",
+    "steps": [
+      "Abismo Key: on the south shore.",
+      "Wetman Bay: on the south shore of a central island.",
+      "Goose Key, by Mile Zero Air Station: on the north shore.",
+      "Scan each one with WAiNK. You'll want a boat."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All WAiNK Curiosities and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Curiosities",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "spooky",
+        "explore"
+      ]
+    },
+    "needs": [
+      "A boat",
+      "Phone (WAiNK app)"
+    ],
+    "reward": "Counts toward the WAiNK Curiosities"
+  },
+  {
+    "id": "gta-vi:entry:fun-rocket-debris",
+    "gameId": "gta-vi",
+    "slug": "fun-rocket-debris",
+    "category": "fun",
+    "title": "Track down the crashed C0-B8 rocket",
+    "summary": "Pieces of a rocket called the C0-B8 are scattered across Leonida, and all of them are WAiNK Curiosities. A good excuse for a long drive and a boat trip.",
+    "steps": [
+      "The engine is in the western Moreau mountains, near the MacAlister Gold Mine.",
+      "The debris and the fairing are in the Featherstone Islands, so bring a boat.",
+      "Scan each piece with WAiNK."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All WAiNK Curiosities and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Curiosities",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "explore"
+      ]
+    },
+    "needs": [
+      "A boat",
+      "Phone (WAiNK app)"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:fun-cheats-sandbox",
+    "gameId": "gta-vi",
+    "slug": "fun-cheats-sandbox",
+    "category": "fun",
+    "title": "Play with cheats after the story",
+    "summary": "GTA VI's cheats unlock only after you finish the story. Each cheat has its own challenge to unlock it, and many unlock while you play normally. Turning one on stops you saving and stops trophies and achievements.",
+    "steps": [
+      "After the credits, open the pause menu, go to Progress and find the Cheats tab on the far right. It lists every cheat and the challenge that unlocks it.",
+      "To enter a cheat, take out your phone (D-pad Up), hold L1+R1 (LB+RB on Xbox) and press the D-pad sequence. It's the same on PS5 and Xbox. (PC Gamer describes it as holding L1 and pressing R1.)",
+      "Make a manual save first: cheats turn off saving, so reload that save to save again or earn trophies.",
+      "There's no invincibility cheat and no cheat to lower your wanted level."
+    ],
+    "facts": [
+      {
+        "label": "Unlocks",
+        "value": "After the story, one challenge per cheat"
+      },
+      {
+        "label": "Side effects",
+        "value": "No saving, no trophies/achievements while active"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "GTA 6 Cheats",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "All GTA 6 cheats and how to unlock them",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 cheats and how to unlock them for PS5 and Xbox",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chaos"
+      ]
+    },
+    "needs": [
+      "Story finished",
+      "The cheat's unlock challenge done"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:fun-cheat-codes-list",
+    "gameId": "gta-vi",
+    "slug": "fun-cheat-codes-list",
+    "category": "fun",
+    "title": "Cheat codes both big guides agree on",
+    "summary": "We only list a code when IGN and PC Gamer give the same button sequence. Every code is entered on the D-pad with your phone out and L1+R1 / LB+RB held. Each cheat must be unlocked first, after the story.",
+    "steps": [
+      "$250,000: Up, Right, Down, Left, Up, Left, Down, Right. Unlock: Make $250,000 from fenced goods (IGN).",
+      "Drunk: Up, Left, Right, Up, Up, Left, Right, Up, Left, Right. Unlock: Spend $2,500 on alcohol.",
+      "Raise Heat: Left, Down, Right, Down, Up, Down, Up. Unlock: Lose a 3-star wanted level 25 times (IGN).",
+      "Unlimited Focus: Down, Up, Up, Down, Up, Down, Up, Down, Up, Right. Unlock: 100 headshot kills (IGN).",
+      "Body Armor: Down, Up, Left, Up, Up, Up, Up, Up, Down, Down. Unlock: Complete 100 workouts.",
+      "Max Ammo: Down, Up, Right, Down, Left, Left, Up, Up, Down, Left. Unlock: Shooting-range bronze medals or better (IGN says 25, PC Gamer 20).",
+      "Infinite Ammo: Down, Up, Right, Down, Left, Left, Up, Down, Down, Down. Unlock: 25 shooting-range silver medals or better.",
+      "All Explosive Weapons: Right, Up, Left, Up, Right, Up, Left, Up, Left. Unlock: Throw 100 grenades.",
+      "Exploding Bottles: Down, Up, Left, Left, Right, Down, Down, Up, Left. Unlock: Throw 100 molotovs.",
+      "Explosive Shotgun: Down, Up, Right, Down, Left, Down, Up, Right, Down, Left. Unlock: Hit 100 enemies with explosive damage.",
+      "Hauners H-AT: Right, Up, Left, Up, Right, Up, Left, Up, Up. Unlock: Blow up 100 vehicles.",
+      "Attack Force (hits launch people): Down, Up, Left, Left, Right, Down, Down, Up, Down. Unlock: Knock out or kill 100 enemies with melee (IGN).",
+      "Exploding sports balls: Down, Up, Left, Left, Right, Down, Down, Up, Right. Unlock: Hit 20 enemies with explosive damage (IGN).",
+      "Vehicle Force (crashes launch people): Down, Up, Left, Left, Right, Down, Left, Up, Down. Unlock: Kill 25 enemies with a vehicle.",
+      "Spawn a Maibatsu Boomazoom: Left, Up, Right, Down, Left, Left, Up, Left. Unlock: Complete 5 shopping challenges (IGN)."
+    ],
+    "facts": [
+      {
+        "label": "Codes listed",
+        "value": "15"
+      },
+      {
+        "label": "Why not all 61",
+        "value": "IGN says its list is still being tested; we skip any code the two sources don't both give"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "GTA 6 Cheats",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "All GTA 6 cheats and how to unlock them",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "Same codes on PS5 and Xbox. Cheats turn off saving and trophies/achievements until you reload.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "timing": "may-change",
+    "needs": [
+      "Story finished",
+      "Cheat unlocked in Progress > Cheats"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:fun-hangout-ideas-with-friends",
+    "gameId": "gta-vi",
+    "slug": "fun-hangout-ideas-with-friends",
+    "category": "fun",
+    "title": "Couch challenges to try with friends",
+    "summary": "GTA VI is single-player and there's no GTA Online for it yet, but passing the controller around still works. These are our own house-rule ideas built on real activities in the game, not official modes.",
+    "steps": [
+      "Stunt-jump relay: everyone gets one try at the same jump's bonus challenge, and the best landing wins.",
+      "Drone par-off: take turns on one Top Fun drone race. Closest to par buys the next round of snacks.",
+      "Range duel: same shooting range, same weapon, highest medal wins.",
+      "Curiosity scavenger hunt: one player picks a WAiNK Curiosity from this guide, and the other has to find and scan it without the map pin."
+    ],
+    "facts": [
+      {
+        "label": "Players",
+        "value": "Pass-the-controller (single-player game)"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "All Stunts in GTA 6",
+        "url": "https://www.ign.com/wikis/gta-6/Stunts",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "All GTA 6 Top Fun Drone Races",
+        "url": "https://www.ign.com/wikis/gta-6/Top_Fun_Drones",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "All GTA 6 Shooting Ranges and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Shooting_Ranges",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "All WAiNK Curiosities and Locations",
+        "url": "https://www.ign.com/wikis/gta-6/Curiosities",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "When is GTA 6 Online coming out?",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-online-multiplayer/",
+        "checkedAt": "2026-12-07",
+        "supports": "No multiplayer at launch"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "challenge",
+        "chaos"
+      ]
+    }
+  },
+  {
+    "id": "gta-vi:entry:controls-driving-extras",
+    "gameId": "gta-vi",
+    "slug": "controls-driving-extras",
+    "category": "controls",
+    "title": "Driving controls the game doesn't mention",
+    "summary": "Cars can do much more than go and stop: duck down, roll the windows, signal, leave the engine running, ride in the back, or curse at another driver.",
+    "steps": [
+      "Hold D-pad Left, then push the right stick up to open the vehicle menu: windows, roof, hazard lights, trunk, and the anchor on boats.",
+      "Ducking hides you from view, but cops still recognise the car if it has heat on it."
+    ],
+    "facts": [
+      {
+        "label": "Scheme shown",
+        "value": "Default (Classic differences noted)"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Controls Guide",
+        "url": "https://www.ign.com/wikis/gta-6/Controls_Guide",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "15 things GTA 6 doesn't tell you can do with your car",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-car-tips-tricks-secrets/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "How to enable classic controls in GTA 6",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-classic-controls/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chill"
+      ]
+    },
+    "controls": [
+      {
+        "action": "Handbrake",
+        "ps5": "Cross",
+        "xbox": "A",
+        "press": "hold",
+        "when": "Driving"
+      },
+      {
+        "action": "Horn / nitrous",
+        "ps5": "L3",
+        "xbox": "LS",
+        "press": "tap",
+        "when": "Driving"
+      },
+      {
+        "action": "Headlights",
+        "ps5": "Circle",
+        "xbox": "B",
+        "press": "tap",
+        "when": "Driving",
+        "classic": {
+          "ps5": "Square",
+          "xbox": "X"
+        }
+      },
+      {
+        "action": "Duck / hide in the seat",
+        "ps5": "Circle",
+        "xbox": "B",
+        "press": "hold",
+        "when": "In a vehicle",
+        "classic": {
+          "ps5": "Square",
+          "xbox": "X"
+        },
+        "note": "Cops still spot a car with heat"
+      },
+      {
+        "action": "Indicators",
+        "ps5": "D-pad Left / Right",
+        "xbox": "D-pad Left / Right",
+        "press": "tap",
+        "when": "Driving"
+      },
+      {
+        "action": "Vehicle menu (windows, roof, hazards, trunk)",
+        "ps5": "D-pad Left, then right stick up",
+        "xbox": "D-pad Left, then right stick up",
+        "press": "combo",
+        "when": "In a vehicle"
+      },
+      {
+        "action": "Slam the door on someone / side kick on a bike",
+        "ps5": "Square",
+        "xbox": "X",
+        "press": "tap",
+        "when": "In a vehicle",
+        "classic": {
+          "ps5": "Circle",
+          "xbox": "B"
+        }
+      },
+      {
+        "action": "Road rage (curse at a driver)",
+        "ps5": "R3",
+        "xbox": "RS",
+        "press": "tap",
+        "when": "Driving"
+      },
+      {
+        "action": "Leave with the engine running",
+        "ps5": "Triangle",
+        "xbox": "Y",
+        "press": "double-tap",
+        "when": "In a vehicle",
+        "note": "A boat keeps its course"
+      },
+      {
+        "action": "Get in the back seat",
+        "ps5": "Triangle",
+        "xbox": "Y",
+        "press": "hold",
+        "when": "At a rear door"
+      },
+      {
+        "action": "Talk to people from the car",
+        "ps5": "D-pad Up",
+        "xbox": "D-pad Up",
+        "press": "hold",
+        "when": "In a vehicle"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-combat-aiming",
+    "gameId": "gta-vi",
+    "slug": "controls-combat-aiming",
+    "category": "controls",
+    "title": "Aiming and fighting: the hidden extras",
+    "summary": "Quick-swap weapons without the wheel, change shoulders, throw without switching weapons, zoom a scope, and tighten your spread.",
+    "steps": [
+      "Shooting from a vehicle uses R1/RB, not R2/RT.",
+      "Out of a fight, Square/X is a non-lethal shove or slap."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Controls Guide",
+        "url": "https://www.ign.com/wikis/gta-6/Controls_Guide",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Secret Controls the Game Doesn't Tell You",
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chaos"
+      ]
+    },
+    "controls": [
+      {
+        "action": "Take cover",
+        "ps5": "R1",
+        "xbox": "RB",
+        "press": "tap",
+        "when": "On foot"
+      },
+      {
+        "action": "Holster weapon",
+        "ps5": "L1",
+        "xbox": "LB",
+        "press": "tap",
+        "when": "On foot"
+      },
+      {
+        "action": "Loadout (weapon wheel)",
+        "ps5": "L1",
+        "xbox": "LB",
+        "press": "hold",
+        "when": "On foot"
+      },
+      {
+        "action": "Quick-swap weapon",
+        "ps5": "Triangle",
+        "xbox": "Y",
+        "press": "tap",
+        "when": "While aiming"
+      },
+      {
+        "action": "Switch shoulder",
+        "ps5": "D-pad Left",
+        "xbox": "D-pad Left",
+        "press": "tap",
+        "when": "While aiming"
+      },
+      {
+        "action": "Zoom scope",
+        "ps5": "D-pad Up / Down",
+        "xbox": "D-pad Up / Down",
+        "press": "tap",
+        "when": "Aiming a scope"
+      },
+      {
+        "action": "Optic / tighter spread",
+        "ps5": "R3",
+        "xbox": "RS",
+        "press": "tap",
+        "when": "While aiming"
+      },
+      {
+        "action": "Quick throw",
+        "ps5": "R1",
+        "xbox": "RB",
+        "press": "hold",
+        "when": "While aiming"
+      },
+      {
+        "action": "Shoot from a vehicle (drive-by)",
+        "ps5": "R1",
+        "xbox": "RB",
+        "press": "hold",
+        "when": "In a vehicle"
+      },
+      {
+        "action": "Melee lock-on",
+        "ps5": "L2",
+        "xbox": "LT",
+        "press": "hold",
+        "when": "In a fist fight"
+      },
+      {
+        "action": "Grapple, then throw",
+        "ps5": "R2, then R2 again",
+        "xbox": "RT, then RT again",
+        "press": "tap",
+        "when": "In a fist fight"
+      },
+      {
+        "action": "Punch",
+        "ps5": "Square",
+        "xbox": "X",
+        "press": "tap",
+        "when": "In a fist fight",
+        "classic": {
+          "ps5": "Circle",
+          "xbox": "B"
+        }
+      },
+      {
+        "action": "Block / dodge",
+        "ps5": "Cross",
+        "xbox": "A",
+        "press": "tap",
+        "when": "In a fist fight"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-heal-and-focus",
+    "gameId": "gta-vi",
+    "slug": "controls-heal-and-focus",
+    "category": "controls",
+    "title": "Heal, Adrenaline and Focus: your special abilities",
+    "summary": "Your \"special abilities\" are Focus, which slows time and highlights things, and your healing items. Knowing the buttons saves your life mid-fight.",
+    "steps": [
+      "Focus highlights loot for up to 30 seconds, with a 2-second cooldown. Green is cash, purple is drugs, gold is jewellery, and yellow is collectibles and unique weapons.",
+      "Aim while in Focus to get Combat Focus: slow motion with weak spots shown. It drains the meter.",
+      "You can carry up to 5 Zombix. Adrenaline overfills all your stats for a while."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "How Focus Works",
+        "url": "https://www.ign.com/wikis/gta-6/How_Focus_Works",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Controls Guide",
+        "url": "https://www.ign.com/wikis/gta-6/Controls_Guide",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chaos"
+      ]
+    },
+    "controls": [
+      {
+        "action": "Focus",
+        "ps5": "L3 + R3",
+        "xbox": "LS + RS",
+        "press": "combo"
+      },
+      {
+        "action": "Heal (Zombix)",
+        "ps5": "Hold L1, then Square",
+        "xbox": "Hold LB, then X",
+        "press": "combo"
+      },
+      {
+        "action": "Adrenaline",
+        "ps5": "Hold L1, then Triangle",
+        "xbox": "Hold LB, then Y",
+        "press": "combo"
+      },
+      {
+        "action": "Look behind you",
+        "ps5": "R3",
+        "xbox": "RS",
+        "press": "hold",
+        "when": "On foot"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-partner-and-swap",
+    "gameId": "gta-vi",
+    "slug": "controls-partner-and-swap",
+    "category": "controls",
+    "title": "Partner controls: swap, split up, two cars",
+    "summary": "Jason and Lucia can split up to shake the cops, drive two cars at once, and swap control any time you're free to.",
+    "steps": [
+      "Splitting up clears your partner's heat.",
+      "Two cars: tell your partner to drive (hold D-pad Right + Cross/A), get into another car, then hold D-pad Right + Square/X so they follow you."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Secret Controls the Game Doesn't Tell You",
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chaos"
+      ]
+    },
+    "controls": [
+      {
+        "action": "Partner menu",
+        "ps5": "D-pad Right",
+        "xbox": "D-pad Right",
+        "press": "hold"
+      },
+      {
+        "action": "Swap character",
+        "ps5": "Hold D-pad Right + Cross",
+        "xbox": "Hold D-pad Right + A",
+        "press": "combo"
+      },
+      {
+        "action": "Split up",
+        "ps5": "Hold D-pad Right + Triangle",
+        "xbox": "Hold D-pad Right + Y",
+        "press": "combo"
+      },
+      {
+        "action": "Partner follows in their car",
+        "ps5": "Hold D-pad Right + Square",
+        "xbox": "Hold D-pad Right + X",
+        "press": "combo",
+        "when": "Each in a car"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-on-foot-extras",
+    "gameId": "gta-vi",
+    "slug": "controls-on-foot-extras",
+    "category": "controls",
+    "title": "On foot: little moves that make it feel alive",
+    "summary": "Slide over car bonnets, inspect things in first person, flip the bird, rest, or quickly toggle the radio on your earbuds.",
+    "steps": [
+      "First-person inspect only works while standing still. R2/RT zooms.",
+      "Double-tapping D-pad Left toggles the radio, and it works on foot if you have earbuds."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "Controls Guide",
+        "url": "https://www.ign.com/wikis/gta-6/Controls_Guide",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Secret Controls the Game Doesn't Tell You",
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "How to enable classic controls in GTA 6",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-classic-controls/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "IGN's table lists \"hold R1\" for flipping the bird on foot. PC Gamer, Push Square and GamesRadar all say aim (L2/LT) first, so we show that.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chill"
+      ]
+    },
+    "controls": [
+      {
+        "action": "Run",
+        "ps5": "L3",
+        "xbox": "LS",
+        "press": "tap",
+        "when": "On foot",
+        "classic": {
+          "ps5": "Cross",
+          "xbox": "A"
+        }
+      },
+      {
+        "action": "Jump / climb",
+        "ps5": "Cross",
+        "xbox": "A",
+        "press": "tap",
+        "when": "On foot",
+        "classic": {
+          "ps5": "Square",
+          "xbox": "X"
+        }
+      },
+      {
+        "action": "Crouch",
+        "ps5": "Circle",
+        "xbox": "B",
+        "press": "tap",
+        "when": "On foot",
+        "classic": {
+          "ps5": "L3",
+          "xbox": "LS"
+        }
+      },
+      {
+        "action": "Rest",
+        "ps5": "Circle",
+        "xbox": "B",
+        "press": "hold",
+        "when": "On foot",
+        "classic": {
+          "ps5": "Hold L3",
+          "xbox": "Hold LS"
+        }
+      },
+      {
+        "action": "Slide over a car bonnet",
+        "ps5": "Cross",
+        "xbox": "A",
+        "press": "tap",
+        "when": "While running at a car"
+      },
+      {
+        "action": "Inspect in first person",
+        "ps5": "Hold L2, then R3",
+        "xbox": "Hold LT, then RS",
+        "press": "combo",
+        "when": "Standing still"
+      },
+      {
+        "action": "Flip the bird",
+        "ps5": "Hold L2, then R1",
+        "xbox": "Hold LT, then RB",
+        "press": "combo",
+        "when": "On foot",
+        "note": "In a car (unarmed): hold R1/RB"
+      },
+      {
+        "action": "Quick navigation (then R3 to set a waypoint)",
+        "ps5": "D-pad Down",
+        "xbox": "D-pad Down",
+        "press": "hold"
+      },
+      {
+        "action": "Radio on / off",
+        "ps5": "D-pad Left",
+        "xbox": "D-pad Left",
+        "press": "double-tap",
+        "when": "In a vehicle, or on foot with earbuds"
+      },
+      {
+        "action": "Reject a phone call",
+        "ps5": "Circle",
+        "xbox": "B",
+        "press": "tap",
+        "when": "Phone ringing"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-flip-car-push-boat",
+    "gameId": "gta-vi",
+    "slug": "controls-flip-car-push-boat",
+    "category": "controls",
+    "title": "Flip your car back over (or push a boat)",
+    "summary": "Rolled your car, or beached a boat? You can push it back yourself.",
+    "steps": [
+      "Get out and walk into the vehicle until your character leans into a pushing stance.",
+      "Hold Square/X to push it upright, or back into the water."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "IGN",
+        "title": "How to Flip Your Car Back Over in GTA 6",
+        "url": "https://www.ign.com/wikis/gta-6/How_to_Flip_a_Car",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "How to flip a car in GTA 6",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-flip-car/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "PC Gamer mentions L3 to shove. IGN and GamesRadar both say Square/X, so that's what we show.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "controls": [
+      {
+        "action": "Push / flip",
+        "ps5": "Square",
+        "xbox": "X",
+        "press": "hold",
+        "when": "In the pushing stance"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-outfit-from-trunk",
+    "gameId": "gta-vi",
+    "slug": "controls-outfit-from-trunk",
+    "category": "controls",
+    "title": "Change clothes from your car's trunk",
+    "summary": "Store up to five outfits in your personal vehicle's trunk, then change on the spot. It's the quickest way to clear the outfit heat icon.",
+    "steps": [
+      "At a wardrobe, add an outfit to the trunk with Square/X. It holds up to 5.",
+      "At your car: hold L1/LB, press R1/RB to reach Items, choose the hanger, cycle outfits with L2/R2 (LT/RT) and press Cross/A to change."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Wanted Guide - How to Escape the Cops and Clear Heat",
+        "url": "https://www.ign.com/wikis/gta-6/Wanted_Guide_-_How_to_Escape_the_Cops_and_Clear_Heat",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chill"
+      ]
+    },
+    "needs": [
+      "A personal vehicle"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-ride-skips",
+    "gameId": "gta-vi",
+    "slug": "controls-ride-skips",
+    "category": "controls",
+    "title": "Skip a taxi, RydeMe, bus or train ride",
+    "summary": "Long ride? You can skip it.",
+    "steps": [
+      "Taxi or RydeMe: aim at the driver (L2/LT), then press Triangle/Y. Skipping costs an extra $100.",
+      "Bus or train: hold Triangle/Y to skip to your stop."
+    ],
+    "facts": [
+      {
+        "label": "Taxi/RydeMe skip cost",
+        "value": "$100 extra"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Secret Controls the Game Doesn't Tell You",
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:controls-dualsense-speed-limit",
+    "gameId": "gta-vi",
+    "slug": "controls-dualsense-speed-limit",
+    "category": "controls",
+    "title": "PS5: feel the speed limit in your trigger",
+    "summary": "With adaptive triggers on, the first point of resistance on R2 is the speed limit. It's handy when you don't want to attract the police.",
+    "steps": [
+      "On PS5, go to Settings > Controller and make sure the DualSense adaptive triggers are on.",
+      "While driving, ease R2 down until you feel the first resistance point. That's the speed limit."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "PC Gamer",
+        "title": "15 hidden GTA 6 controls and features you should know about",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": "One source so far (PC Gamer).",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "platformIds": [
+      "ps5"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-classic-scheme-differences",
+    "gameId": "gta-vi",
+    "slug": "controls-classic-scheme-differences",
+    "category": "controls",
+    "title": "Classic controls: what moves where",
+    "summary": "Coming from older GTA games? The Classic scheme puts run back on Cross/A. Here's everything that changes, so you can pick confidently.",
+    "steps": [
+      "Go to Options/Menu > Settings > Control Scheme and pick Classic. Square/X restores the default.",
+      "Everything not in the table stays the same as Default."
+    ],
+    "facts": [],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "GamesRadar+",
+        "title": "How to enable classic controls in GTA 6",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-classic-controls/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Controls Guide",
+        "url": "https://www.ign.com/wikis/gta-6/Controls_Guide",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "controls": [
+      {
+        "action": "Run",
+        "ps5": "L3 (Default)",
+        "xbox": "LS (Default)",
+        "press": "tap",
+        "classic": {
+          "ps5": "Cross",
+          "xbox": "A"
+        }
+      },
+      {
+        "action": "Jump / climb",
+        "ps5": "Cross (Default)",
+        "xbox": "A (Default)",
+        "press": "tap",
+        "classic": {
+          "ps5": "Square",
+          "xbox": "X"
+        }
+      },
+      {
+        "action": "Melee",
+        "ps5": "Square (Default)",
+        "xbox": "X (Default)",
+        "press": "tap",
+        "classic": {
+          "ps5": "Circle",
+          "xbox": "B"
+        }
+      },
+      {
+        "action": "Crouch",
+        "ps5": "Circle (Default)",
+        "xbox": "B (Default)",
+        "press": "tap",
+        "classic": {
+          "ps5": "L3",
+          "xbox": "LS"
+        }
+      },
+      {
+        "action": "Headlights",
+        "ps5": "Circle (Default)",
+        "xbox": "B (Default)",
+        "press": "tap",
+        "when": "In a vehicle",
+        "classic": {
+          "ps5": "Square",
+          "xbox": "X"
+        }
+      },
+      {
+        "action": "Duck in a car",
+        "ps5": "Circle (Default)",
+        "xbox": "B (Default)",
+        "press": "hold",
+        "when": "In a vehicle",
+        "classic": {
+          "ps5": "Square",
+          "xbox": "X"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-custom-bindings",
+    "gameId": "gta-vi",
+    "slug": "controls-custom-bindings",
+    "category": "controls",
+    "title": "Custom button layouts (and what about PC?)",
+    "summary": "In the game you choose one of three schemes (Default, Classic or Left-Handed), and you can switch accessibility taps to holds. For full button-by-button remapping, use your console's own accessibility settings. There's no PC version yet.",
+    "steps": [
+      "In-game: Settings > Control Scheme for the three layouts. The accessibility options include making some taps and holds easier.",
+      "Console-wide remapping: PS5 and Xbox both let you reassign buttons in their system accessibility settings. This changes every game, so remember to switch it back.",
+      "PC: Rockstar hasn't announced a PC version. PC Gamer reports that Take-Two's takedown notices mention a future \"commercial release\", with no date. Unofficial PC ports come from leaked builds. We don't link them or list their key bindings."
+    ],
+    "facts": [
+      {
+        "label": "In-game schemes",
+        "value": "Default, Classic, Left-Handed"
+      },
+      {
+        "label": "PC version",
+        "value": "Not announced (checked 2026-12-07)"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "GamesRadar+",
+        "title": "How to enable classic controls in GTA 6",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-classic-controls/",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6 Has an Easy Mode Buried in an Impressive Range of Accessibility Options",
+        "url": "https://www.pushsquare.com/news/2026/11/gta-6-has-an-easy-mode-buried-in-an-impressive-range-of-accessibility-options",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "While issuing takedowns against thousands of unofficial GTA 6 port projects online, Take-Two casually confirmed its own 'commercial release' of GTA 6 on PC",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/while-issuing-takedowns-against-thousands-of-unofficial-gta-6-port-projects-online-take-two-casually-confirmed-its-own-commercial-release-of-gta-6-on-pc/",
+        "checkedAt": "2026-12-07"
       }
     ],
     "platformNote": null,

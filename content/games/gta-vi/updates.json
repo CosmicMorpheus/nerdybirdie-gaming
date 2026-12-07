@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "date": "2026-12-07",
+      "title": "More fun every session",
+      "items": [
+        "New \"What should I do next?\" picker on the GTA VI page, the guides hub and Fun things to do: say whether you have 15 minutes or an hour (or ask for something random) and pick a mood. It suggests something you haven't checked off, spoiler-free.",
+        "New sections: Fun things to do (stunts, BASE jumps, drone races, shooting ranges, curiosity hunts, cheats after the story, couch challenges) and Controls people miss (driving, aiming, healing and Focus, partner swaps, Classic differences), with tables for PS5 and Xbox.",
+        "Easter eggs & secrets grew from 2 to 17: the lighthouse mystery, the mushroom trip, the Hell Hole party, the President's Bunker and its brainwashing sequel, the Evergreen Cabin and more. Spoilers stay hidden until you reveal them, and theories are labelled as theories.",
+        "The Malibu Club (Vice City) easter egg is now Confirmed: two guides agree on all 12 substations. The station list is behind a spoiler reveal, and RydeMe fast travel and auto-drive break it.",
+        "Better gameplay settings: easier combat and driving without losing trophies, fixing a too-dark picture, a cleaner HUD, what to expect from 30fps and PS5 Pro, and the current first-person glitch (marked \"may be patched\").",
+        "Cards now show where to go, what you need, the reward and when they were last verified. Tap ☆ to save favorites, and filter by console, Story or Online, and activity. GTA Online for GTA VI isn't out, and the guide says so instead of guessing."
+      ]
+    },
+    {
       "date": "2026-11-28",
       "title": "Hurricanes",
       "items": [

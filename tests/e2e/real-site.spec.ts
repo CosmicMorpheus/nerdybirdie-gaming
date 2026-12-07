@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const REAL = 'http://localhost:4321';
-const PAGES = ['/', '/games/', '/games/gta-vi/', '/games/gta-vi/achievements/', '/games/gta-vi/guides/', '/games/gta-vi/guides/tips/', '/games/gta-vi/guides/walkthrough/', '/games/gta-vi/guides/collectibles/', '/games/gta-vi/map/', '/account/', '/progress/', '/search/', '/about/', '/privacy/', '/corrections/', '/credits/', '/updates/'];
+const PAGES = ['/', '/games/', '/games/gta-vi/', '/games/gta-vi/achievements/', '/games/gta-vi/guides/', '/games/gta-vi/guides/tips/', '/games/gta-vi/guides/fun/', '/games/gta-vi/guides/controls/', '/games/gta-vi/guides/secrets/', '/games/gta-vi/guides/settings/', '/games/gta-vi/guides/walkthrough/', '/games/gta-vi/guides/collectibles/', '/games/gta-vi/map/', '/account/', '/progress/', '/search/', '/about/', '/privacy/', '/corrections/', '/credits/', '/updates/'];
 
 test('COZMC links are exact, separate, and open safely', async ({ page }) => {
   await page.goto(REAL + '/');
@@ -88,7 +88,7 @@ test('real guide entries: every entry cites a source with a check date', async (
   for (const e of await entries.all()) {
     await e.getByRole('button', { name: /More details/ }).click();
     await e.locator('summary', { hasText: 'Sources and last checked' }).click();
-    await expect(e.locator('.sources-box a').first()).toHaveAttribute('href', /^https:\/\/(www\.rockstargames\.com|www\.ign\.com|www\.youtube\.com)\//);
+    await expect(e.locator('.sources-box a').first()).toHaveAttribute('href', /^https:\/\/(www\.rockstargames\.com|www\.ign\.com|www\.youtube\.com|www\.gamesradar\.com|www\.pcgamer\.com|www\.pushsquare\.com|www\.videogameschronicle\.com|www\.powerpyx\.com)\//);
     await expect(e.locator('.sources-box')).toContainText(/checked \d{4}-\d{2}-\d{2}/);
   }
 });

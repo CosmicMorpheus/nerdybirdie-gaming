@@ -5,6 +5,8 @@ export interface SearchDoc {
   text: string;
   url: string;
   kind: string;
+  /** Game short title, for the Game filter. Absent for site pages. */
+  game?: string;
 }
 
 export function normalize(s: string): string {

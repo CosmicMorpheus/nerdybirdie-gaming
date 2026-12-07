@@ -56,7 +56,7 @@ test('search and filters: section, spoiler level, verification, done', async ({ 
   await page.goto(G);
   await ready(page);
   const rows = page.locator('li.entry');
-  await expect(rows).toHaveCount(7); // test build shows the draft too, labelled
+  await expect(rows).toHaveCount(9); // test build shows the draft too, labelled
   await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('FIXTURE-SECRET');
   await expect(rows).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('fx-walk');
@@ -116,8 +116,8 @@ test('home HUD counts achievements and guide entries', async ({ page }) => {
   await page.goto('http://localhost:4322/');
   const hud = page.locator('.hud');
   await expect(hud.locator('.hud-meter', { hasText: 'Achievements' })).toContainText('1/7');
-  await expect(hud.locator('.hud-meter', { hasText: 'Guide entries' })).toContainText('1/7'); // 7 entries in the test build
-  await expect(hud).toContainText('2 of 14 checked off');
+  await expect(hud.locator('.hud-meter', { hasText: 'Guide entries' })).toContainText('1/9'); // 9 entries in the test build
+  await expect(hud).toContainText('2 of 16 checked off');
   await expect(hud).toContainText("not the game's own 100%");
 });
 
@@ -165,4 +165,61 @@ test('every guide checkbox is labelled by its entry title (no duplicate ids)', a
   const dupes = await page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map((e) => e.id); return ids.filter((id, i) => ids.indexOf(id) !== i); });
   expect(dupes).toEqual([]);
   for (const c of await page.locator('li.entry input[type=checkbox]').all()) await expect(c).toHaveAccessibleName(/Fixture entry/);
+});
+
+test('What should I do next? suggests an unfinished idea, saves it as a favorite, and says when nothing fits', async ({ page }) => {
+  await page.goto(G + 'fun/');
+  await ready(page);
+  const next = page.locator('section.nextup');
+  await next.getByRole('button', { name: 'I have 15 minutes' }).click();
+  const idea = next.locator('article.idea');
+  await expect(idea.getByRole('heading', { name: 'Fixture entry fx-fun-1' })).toBeVisible();
+  await expect(idea).toContainText('Fixture Beach');
+  await expect(idea.getByRole('link', { name: /Open the guide/ })).toHaveAttribute('href', '/games/gta-vi/guides/fun/#entry-fx-fun-1');
+  await idea.getByRole('button', { name: /Save to favorites/ }).click();
+  await expect(idea.getByRole('button', { name: /Saved to favorites/ })).toHaveAttribute('aria-pressed', 'true');
+  // The guide list shows the same favorite, and the Favorites filter keeps it.
+  await page.getByRole('button', { name: '★ Favorites' }).click();
+  await expect(page.locator('li.entry')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Favorite: Fixture entry fx-fun-1' })).toHaveAttribute('aria-pressed', 'true');
+  // Check it off: it is never suggested again, and the picker says nothing fits rather than guessing.
+  await page.getByRole('checkbox', { name: 'Fixture entry fx-fun-1', exact: true }).check();
+  await next.getByRole('button', { name: 'I have 15 minutes' }).click();
+  await expect(next.locator('.empty')).toContainText('Nothing left that fits');
+  await page.reload();
+  await ready(page);
+  await page.getByRole('button', { name: '★ Favorites' }).click();
+  await expect(page.locator('li.entry')).toHaveCount(1);
+});
+
+test('controls table: both consoles by default, one column after picking a console, Classic shown, PC explained', async ({ page }) => {
+  await page.goto(G + 'controls/');
+  await ready(page);
+  const table = page.getByRole('table', { name: 'Controls: Fixture entry fx-controls-1' });
+  await expect(table.getByRole('columnheader')).toHaveText(['Action', 'PS5', 'Xbox', 'How']);
+  await expect(table.getByRole('row', { name: /Fixture duck/ })).toContainText('Classic: Square');
+  await expect(table.getByRole('row', { name: /Fixture duck/ })).toContainText('Hold');
+  await page.getByLabel('Platform').selectOption('ps5');
+  await expect(table.getByRole('columnheader')).toHaveText(['Action', 'PS5', 'How']);
+  await page.reload();
+  await ready(page);
+  await expect(page.getByLabel('Platform')).toHaveValue('ps5'); // remembered on this device
+  await page.getByLabel('Platform').selectOption('pc');
+  await expect(page.getByRole('status').filter({ hasText: /no PC version/i })).toBeVisible();
+});
+
+test('mode filter: GTA Online is marked not out yet and shows nothing invented', async ({ page }) => {
+  await page.goto(G + 'tips/');
+  await ready(page);
+  await page.getByLabel('Mode').selectOption('online');
+  await expect(page.getByRole('status').filter({ hasText: /GTA Online isn't available yet/ })).toBeVisible();
+  await expect(page.locator('li.entry')).toHaveCount(0);
+  await page.getByLabel('Mode').selectOption('all');
+  await expect(page.locator('li.entry')).toHaveCount(3);
+});
+
+test('a search result link opens the right entry in its guide section', async ({ page }) => {
+  await page.goto(G + 'fun/#entry-fx-fun-1');
+  await ready(page);
+  await expect(page.locator('li.entry', { hasText: 'Fixture entry fx-fun-1' })).toBeInViewport();
 });

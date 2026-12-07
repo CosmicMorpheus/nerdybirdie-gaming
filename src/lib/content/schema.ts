@@ -81,6 +81,13 @@ export const Game = z.strictObject({
   categories: z.array(Category).min(1),
   /** Guide sections, in display order (from the original brief's site structure). */
   guideCategories: z.array(Category.extend({ blurb: z.string().min(1) })).min(1),
+  /**
+   * Game modes the guide can filter by (e.g. Story Mode, GTA Online). A mode that isn't out yet is listed with
+   * available: false and a sourced note, so the filter can say so honestly instead of showing an empty list.
+   */
+  modes: z
+    .array(z.strictObject({ id: z.enum(['story', 'online']), label: z.string().min(1), available: z.boolean(), note: z.string().min(1).optional(), checkedAt: isoDate.optional(), sourceIds: z.array(slug) }))
+    .optional(),
   sources: z.array(Source),
 });
 export type Game = z.infer<typeof Game>;
@@ -128,8 +135,36 @@ export type Objective = z.infer<typeof Objective>;
 export type PublicObjective = Omit<Objective, 'protected'> & { hasProtected: boolean; draft: boolean };
 
 /** How sure we are. Shown on every entry. Rumors are never presented as confirmed. */
-export const EntryVerification = z.enum(['confirmed', 'unconfirmed', 'rumor']);
+export const EntryVerification = z.enum(['confirmed', 'unconfirmed', 'rumor', 'theory']);
 export type EntryVerification = z.infer<typeof EntryVerification>;
+
+/** Roughly how long something takes, for "What should I do next?". quick ≈ 15 minutes, hour ≈ an hour, long = a longer project. */
+export const PlayTime = z.enum(['quick', 'hour', 'long']);
+export type PlayTime = z.infer<typeof PlayTime>;
+/** What kind of fun it is. Used by the activity filter and the "What should I do next?" picker. */
+export const Mood = z.enum(['chill', 'chaos', 'explore', 'money', 'challenge', 'spooky']);
+export type Mood = z.infer<typeof Mood>;
+export const PLAY_TIME_LABEL: Record<PlayTime, string> = { quick: 'About 15 minutes', hour: 'About an hour', long: 'A longer project' };
+export const MOOD_LABEL: Record<Mood, string> = {
+  chill: 'Chill', chaos: 'Chaos', explore: 'Exploring', money: 'Money', challenge: 'Challenge', spooky: 'Weird & spooky',
+};
+
+/**
+ * One row of a controls table. Buttons are for the Default control scheme unless `classic` is given.
+ * `press` says how: tap, hold, double-tap, or a combination (e.g. hold one button then press another).
+ */
+export const ControlRow = z.strictObject({
+  action: z.string().min(1),
+  ps5: z.string().min(1),
+  xbox: z.string().min(1),
+  press: z.enum(['tap', 'hold', 'double-tap', 'combo', 'stick']),
+  /** Where it works, e.g. "In a vehicle", "While aiming". */
+  when: z.string().min(1).optional(),
+  /** Classic control scheme, only where it differs from Default. */
+  classic: z.strictObject({ ps5: z.string().min(1), xbox: z.string().min(1) }).optional(),
+  note: z.string().min(1).optional(),
+});
+export type ControlRow = z.infer<typeof ControlRow>;
 
 /** Where an entry's facts came from. One entry can cite several pages. */
 export const EntrySource = z.strictObject({
@@ -177,6 +212,24 @@ export const Entry = z.strictObject({
   status: z.enum(['draft', 'published']),
   /** Needs a purchase or subscription (e.g. GTA+, a special edition). Shown as "Paid / optional". */
   paid: z.boolean().optional(),
+  /** Short, spoiler-free "where to go", shown on the card. */
+  where: z.string().min(1).optional(),
+  /** Spoiler-free prerequisites ("Chapter 2 finished", "Scuba gear", "After midnight"), shown on the card. */
+  needs: z.array(z.string().min(1)).optional(),
+  /** Spoiler-free reward summary, shown on the card. Leave out if the reward itself is the surprise. */
+  reward: z.string().min(1).optional(),
+  /**
+   * permanent (default): part of the game. limited-time: an event or offer with an end date (`until`).
+   * may-change: works now but depends on the current game version (a glitch, an exploit, a known bug) and could be patched.
+   */
+  timing: z.enum(['permanent', 'limited-time', 'may-change']).optional(),
+  until: isoDate.optional(),
+  /** For "What should I do next?" and the activity filter. */
+  play: z.strictObject({ time: PlayTime, moods: z.array(Mood).min(1) }).optional(),
+  /** Controls table (Default scheme), for the controls section. */
+  controls: z.array(ControlRow).optional(),
+  /** Only some platforms (e.g. a DualSense feature). Leave out when it applies to every platform the game is on. */
+  platformIds: z.array(slug).min(1).optional(),
 });
 export type Entry = z.infer<typeof Entry>;
 

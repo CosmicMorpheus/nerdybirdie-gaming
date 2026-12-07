@@ -55,6 +55,11 @@ export function validateGameBundle(
     for (const s of p.sourceIds) if (!sourceIds.has(s)) problems.push(`platform ${p.platformId}: unknown source ${s}`);
   }
   for (const s of game.availability.sourceIds) if (!sourceIds.has(s)) problems.push(`availability: unknown source ${s}`);
+  for (const m of game.modes ?? []) {
+    for (const s of m.sourceIds) if (!sourceIds.has(s)) problems.push(`mode ${m.id}: unknown source ${s}`);
+    if (!m.available && (!m.note || !m.sourceIds.length || !m.checkedAt))
+      problems.push(`mode ${m.id}: an unavailable mode needs a note, a source and a checkedAt date`);
+  }
 
   const seen = new Set<string>();
   for (const o of objectives) {
@@ -107,8 +112,20 @@ export function validateGameBundle(
       if (safe.includes(e.details.summary.toLowerCase().slice(0, 40)))
         problems.push(`${at}: spoiler details are repeated in the spoiler-free fields`);
     }
-    if (e.verification === 'rumor' && /\bconfirmed\b/i.test(`${e.title} ${e.summary}`))
-      problems.push(`${at}: a rumor can't call itself confirmed`);
+    if ((e.verification === 'rumor' || e.verification === 'theory') && /\bconfirmed\b/i.test(`${e.title} ${e.summary}`))
+      problems.push(`${at}: a ${e.verification} can't call itself confirmed`);
+    if (e.timing === 'limited-time' && !e.until) problems.push(`${at}: limited-time entries need an "until" date`);
+    if (e.until && e.timing !== 'limited-time') problems.push(`${at}: "until" is only for limited-time entries`);
+    if (e.mode === 'online' && e.status === 'published' && !(game.modes ?? []).some((m) => m.id === 'online' && m.available))
+      problems.push(`${at}: mode "online" isn't available for ${game.id} (game.json modes); keep it as a draft until it is`);
+    for (const p of e.platformIds ?? []) if (!gamePlatforms.has(p)) problems.push(`${at}: platform ${p} is not supported by ${game.id}`);
+    if (e.controls && !e.controls.length) problems.push(`${at}: "controls" is empty; leave it out instead`);
+    if (e.details) {
+      // The card fields are shown before any reveal, so they must not repeat spoiler text either.
+      const card = `${e.where ?? ''} ${(e.needs ?? []).join(' ')} ${e.reward ?? ''} ${(e.controls ?? []).map((c) => `${c.action} ${c.when ?? ''} ${c.note ?? ''}`).join(' ')}`.toLowerCase();
+      if (card.trim() && card.includes(e.details.summary.toLowerCase().slice(0, 40)))
+        problems.push(`${at}: spoiler details are repeated in the card fields (where/needs/reward/controls)`);
+    }
   }
 
   const entryIds = new Set(entries.map((e) => e.id));

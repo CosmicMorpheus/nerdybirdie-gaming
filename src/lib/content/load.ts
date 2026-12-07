@@ -220,3 +220,16 @@ export function entryMapLinks(gameId: string, entries: { id: string; mapPinIds: 
   }
   return out;
 }
+
+/** Spoiler-free fields of entries tagged for "What should I do next?" (entries with `play`). */
+export function nextUpIdeas(gameId: string) {
+  return publicEntries(gameId).filter((e) => e.play && e.status === 'published').map((e) => ({
+    id: e.id, slug: e.slug, category: e.category, title: e.title, summary: e.summary, where: e.where, needs: e.needs,
+    reward: e.reward, play: e.play, platformIds: e.platformIds, spoilerLevel: e.spoilerLevel,
+  }));
+}
+
+/** The game's platforms for filters and controls tables, in display order. */
+export function guidePlatforms(game: Game) {
+  return game.platforms.map((p) => { const pl = getPlatform(p.platformId); return { id: pl.id, label: pl.label, shortLabel: pl.shortLabel }; });
+}

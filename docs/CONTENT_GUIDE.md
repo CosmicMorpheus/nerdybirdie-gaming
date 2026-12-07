@@ -8,12 +8,20 @@ and tells you what's wrong.
 
 1. **Write it yourself.** Use sources for facts, not wording. Don't copy sentences or lists from IGN or anyone else.
 2. **Cite it.** Every entry needs at least one source with `publisher`, `title`, `url` and `checkedAt` (the day you opened the page).
-3. **Be honest about certainty.** `verification`: `confirmed` (checked against a reliable source), `unconfirmed` (reported, not
-   checked), or `rumor` (leaks or speculation). The build refuses a rumor whose text calls itself confirmed.
+3. **Be honest about certainty.** `verification`: `confirmed` (checked against a reliable source; for secrets and button
+   combinations that means two independent sources agree), `unconfirmed` (reported, not checked), `theory` (what players think
+   something *means*; the thing itself may be real) or `rumor` (leaks or speculation). The build refuses a rumor or theory whose text
+   calls itself confirmed. Where sources disagree on a button or number, say so in `platformNote` instead of picking one.
 4. **Keep spoilers out of the open fields.** `title`, `summary`, `steps` and `facts` must be spoiler-free. Story details go in
    `details`, with `spoilerLevel` set to `minor` (shown as "Mild") or `major`. Players see them only after pressing Reveal.
 5. **Never rename an `id`.** It's what saves a player's tick. Fix the text, not the id.
 6. Use `"status": "draft"` to keep an entry off the site while you work on it.
+7. **Say how long it lasts.** `timing`: leave it out for permanent content; `limited-time` needs an `until` date; `may-change` is for
+   glitches, exploits and anything a patch could change (put the version in `gameVersion` when you know it).
+8. **Match the game, platform and mode.** `mode` is `story`, `online` or `any`; a published `online` entry fails the build until
+   `game.json` → `modes` lists Online as available. `platformIds` only when it applies to some consoles (e.g. `["ps5"]` for a
+   DualSense feature). Never list PC controls for a game with no PC release.
+9. **Safe codes are never published.** Keypad and puzzle codes go only in `details` (behind Reveal).
 
 ## Template
 
@@ -43,8 +51,27 @@ and tells you what's wrong.
 }
 ```
 
-**Sections** (`category`): `tips`, `walkthrough`, `robberies`, `exploration`, `money`, `vehicles`, `weapons`, `collectibles`, `side-missions`, `secrets`,
-`settings`, `videos`. They're set in `game.json` → `guideCategories`.
+Optional card fields (all spoiler-free; they show on the card before any reveal, and the build checks they don't repeat `details`):
+
+```json
+  "where": "Little Hardin Island lighthouse, NE Leonard County",
+  "needs": ["After 10 PM", "Scuba gear"],
+  "reward": "A unique knife",
+  "timing": "may-change",
+  "play": { "time": "quick", "moods": ["spooky", "explore"] },
+  "platformIds": ["ps5"],
+  "controls": [
+    { "action": "Duck / hide in the seat", "ps5": "Circle", "xbox": "B", "press": "hold", "when": "In a vehicle",
+      "classic": { "ps5": "Square", "xbox": "X" }, "note": "Cops still spot a car with heat" }
+  ]
+```
+
+- `play` puts the entry into **What should I do next?** and the Activity filter. `time`: `quick` (about 15 minutes), `hour`, `long`.
+  `moods`: `chill`, `chaos`, `explore`, `money`, `challenge`, `spooky`. Leave it out for reference entries.
+- `controls` uses the **Default** scheme; add `classic` only where Classic differs. `press`: `tap`, `hold`, `double-tap`, `combo`, `stick`.
+
+**Sections** (`category`): `tips`, `walkthrough`, `robberies`, `exploration`, `fun`, `secrets`, `controls`, `settings`, `money`, `vehicles`,
+`weapons`, `collectibles`, `side-missions`, `videos`. They're set in `game.json` → `guideCategories`.
 
 - **A walkthrough mission:** `"category": "walkthrough"` and `"chapter": 1`. Mission outcomes go in `details` with `spoilerLevel` `major`.
 - **A weapon or vehicle:** use `facts` for things like type, location or cost, but only facts a source supports.

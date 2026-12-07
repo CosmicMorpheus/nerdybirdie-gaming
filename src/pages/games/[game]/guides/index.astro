@@ -3,7 +3,8 @@ import Base from '../../../../layouts/Base.astro';
 import CozmcInline from '../../../../components/CozmcInline.astro';
 import GuideBoard from '../../../../islands/GuideBoard';
 import EntryBrowser from '../../../../islands/EntryBrowser';
-import { games, getGame, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
+import NextUp from '../../../../islands/NextUp';
+import { games, getGame, guidePlatforms, nextUpIdeas, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
 export function getStaticPaths() { return games.map((g) => ({ params: { game: g.id } })); }
 const game = getGame(Astro.params.game!);
 const entries = publicEntries(game.id);
@@ -20,11 +21,13 @@ const categories = game.guideCategories.map((c) => ({ ...c, entryIds: entries.fi
       <span><span class="tag v-ok">✓ Confirmed</span> checked against the linked source</span>
       <span><span class="tag v-warn">? Unconfirmed</span> reported, not yet independently checked (not the same as wrong)</span>
       <span><span class="tag v-bad">! Rumor</span> leak or speculation, never shown as fact</span>
+      <span><span class="tag v-theory">◇ Fan theory</span> what players think it means, not confirmed</span>
       <span><span class="tag paid">Paid / optional</span> needs a purchase or subscription</span>
     </p>
+    {nextUpIdeas(game.id).length > 0 && <NextUp client:load gameId={game.id} ideas={nextUpIdeas(game.id)} categories={game.guideCategories} base={`/games/${game.id}/guides/`} />}
     <GuideBoard client:load gameId={game.id} base={`/games/${game.id}/guides/`} categories={categories} />
     <h2 class="browse-h">Search all guides</h2>
-    <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} />
+    <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} platforms={guidePlatforms(game)} modes={game.modes} />
     <div style="margin-top:32px"><CozmcInline text="Found something? Share it in the community." /></div>
   </div>
 </Base>

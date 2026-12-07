@@ -5,8 +5,9 @@ import EntryBrowser from '../../../../islands/EntryBrowser';
 import MapChecklist from '../../../../islands/MapChecklist';
 import SpotChecklist from '../../../../islands/SpotChecklist';
 import Discoveries from '../../../../islands/Discoveries';
+import NextUp from '../../../../islands/NextUp';
 import { DISCOVERY_FEED, DISCOVERY_SECTIONS } from '../../../../config';
-import { creatorsFor, games, mapData, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
+import { creatorsFor, games, guidePlatforms, mapData, nextUpIdeas, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
 
 export function getStaticPaths() {
   return games.flatMap((game) => game.guideCategories.map((section, i) => ({
@@ -28,8 +29,12 @@ const hasCreators = creatorsFor(game.id).length > 0;
       <span><span class="tag v-ok">✓ Confirmed</span> checked against the linked source</span>
       <span><span class="tag v-warn">? Unconfirmed</span> reported, not yet independently checked (not the same as wrong)</span>
       <span><span class="tag v-bad">! Rumor</span> leak or speculation, never shown as fact</span>
+      <span><span class="tag v-theory">◇ Fan theory</span> what players think it means, not confirmed</span>
       <span><span class="tag paid">Paid / optional</span> needs a purchase or subscription</span>
     </p>
+    {section.id === 'fun' && (
+      <NextUp client:load gameId={game.id} ideas={nextUpIdeas(game.id)} categories={game.guideCategories} base={`/games/${game.id}/guides/`} />
+    )}
     {section.id === 'collectibles' && mapData(game.id) && (
       <MapChecklist client:visible gameId={game.id} dataUrl={`/data/${game.id}/map-checklist.json`} mapHref={`/games/${game.id}/map/`} />
     )}
@@ -45,7 +50,7 @@ const hasCreators = creatorsFor(game.id).length > 0;
         targets={{ gang: '39 count toward 100%', smash: '34 count toward 100%', store: '100 needed for 100%', bank: '22 bank jobs + 8 vaults', payday: '7 count toward 100%' }} />
     )}
     <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)}
-      protectedUrl={`/data/${game.id}/protected.json`} fixedCategory={section.id} />
+      protectedUrl={`/data/${game.id}/protected.json`} fixedCategory={section.id} platforms={guidePlatforms(game)} modes={game.modes} />
     {/* The daily feed only follows the primary game's creators (netlify/lib/feed), so only games with their own creators file show it. */}
     {DISCOVERY_FEED && hasCreators && DISCOVERY_SECTIONS.includes(section.id) && (
       <Discoveries client:idle heading="New creator videos for this section" gameName={game.shortTitle} category={section.id} hideWhenOff

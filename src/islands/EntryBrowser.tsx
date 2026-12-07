@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { PublicEntry, SpoilerLevel } from '../lib/content/schema';
+import { MOOD_LABEL, PLAY_TIME_LABEL, type ControlRow, type Game, type Mood, type PublicEntry, type SpoilerLevel } from '../lib/content/schema';
 import type { PublicVideo } from '../lib/content/load';
-import { contextKey, emptyContext, setCompleted, setPrefs, setResume } from '../lib/progress/model';
+import { contextKey, emptyContext, setBookmark, setCompleted, setPrefs, setResume } from '../lib/progress/model';
+import { lastVerified } from '../lib/suggest';
 import { tally } from '../lib/progress/totals';
 import { search } from '../lib/search';
 import { isSpoilerMode, modeAllows, SPOILER_MODES } from '../lib/spoilers';
@@ -23,7 +24,13 @@ interface Props {
   fixedCategory?: string;
   /** "Show on map" links per entry id, built at build time (entryMapLinks in lib/content/load). */
   mapLinks?: Record<string, { href: string; label: string }[]>;
+  /** The game's platforms, for the platform filter and controls tables. */
+  platforms?: { id: string; label: string; shortLabel: string }[];
+  /** Game modes (Story / Online). Unavailable modes explain why when chosen. */
+  modes?: Game['modes'];
 }
+/** 'all' = both consoles; 'pc' explains there's no PC version rather than hiding everything. */
+type PlatformChoice = 'all' | 'pc' | string;
 type Details = Record<string, { title: string; summary: string; steps?: string[] }>;
 type Status = 'all' | 'todo' | 'done';
 
@@ -35,13 +42,47 @@ const VERIFY: Record<PublicEntry['verification'], { label: string; cls: string; 
   confirmed: { label: '✓ Confirmed', cls: 'v-ok', hint: 'Checked against the sources listed' },
   unconfirmed: { label: '? Unconfirmed', cls: 'v-warn', hint: 'Reported, but not yet checked against a reliable source' },
   rumor: { label: '! Rumor', cls: 'v-bad', hint: 'A rumor or leak. Not confirmed.' },
+  theory: { label: '◇ Fan theory', cls: 'v-theory', hint: "A theory about what something means. The thing itself may be real; the explanation isn't confirmed." },
 };
+const TIMING: Record<NonNullable<PublicEntry['timing']>, { label: string; cls: string; hint: string }> = {
+  permanent: { label: 'Permanent', cls: 't-perm', hint: 'Part of the game, not a time-limited event' },
+  'limited-time': { label: 'Limited time', cls: 't-limited', hint: 'An event or offer that ends' },
+  'may-change': { label: 'May be patched', cls: 't-change', hint: 'Works on the current game version but could change in an update' },
+};
+const PRESS: Record<ControlRow['press'], string> = { tap: 'Tap', hold: 'Hold', 'double-tap': 'Double-tap', combo: 'Combo', stick: 'Stick' };
+const PC_NOTE = "There's no PC version: Rockstar hasn't announced one, so there are no official keyboard or mouse controls. Bindings you may see online come from unofficial builds of leaked code, and we don't list them. Showing console controls.";
+
+/** A controls table for one entry. Shows one column when a console is chosen, both otherwise. */
+function ControlsTable({ rows, platform, caption }: { rows: ControlRow[]; platform: PlatformChoice; caption: string }) {
+  const showPs = platform !== 'xbox-series';
+  const showXb = platform !== 'ps5';
+  const anyClassic = rows.some((r) => r.classic);
+  return (
+    <div class="controls-table-wrap">
+      <table class="controls-table">
+        <caption class="sr-only">{caption}</caption>
+        <thead><tr><th scope="col">Action</th>{showPs && <th scope="col">PS5</th>}{showXb && <th scope="col">Xbox</th>}<th scope="col">How</th></tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              <th scope="row">{r.action}{r.when && <span class="when">{r.when}</span>}{r.note && <span class="when">{r.note}</span>}</th>
+              {showPs && <td><kbd>{r.ps5}</kbd>{r.classic && <span class="classic">Classic: <kbd>{r.classic.ps5}</kbd></span>}</td>}
+              {showXb && <td><kbd>{r.xbox}</kbd>{r.classic && <span class="classic">Classic: <kbd>{r.classic.xbox}</kbd></span>}</td>}
+              <td><span class={`press press-${r.press}`}>{PRESS[r.press]}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="small muted">Default control scheme{anyClassic ? '; Classic shown where it differs' : ''}. Changed a button in your console's own accessibility settings? Use your remapped button instead.</p>
+    </div>
+  );
+}
 
 /** Searchable, filterable guide entries with checkboxes, "More details" and spoiler reveals. */
 /** Above this many entries, the all-sections view waits for a search or a section instead of listing everything. */
 const COLLAPSE_AT = 40;
 
-export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks = {} }: Props) {
+export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks = {}, platforms = [], modes = [] }: Props) {
   const state = useProgress();
   const { progress, update, remember, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -53,6 +94,12 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   const [spoiler, setSpoiler] = useState<'all' | SpoilerLevel>('all');
   const [verify, setVerify] = useState<'all' | PublicEntry['verification']>('all');
   const [status, setStatus] = useState<Status>('all');
+  const [platformPick, setPlatformPick] = useState<PlatformChoice | null>(null);
+  // Until the player picks here, follow the console they chose anywhere else on the site (e.g. the tracker).
+  const platform: PlatformChoice = platformPick ?? progress.prefs.platformByGame[gameId] ?? 'all';
+  const [modeFilter, setModeFilter] = useState<'all' | 'story' | 'online'>('all');
+  const [activity, setActivity] = useState<'all' | Mood>('all');
+  const [favOnly, setFavOnly] = useState(false);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [details, setDetails] = useState<Details | null>(null);
@@ -70,6 +117,21 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   const entries = useMemo(() => approved.length
     ? builtEntries.filter((e) => !approved.some((a) => a.id === e.id)).concat(approved)
     : builtEntries, [builtEntries, approved]);
+  // A link to #entry-<slug> (from search or "What should I do next?") opens that entry and scrolls to it.
+  useEffect(() => {
+    const open = () => {
+      const m = /^#entry-([a-z0-9-]+)$/.exec(location.hash);
+      const e = m && entries.find((x) => x.slug === m[1]);
+      if (!e) return;
+      setQuery(''); setSpoiler('all'); setVerify('all'); setStatus('all'); setFavOnly(false); setActivity('all'); setModeFilter('all');
+      if (!fixedCategory) setCategory(e.category);
+      setOpen((o) => new Set(o).add(e.id));
+      requestAnimationFrame(() => document.getElementById(`entry-${e.slug}`)?.scrollIntoView({ block: 'start' }));
+    };
+    open();
+    addEventListener('hashchange', open);
+    return () => removeEventListener('hashchange', open);
+  }, [entries]);
   // Remember this section for "Continue where you left off".
   useEffect(() => {
     if (ready) remember((s) => setResume(s, { href: location.pathname, label: fixedCategory ? `Guide: ${catLabel(fixedCategory)}` : 'Guide: all entries', at: new Date().toISOString() }));
@@ -97,13 +159,24 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
     if (verify !== 'all') list = list.filter((e) => e.verification === verify);
     if (status === 'done') list = list.filter((e) => e.id in ctx.completed);
     if (status === 'todo') list = list.filter((e) => !(e.id in ctx.completed));
+    if (favOnly) list = list.filter((e) => ctx.bookmarks.includes(e.id));
+    if (activity !== 'all') list = list.filter((e) => e.play?.moods.includes(activity));
+    if (modeFilter !== 'all') {
+      // A mode that isn't out yet has nothing to show; the notice below explains why.
+      const m = modes.find((x) => x.id === modeFilter);
+      list = m && !m.available ? [] : list.filter((e) => e.mode === modeFilter || e.mode === 'any');
+    }
+    if (platform !== 'all' && platform !== 'pc') list = list.filter((e) => !e.platformIds || e.platformIds.includes(platform));
     if (query.trim()) {
       // Spoiler-free fields only, so results never hint at hidden details.
-      const docs = list.map((e) => ({ e, title: e.title, text: [e.summary, ...e.steps, ...e.facts.map((f) => `${f.label} ${f.value}`), catLabel(e.category)].join(' ') }));
+      const docs = list.map((e) => ({ e, title: e.title, text: [e.summary, ...e.steps, ...e.facts.map((f) => `${f.label} ${f.value}`), catLabel(e.category),
+        e.where ?? '', ...(e.needs ?? []), e.reward ?? '', ...(e.controls ?? []).map((c) => `${c.action} ${c.ps5} ${c.xbox} ${c.when ?? ''}`)].join(' ') }));
       list = search(docs, query, 500).map((d) => d.e);
     }
     return list;
-  }, [inSection, spoiler, verify, status, query, ctx]);
+  }, [inSection, spoiler, verify, status, query, ctx, favOnly, activity, modeFilter, platform, modes]);
+  const moodsHere = useMemo(() => (Object.keys(MOOD_LABEL) as Mood[]).filter((m) => inSection.some((e) => e.play?.moods.includes(m))), [inSection]);
+  const chosenMode = modes.find((m) => m.id === modeFilter);
 
   const t = tally(inSection.map((e) => e.id), ctx.completed);
   const toggle = (set: Set<string>, id: string) => { const n = new Set(set); n.has(id) ? n.delete(id) : n.add(id); return n; };
@@ -116,13 +189,22 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
               const inputId = `e-${e.slug}`;
               const v = VERIFY[e.verification];
               const vids = videos.flatMap((x) => x.moments.filter((m) => m.target === e.id).map((m) => ({ x, m })));
+              const fav = ctx.bookmarks.includes(e.id);
+              const verified = lastVerified(e.sources);
+              const timing = e.timing ? TIMING[e.timing] : null;
               return (
                 <li key={e.id} id={`entry-${e.slug}`} class={`entry${done ? ' done' : ''}`}>
                   <div class="entry-head">
                     <input id={inputId} class="check" type="checkbox" checked={done} disabled={!ready}
                       onChange={(ev) => update((p) => setCompleted(p, key, e.id, (ev.target as HTMLInputElement).checked))} />
                     <div class="entry-main">
-                      <label for={inputId} class="title">{e.title}</label>
+                      <div class="title-row">
+                        <label for={inputId} class="title">{e.title}</label>
+                        <button type="button" class="fav" aria-pressed={fav} disabled={!ready}
+                          onClick={() => update((p) => setBookmark(p, key, e.id, !fav))}>
+                          <span aria-hidden="true">{fav ? '★' : '☆'}</span><span class="sr-only">Favorite: {e.title}</span>
+                        </button>
+                      </div>
                       <div class="tags">
                         <span class={`tag ${v.cls}`} title={v.hint}>{v.label}</span>
                         {e.spoilerLevel !== 'none' && <span class="tag miss">{SPOILER_LABEL[e.spoilerLevel]}</span>}
@@ -130,9 +212,21 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                         {category === 'all' && !fixedCategory && <span class="tag">{catLabel(e.category)}</span>}
                         {e.chapter && <span class="tag">Chapter {e.chapter}</span>}
                         {e.mode === 'online' && <span class="tag">Online</span>}
+                        {timing && <span class={`tag ${timing.cls}`} title={timing.hint}>{timing.label}{e.until ? ` · until ${e.until}` : ''}</span>}
+                        {e.play && <span class="tag">{PLAY_TIME_LABEL[e.play.time]}</span>}
+                        {e.platformIds && <span class="tag">{e.platformIds.map((id) => platforms.find((p) => p.id === id)?.shortLabel ?? id).join(' · ')} only</span>}
                         {e.status === 'draft' && <span class="tag draft">Draft</span>}
                       </div>
                       <p class="desc">{e.summary}</p>
+                      {(e.where || e.needs?.length || e.reward) && (
+                        <dl class="card-keys">
+                          {e.where && <div><dt>Where</dt><dd>{e.where}</dd></div>}
+                          {e.needs?.length ? <div><dt>Needs</dt><dd>{e.needs.join(' · ')}</dd></div> : null}
+                          {e.reward && <div><dt>Reward</dt><dd>{e.reward}</dd></div>}
+                        </dl>
+                      )}
+                      {e.controls && <ControlsTable rows={e.controls} platform={platform} caption={`Controls: ${e.title}`} />}
+                      {verified && <p class="verified small muted">Last verified {verified} · {e.sources.length} source{e.sources.length > 1 ? 's' : ''}</p>}
                       <button type="button" class="more" aria-expanded={isOpen} aria-controls={`${inputId}-more`} onClick={() => setOpen((o) => toggle(o, e.id))}>
                         {isOpen ? 'Hide details ▴' : 'More details ▾'}
                       </button>
@@ -190,7 +284,8 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   // Browsing every section at once: group by section. One section: split by chapter ("Any chapter" first).
   const allSections = !fixedCategory && category === 'all';
   // On a big site the all-sections list starts empty: the quest board above is the way in, and this is for searching.
-  const idle = allSections && inSection.length > COLLAPSE_AT && !query.trim() && spoiler === 'all' && verify === 'all' && status === 'all';
+  const idle = allSections && inSection.length > COLLAPSE_AT && !query.trim() && spoiler === 'all' && verify === 'all' && status === 'all'
+    && !favOnly && activity === 'all' && modeFilter === 'all';
   const groups = (() => {
     const done = (items: PublicEntry[]) => items.filter((e) => e.id in ctx.completed).length;
     if (allSections) {
@@ -251,6 +346,35 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                 </select>
               </label>
             )}
+            {platforms.length > 0 && (
+              <label class="field-label compact">Platform
+                <select value={platform} onChange={(ev) => {
+                  const v = (ev.target as HTMLSelectElement).value;
+                  setPlatformPick(v);
+                  if (platforms.some((p) => p.id === v)) update((s) => setPrefs(s, { platformByGame: { [gameId]: v } }));
+                }}>
+                  <option value="all">All consoles</option>
+                  {platforms.map((p) => <option key={p.id} value={p.id}>{p.shortLabel}</option>)}
+                  <option value="pc">PC</option>
+                </select>
+              </label>
+            )}
+            {modes.length > 0 && (
+              <label class="field-label compact">Mode
+                <select value={modeFilter} onChange={(ev) => setModeFilter((ev.target as HTMLSelectElement).value as typeof modeFilter)}>
+                  <option value="all">Any mode</option>
+                  {modes.map((m) => <option key={m.id} value={m.id}>{m.label}{m.available ? '' : ' (not out yet)'}</option>)}
+                </select>
+              </label>
+            )}
+            {moodsHere.length > 0 && (
+              <label class="field-label compact">Activity
+                <select value={activity} onChange={(ev) => setActivity((ev.target as HTMLSelectElement).value as typeof activity)}>
+                  <option value="all">Any</option>
+                  {moodsHere.map((m) => <option key={m} value={m}>{MOOD_LABEL[m]}</option>)}
+                </select>
+              </label>
+            )}
             <label class="field-label compact">Spoiler level
               <select value={spoiler} onChange={(e) => setSpoiler((e.target as HTMLSelectElement).value as typeof spoiler)}>
                 <option value="all">Any</option><option value="none">None</option><option value="minor">Mild</option><option value="major">Major</option>
@@ -258,16 +382,19 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
             </label>
             <label class="field-label compact">Verification
               <select value={verify} onChange={(e) => setVerify((e.target as HTMLSelectElement).value as typeof verify)}>
-                <option value="all">Any</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option><option value="rumor">Rumor</option>
+                <option value="all">Any</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option><option value="theory">Fan theory</option><option value="rumor">Rumor</option>
               </select>
             </label>
             <div class="seg status" role="group" aria-label="Show">
               {(['all', 'todo', 'done'] as Status[]).map((s) => (
                 <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)}>{s === 'all' ? 'All' : s === 'todo' ? 'To do' : 'Done'}</button>
               ))}
+              <button type="button" aria-pressed={favOnly} onClick={() => setFavOnly((f) => !f)}>★ Favorites</button>
             </div>
           </div>
           {detailsError && <p class="notice error" role="status">Couldn't load spoiler details. Check your connection and try again.</p>}
+          {platform === 'pc' && <p class="notice" role="status">{PC_NOTE}</p>}
+          {chosenMode && !chosenMode.available && <p class="notice" role="status"><strong>{chosenMode.label} isn't available yet.</strong> {chosenMode.note} (checked {chosenMode.checkedAt})</p>}
 
           {idle ? (
             <p class="browse-hint" role="status">Search all {inSection.length} entries above, or pick a section from the board or the Section menu.</p>
@@ -284,7 +411,9 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
             </section>
           ))}
           </>)}
-          {!idle && visible.length === 0 && <p class="empty">No entries match these filters.</p>}
+          {!idle && visible.length === 0 && !(chosenMode && !chosenMode.available) && <p class="empty">{favOnly && !ctx.bookmarks.length
+            ? 'No favorites yet. Tap ☆ on any entry to keep it here.'
+            : 'No entries match these filters.'}</p>}
         </>
       )}
     </div>

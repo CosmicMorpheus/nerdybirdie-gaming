@@ -60,8 +60,8 @@
   "guideCategories": [
     {
       "id": "tips",
-      "label": "Beginner tips & basics",
-      "blurb": "What to know before and during your first hours."
+      "label": "Tips & tricks",
+      "blurb": "Practical advice for driving, fights, the police, money and exploring, with when each tip helps."
     },
     {
       "id": "walkthrough",
@@ -77,6 +77,26 @@
       "id": "exploration",
       "label": "Exploration",
       "blurb": "WAiNK scans, Kenton's shipwreck treasure, meditation spots, magazines and more: the exploration side of 100%."
+    },
+    {
+      "id": "fun",
+      "label": "Fun things to do",
+      "blurb": "Side activities, stunts, cheats, challenges and exploration routes, sorted by how much time you have."
+    },
+    {
+      "id": "secrets",
+      "label": "Easter eggs & secrets",
+      "blurb": "Hidden encounters, mysteries, references and strange discoveries: where to go, how to trigger them, and spoilers kept behind Reveal."
+    },
+    {
+      "id": "controls",
+      "label": "Controls people miss",
+      "blurb": "Useful actions the game barely explains, with PS5 and Xbox buttons and whether to tap or hold."
+    },
+    {
+      "id": "settings",
+      "label": "Better gameplay settings",
+      "blurb": "Camera, aiming, accessibility, display and HDR: what each option changes, so you can choose what feels best."
     },
     {
       "id": "money",
@@ -104,19 +124,27 @@
       "blurb": "Optional missions by chapter (how each one starts and what it pays), plus side activities."
     },
     {
-      "id": "secrets",
-      "label": "Secrets & easter eggs",
-      "blurb": "Hidden surprises. Spoiler-gated."
-    },
-    {
-      "id": "settings",
-      "label": "Settings & controls",
-      "blurb": "Recommended settings for each platform."
-    },
-    {
       "id": "videos",
       "label": "Videos",
       "blurb": "Credited videos we've checked and found useful."
+    }
+  ],
+  "modes": [
+    {
+      "id": "story",
+      "label": "Story Mode",
+      "available": true,
+      "sourceIds": []
+    },
+    {
+      "id": "online",
+      "label": "GTA Online",
+      "available": false,
+      "note": "GTA VI launched as a single-player game. Rockstar hasn't released or dated an online mode for it, so there are no GTA Online guides here. GTA Online for GTA V is a different game and isn't covered.",
+      "checkedAt": "2026-12-07",
+      "sourceIds": [
+        "gamesradar-online-status"
+      ]
     }
   ],
   "sources": [
@@ -145,6 +173,15 @@
       "title": "GTA 6 100 Percent Guide",
       "checkedAt": "2026-11-25",
       "supportedClaim": "A Long Road is the gold trophy for 100% completion (needed for the platinum); Cunning Stunts needs 250 stunts; Master of None needs one of each activity.",
+      "official": false
+    },
+    {
+      "id": "gamesradar-online-status",
+      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-online-multiplayer/",
+      "publisher": "GamesRadar+",
+      "title": "When is GTA 6 Online and multiplayer coming out?",
+      "checkedAt": "2026-12-07",
+      "supportedClaim": "GTA 6 launched single-player only; there is no online mode at the time of writing and no release date for online or multiplayer has been announced.",
       "official": false
     }
   ]

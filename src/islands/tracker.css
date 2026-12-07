@@ -236,3 +236,49 @@
 .ach-tip .hud-label { margin-right: 6px; color: var(--vc-sunset); }
 .ach-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 0; font-size: 14px; }
 .ach-links a { color: var(--vc-sunset); font-weight: 600; }
+
+/* ---- Guide cards: favorites, card keys, timing, controls tables (play-session companion) ---- */
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.fav { flex: none; min-width: 44px; min-height: 44px; margin: -6px -4px 0 0; border: 0; border-radius: 10px; background: transparent; color: var(--vc-muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.fav[aria-pressed='true'] { color: var(--vc-sunset); }
+.fav:hover { background: var(--vc-raised); }
+.fav:focus-visible { outline: 2px solid var(--nb-cyan, #2ee6d6); outline-offset: 2px; }
+.card-keys { margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 6px 14px; }
+.card-keys div { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.card-keys dt { flex: none; font: 600 11px/1.6 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--vc-sunset); }
+.card-keys dd { margin: 0; color: #e2e0e8; font-size: 14px; overflow-wrap: anywhere; }
+.verified { margin: 8px 0 0; }
+.tag.v-theory { background: #2a2350; color: #cfc2ff; }
+.tag.t-perm { background: #16303a; color: #9fe6f0; }
+.tag.t-limited { background: #4a3a0e; color: #ffd98a; }
+.tag.t-change { background: #3a2225; color: var(--vc-warn); }
+.controls-table-wrap { margin-top: 10px; overflow-x: auto; }
+.controls-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.controls-table th, .controls-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--vc-line); vertical-align: top; }
+.controls-table thead th { font: 600 11px/1.6 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--vc-muted); }
+.controls-table tbody th { font-weight: 600; color: var(--vc-pearl); }
+.controls-table .when { display: block; font-weight: 400; font-size: 12px; color: var(--vc-muted); }
+.controls-table .classic { display: block; font-size: 12px; color: var(--vc-muted); margin-top: 2px; }
+.controls-table kbd { font: 600 13px var(--body); background: #121726; border: 1px solid var(--vc-line); border-radius: 5px; padding: 1px 6px; white-space: normal; }
+.press { font: 600 11px/1.6 var(--body); text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 4px; background: #262d43; color: #c3c8d8; white-space: nowrap; }
+.press-hold { background: #2a2350; color: #cfc2ff; }
+.press-double-tap { background: #16303a; color: #9fe6f0; }
+.press-combo { background: #3a3110; color: #ffd98a; }
+@media (max-width: 520px) {
+  .controls-table th, .controls-table td { padding: 6px 5px; }
+  .controls-table { font-size: 13px; }
+}
+
+/* ---- What should I do next? ---- */
+.nextup { margin: 0 0 28px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.nextup-h { margin: 0; }
+.nextup > p { margin: 0; }
+.nextup-times, .nextup-moods, .idea-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nextup-times .btn[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--vc-sunset); }
+.chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--vc-line); background: var(--vc-slate); color: var(--vc-muted); font: 600 14px var(--body); cursor: pointer; }
+.chip[aria-pressed='true'] { background: var(--vc-raised); color: var(--vc-pearl); border-color: var(--vc-sunset); }
+.chip:focus-visible { outline: 2px solid var(--nb-cyan, #2ee6d6); outline-offset: 2px; }
+.idea { border: 2px solid var(--vc-line); border-radius: 10px; padding: 16px; background: #121726; display: flex; flex-direction: column; gap: 8px; }
+.idea .hud-label, .idea .desc, .idea p { margin: 0; }
+.idea-title { margin: 0; font-size: 20px; }
+.search-filters { margin-top: 12px; }
