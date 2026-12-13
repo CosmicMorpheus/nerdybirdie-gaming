@@ -4906,6 +4906,664 @@
     "status": "published"
   },
   {
+    "id": "gta-vi:entry:ch5-before-the-finale",
+    "gameId": "gta-vi",
+    "slug": "ch5-before-the-finale",
+    "category": "walkthrough",
+    "title": "Chapter 5: what to do before the finale",
+    "summary": "Chapter 5 is the last chapter. It has seven story missions and a point of no return. A few minutes of prep here decides how much money you keep, which ending you can get and how easy it is to try another.",
+    "steps": [
+      "The seven missions, in order: Bird in the Hand, Taking Liberties, VC Baby and Doggie Bag (either order; both unlock together), Operation Savage Glory, Protective Custody and The End of the Road.",
+      "After Operation Savage Glory you get the open world back. To move on, you have to send a $150,000 fee through BuckMe (the \"Pay Abe's Fee\" step). PowerPyx says a large bank-vault robbery is the fastest way to raise it.",
+      "Put your money into Family Savings before the ending. PowerPyx reports that cash you're carrying is lost when the ending starts, while savings are safe and come back after the story. $2,000,000 in savings also changes your ending.",
+      "Make a manual save before Protective Custody. Once it starts, the last two missions play back to back. The game asks you to confirm before you enter the office, so pick Postpone if you're not ready.",
+      "Finish side content whenever you like. After the credits the game puts you back just before the finale, with the 100% checklist and cheats unlocked, and you can replay the ending."
+    ],
+    "facts": [
+      {
+        "label": "Story missions",
+        "value": "7"
+      },
+      {
+        "label": "Fee to continue",
+        "value": "$150,000 (BuckMe)"
+      },
+      {
+        "label": "Point of no return",
+        "value": "Protective Custody"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Unfinished Business Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/",
+        "checkedAt": "2026-12-13",
+        "supports": "Point of no return, family savings, fee"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Pay Abe's Fee Walkthrough (Chapter 5)",
+        "url": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/",
+        "checkedAt": "2026-12-13",
+        "supports": "$150,000 via BuckMe"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Protective Custody Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/",
+        "checkedAt": "2026-12-13",
+        "supports": "Confirmation prompt, last two missions back to back"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 endings and how to get them",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": "VGC, Push Square and PC Gamer list the same seven missions. PowerPyx also counts the in-between steps (meeting Abe, a free-roam break and paying the fee) as missions, so its numbering is different.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "needs": [
+      "Chapter 4 finished",
+      "$150,000"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:mission-bird-in-the-hand",
+    "gameId": "gta-vi",
+    "slug": "mission-bird-in-the-hand",
+    "category": "walkthrough",
+    "title": "Bird in the Hand",
+    "summary": "A Chapter 5 story mission. Open the details for the objective (spoiler).",
+    "steps": [
+      "Starts straight after the last Chapter 4 mission. Change clothes at the wardrobe first.",
+      "Learn your way around your new base: you'll be coming back to it for the rest of the story."
+    ],
+    "facts": [
+      {
+        "label": "Chapter",
+        "value": "5"
+      },
+      {
+        "label": "Mission order",
+        "value": "1 of 7"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Giorgio needs his seized cocaine back from the Coast Guard. You scout their base from a helicopter, then join his crew to steal a helicopter from Mile Zero Air Station.",
+      "steps": [
+        "As Lucia, look at each marked spot of the Coast Guard base while Jason flies.",
+        "The break-in is at night: night-vision goggles help, and you cut through a grate to get in through the sewer."
+      ]
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Bird in the Hand Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Bird in the Hand walkthrough",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-bird-in-the-hand-walkthrough/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:mission-taking-liberties",
+    "gameId": "gta-vi",
+    "slug": "mission-taking-liberties",
+    "category": "walkthrough",
+    "title": "Taking Liberties",
+    "summary": "A Chapter 5 story mission. Open the details for the objective (spoiler).",
+    "steps": [
+      "Short, and mostly a cutscene. It starts by itself back at the penthouse: find Giorgio in the spa near the gym."
+    ],
+    "facts": [
+      {
+        "label": "Chapter",
+        "value": "5"
+      },
+      {
+        "label": "Mission order",
+        "value": "2 of 7"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Giorgio offers Jason and Lucia a presidential pardon in return for more help, but a visitor from the Albanian mob gives him one last chance: destroy a rival cocaine shipment.",
+      "steps": []
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Taking Liberties Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Taking Liberties walkthrough",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-taking-liberties-walkthrough/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:mission-vc-baby",
+    "gameId": "gta-vi",
+    "slug": "mission-vc-baby",
+    "category": "walkthrough",
+    "title": "VC Baby",
+    "summary": "A Chapter 5 story mission. Open the details for the objective (spoiler).",
+    "steps": [
+      "Start it by talking to Mattia in the penthouse living room.",
+      "There's a timed drive of just under four minutes. Drive carefully rather than flat out: a crash costs more time than caution."
+    ],
+    "facts": [
+      {
+        "label": "Chapter",
+        "value": "5"
+      },
+      {
+        "label": "Mission order",
+        "value": "3 of 7 (play before or after Doggie Bag)"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Kat goes into labour and Mattia begs for help getting past Giorgio's people to the hospital.",
+      "steps": [
+        "You can help or refuse. Refusing ends the mission at once (Mattia gets himself there another way); helping plays it out and changes a scene in the credits. There's no other reward either way.",
+        "If you help: Lucia distracts Dardan, you take his key fob from the sofa, pick any car from the garage and race across the city."
+      ]
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 VC Baby (Talk to Mattia) Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 VC Baby walkthrough: Should you help Mattia?",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-vc-baby-walkthrough-should-you-help-mattia/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:mission-doggie-bag",
+    "gameId": "gta-vi",
+    "slug": "mission-doggie-bag",
+    "category": "walkthrough",
+    "title": "Doggie Bag",
+    "summary": "A Chapter 5 story mission. Open the details for the objective (spoiler).",
+    "steps": [
+      "Start it by talking to Vinny on the poolside balcony.",
+      "It's a stealth mission. Lucia's silenced pistol fires non-lethal rounds, so headshots knock guards out without killing them, which is good for your criminal profile.",
+      "Bring the Snap Gun to open locked doors quietly."
+    ],
+    "facts": [
+      {
+        "label": "Chapter",
+        "value": "5"
+      },
+      {
+        "label": "Mission order",
+        "value": "4 of 7 (play before or after VC Baby)"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "To find the rival shipment, Giorgio needs the Coast Guard's best drug-sniffing dog, Rocco. Lucia sneaks aboard a docked cruise ship to dognap him.",
+      "steps": []
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Doggie Bag (Meet Vinny) Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Doggie Bag walkthrough",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-doggie-bag-walkthrough/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:mission-operation-savage-glory",
+    "gameId": "gta-vi",
+    "slug": "mission-operation-savage-glory",
+    "category": "walkthrough",
+    "title": "Operation Savage Glory",
+    "summary": "A Chapter 5 story mission. Open the details for the objective (spoiler).",
+    "steps": [
+      "Unlocks once both VC Baby and Doggie Bag are done.",
+      "Long and varied: boats, explosives, a helicopter and a big defence at the end. Go in with full health and armour.",
+      "Plant charges only while Coast Guard patrols are looking away: being spotted fails the mission."
+    ],
+    "facts": [
+      {
+        "label": "Chapter",
+        "value": "5"
+      },
+      {
+        "label": "Mission order",
+        "value": "5 of 7"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "The big job: blow up the rival cargo ship and take Giorgio's seized shipment back from the Coast Guard. It works, but not everyone on the crew makes it.",
+      "steps": [
+        "Rewards (PowerPyx): $50,000, the Pegassi Residences penthouse, and all your weapons, equipment and outfits back."
+      ]
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Operation Savage Glory Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Operation Savage Glory walkthrough",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-operation-savage-glory-walkthrough/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:mission-protective-custody",
+    "gameId": "gta-vi",
+    "slug": "mission-protective-custody",
+    "category": "walkthrough",
+    "title": "Protective Custody",
+    "summary": "A Chapter 5 story mission. Open the details for the objective (spoiler).",
+    "steps": [
+      "Point of no return: save first. When it starts, the last two missions play back to back.",
+      "You start it at Abe's office once the $150,000 fee is paid. You can still Postpone at the door."
+    ],
+    "facts": [
+      {
+        "label": "Chapter",
+        "value": "5"
+      },
+      {
+        "label": "Mission order",
+        "value": "6 of 7"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "The deal goes wrong. Jason and Lucia are taken into custody separately and have to fight their way out of attempts on their lives, ending in a showdown with Méndez.",
+      "steps": [
+        "The mission ends with an important choice: shoot Méndez or take his deal. It decides which final scene you get. See \"How to steer your ending\" before you choose."
+      ]
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Protective Custody Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "needs": [
+      "$150,000 fee paid"
+    ]
+  },
+  {
+    "id": "gta-vi:entry:mission-the-end-of-the-road",
+    "gameId": "gta-vi",
+    "slug": "mission-the-end-of-the-road",
+    "category": "walkthrough",
+    "title": "The End of the Road",
+    "summary": "A Chapter 5 story mission. Open the details for the objective (spoiler).",
+    "steps": [
+      "Starts straight after Protective Custody.",
+      "At the start you can pick from a whole armoury: take body armour and explosives, not just guns.",
+      "After the credits you're put back before Protective Custody, free to finish side content or replay the ending."
+    ],
+    "facts": [
+      {
+        "label": "Chapter",
+        "value": "5"
+      },
+      {
+        "label": "Mission order",
+        "value": "7 of 7 (finale)"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Jason and Lucia launch a final assault on Giorgio's penthouse to get the hard drive and start a new life. How it ends depends on your earlier choices and stats.",
+      "steps": [
+        "Finishing it unlocks the 100% checklist and the \"You Gotta Know When to Get Off\" trophy/achievement (PowerPyx)."
+      ]
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 Chapter 5 Mission List: Every Mission in Order & Point Of No Return",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list-every-mission-in-order-point-of-no-return/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list, order, saves before the last two missions"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Chapters & Story Missions",
+        "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission list and order"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "GTA 6 mission list: All chapters and missions",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mission order; what happens after the credits"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 The End of the Road Walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 endings and how to get them",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:ch5-how-to-steer-your-ending",
+    "gameId": "gta-vi",
+    "slug": "ch5-how-to-steer-your-ending",
+    "category": "walkthrough",
+    "title": "How to steer your ending",
+    "summary": "GTA VI has several endings. Four things decide yours: Jason and Lucia's relationship, their criminal profiles, how much is in Family Savings, and two choices in the last missions. You can prepare all of it before the point of no return.",
+    "steps": [
+      "For the best outcome for both of them, the three guides broadly agree on: the top relationship level, \"Hot Together\" (GamesRadar says level 3 of 4 is enough); $2,000,000 in Family Savings; and a Professional criminal profile for both (GamesRadar says Hardened also works). The two final choices are in the spoiler notes.",
+      "Raise the relationship: do robberies cleanly, check in with your partner when you're on solo missions, and head home together when the game prompts you to. Playing solo a lot lowers it (VGC).",
+      "Repair a violent profile: stop using lethal force. VGC says clearing a gang hideout without killing anyone can be worth a whole profile level.",
+      "Family Savings is separate from the cash in your pocket. Check the BuckMe savings balance, not your wallet.",
+      "Didn't like your ending? After the credits you're put back before the finale, so you can change your relationship, savings or profile and play it again."
+    ],
+    "facts": [
+      {
+        "label": "Endings found",
+        "value": "Sources differ: VGC counts 8 so far, PowerPyx 13+ variations"
+      },
+      {
+        "label": "Can you replay it?",
+        "value": "Yes, after the credits"
+      }
+    ],
+    "chapter": 5,
+    "mode": "story",
+    "spoilerLevel": "major",
+    "details": {
+      "summary": "Protective Custody ends with \"shoot Méndez\" or \"take his deal\". Shooting him leads to a final stand on a bridge south of Key Lento; taking the deal leads to an ending on a construction-site roof after the penthouse escape. On the bridge you then choose \"Swim for It\" or \"No Surrender\".",
+      "steps": [
+        "Best ending (GamesRadar and PowerPyx agree): shoot Méndez, then choose Swim for It, with the relationship, savings and profile above. Jason gives up his freedom so Lucia goes free; GamesRadar says the savings win his release two years later and the family ends up together.",
+        "No Surrender: they drive at the police together and neither survives.",
+        "With Psycho profiles on the bridge path, PowerPyx says both die even if you choose Swim for It.",
+        "With $2,000,000 saved, the credits change: even after No Surrender, the money reaches Tommy (PowerPyx).",
+        "GamesRadar calls taking Méndez's deal (with a Professional or Hardened profile) the worst outcome. With a low enough relationship, Jason and Lucia can break up at the start of the final missions, which opens other variations."
+      ]
+    },
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "VGC",
+        "title": "GTA 6 All Endings Explained: How to Get Every Ending",
+        "url": "https://www.videogameschronicle.com/guide/gta-6-all-endings-explained-how-to-get-every-ending/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 endings and how to get them",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-endings/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Endings Guide",
+        "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": "The four factors match in VGC, GamesRadar and PowerPyx. Exact thresholds differ slightly, as shown.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published"
+  },
+  {
     "id": "gta-vi:entry:ch1-money-before-chapter-2",
     "gameId": "gta-vi",
     "slug": "ch1-money-before-chapter-2",
@@ -8643,7 +9301,7 @@
       "Part 1, crop dusting: meet Kyle at the grass airstrip and take his plane up. Fly over the pink marker when he calls for it and hold R1 / RB to spray. Do it three times, then land back on the grass strip (approach wide and cut the power). Pays $400.",
       "Part 2, chemicals: Kyle texts later asking for chemicals from the Farm Fix Meth Lab, the Final Chapter gang's illegal operation in Leonard County, north of Belville. Talk your way past the gate guard instead of fighting.",
       "Free van: when the gang asks for money, choose Negotiate → Pay Later → offer collateral (Kyle's plane). Paying instead ($3,000 via Negotiate → Pay Less, or $5,000 outright) makes no difference later, so take it free. Stealing it by force is also possible but means fighting the gang.",
-      "Drive the van to Kyle's barn (marked) for $1,000. The giant strawberries are safe to eat and give you a short buff.",
+      "Drive the van to Kyle's barn (marked) for $1,000. IGN says the giant strawberries there are safe to eat and give a short buff. When Kyle offers you one of his strawberries at the end of this job, choose Eat: Push Square and GamesRadar both say that one permanently boosts your Stamina.",
       "Parts 3 and 4 start by themselves later in Chapter 2 with texts from Kyle. Open the spoiler details for what happens."
     ],
     "facts": [
@@ -8691,6 +9349,20 @@
         "url": "https://www.ign.com/wikis/gta-6/McKittrick_Farm_Walkthrough",
         "checkedAt": "2026-11-28",
         "supports": "All four parts, payments, free-van dialogue and loot"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13",
+        "supports": "Eat the strawberry: permanent Stamina"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 stat boost missions",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-increase-stats-missions/",
+        "checkedAt": "2026-12-13",
+        "supports": "Mutated strawberry: permanent Stamina"
       }
     ],
     "platformNote": null,
@@ -8700,7 +9372,15 @@
       "gta-vi:map:gang-operation-012"
     ],
     "objectiveIds": [],
-    "status": "published"
+    "status": "published",
+    "reward": "$1,400 and a permanent Stamina boost",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "money",
+        "chaos"
+      ]
+    }
   },
   {
     "id": "gta-vi:entry:side-street-racer",
@@ -12043,6 +12723,64 @@
     "reward": "Radio everywhere"
   },
   {
+    "id": "gta-vi:entry:tip-permanent-stat-boosts",
+    "gameId": "gta-vi",
+    "slug": "tip-permanent-stat-boosts",
+    "category": "tips",
+    "title": "Every permanent stat boost, and where to get it",
+    "summary": "Some optional missions and secrets permanently make your Health, Stamina or Focus bar longer. You'll see an extra section added to the bar. Here's the full list we know of, so you can plan a stat-boost tour.",
+    "steps": [
+      "All three stats: the UFO abduction at night in Kelly County (see \"UFO Abduction\").",
+      "Health: the metalhead house party in Port Gellhorn (Chapter 2 onwards).",
+      "Stamina: the \"No Flushers\" poster puzzle, the mushroom trip at Lake Tallaloko, and eating the strawberry Kyle offers at the end of his chemicals job (McKittrick Farm, Chapter 2).",
+      "Focus: the brainwashing experiment (needs Chapter 3) and the iguana cull in the Kelly County woods.",
+      "Push Square also lists two Focus boosts from the shooting ranges and a Health boost from the Mill Station Radar Base illegal operation. We haven't found a second source for those yet.",
+      "Training raises your stats the slow way: see \"Train your stats: gym, cardio and Focus\"."
+    ],
+    "facts": [
+      {
+        "label": "Story missions with a boost",
+        "value": "6 found so far (both guides list the same six)"
+      },
+      {
+        "label": "Who gets the boost",
+        "value": "Sources differ: Push Square says both Jason and Lucia; VGC says only the character who did it"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 stat boost missions",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-increase-stats-missions/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": "Push Square and GamesRadar agree on the six missions. Check the bar after each boost and tell us which character got it.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "long",
+      "moods": [
+        "challenge",
+        "explore"
+      ]
+    },
+    "reward": "Permanently longer Health, Stamina and Focus bars"
+  },
+  {
     "id": "gta-vi:entry:side-ufo-abduction",
     "gameId": "gta-vi",
     "slug": "side-ufo-abduction",
@@ -12065,6 +12803,10 @@
       {
         "label": "Reward",
         "value": "Small permanent boost to all stats"
+      },
+      {
+        "label": "Available from",
+        "value": "Sources differ: IGN says any point in the story; Push Square says Chapter 2 onwards"
       }
     ],
     "chapter": null,
@@ -12079,6 +12821,18 @@
         "url": "https://www.ign.com/wikis/gta-6/UFO_Abduction_Walkthrough",
         "checkedAt": "2026-11-25",
         "supports": "How to start it and the reward"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 stat boost missions",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-increase-stats-missions/",
+        "checkedAt": "2026-12-13"
       }
     ],
     "platformNote": null,
@@ -12092,7 +12846,8 @@
         "spooky",
         "explore"
       ]
-    }
+    },
+    "reward": "Permanent boost to Health, Stamina and Focus"
   },
   {
     "id": "gta-vi:entry:side-gellhorns-missing-tourists",
@@ -12190,6 +12945,65 @@
     "mapPinIds": [],
     "objectiveIds": [],
     "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:side-iguana-cull",
+    "gameId": "gta-vi",
+    "slug": "side-iguana-cull",
+    "category": "side-missions",
+    "title": "The iguana cull (a permanent Focus boost)",
+    "summary": "In the woods you'll hear a group of self-styled \"ecologists\" shooting invasive iguanas. Win their wager and you get $250 plus a permanent boost to your Focus bar.",
+    "steps": [
+      "Head for the woods near a road construction site, close to where the UFO abduction can happen. Listen for shouting and gunfire.",
+      "Pick up the Duke 556 assault rifle from the barrel to start a practice round on still targets like pumpkins.",
+      "Then bet $250 on the real round: shoot the iguanas as they're released from a cage."
+    ],
+    "facts": [
+      {
+        "label": "Stake",
+        "value": "$250"
+      },
+      {
+        "label": "Win",
+        "value": "$250 plus a permanent Focus boost"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 stat boost missions",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-increase-stats-missions/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": "The steps come from GamesRadar only. Push Square lists a \"Leonida Ecological Society\" Focus boost, which looks like the same group, but it doesn't describe it.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "challenge",
+        "chaos"
+      ]
+    },
+    "where": "Woods by a road construction site, near the UFO abduction area",
+    "needs": [
+      "$250 to bet"
+    ],
+    "reward": "Permanent Focus boost"
   },
   {
     "id": "gta-vi:entry:exploration-ahol-street-art",
@@ -12966,8 +13780,8 @@
     ],
     "facts": [
       {
-        "label": "Reward is per character",
-        "value": "Only the character who does it gets the boost"
+        "label": "Who gets the boost",
+        "value": "Sources differ: VGC says only the character who does it; Push Square says both"
       }
     ],
     "chapter": null,
@@ -12990,6 +13804,12 @@
         "title": "GTA 6 Mushroom Easter Egg",
         "url": "https://www.powerpyx.com/gta-6-mushroom-easter-egg/",
         "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13"
       }
     ],
     "platformNote": null,
@@ -13266,8 +14086,8 @@
     ],
     "facts": [
       {
-        "label": "Reward is per character",
-        "value": "Only the character who does it gets the boost"
+        "label": "Who gets the boost",
+        "value": "Sources differ: VGC says only the character who does it; Push Square says both"
       }
     ],
     "chapter": null,
@@ -13284,6 +14104,12 @@
         "title": "GTA 6 The Final Flush questline walkthrough: Get a permanent stamina upgrade",
         "url": "https://www.videogameschronicle.com/guide/gta-6-the-final-flush-guide/",
         "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13"
       }
     ],
     "platformNote": null,
@@ -13430,6 +14256,12 @@
         "title": "GTA 6 President's Bunker questline walkthrough: All Locations, Codes, Puzzles and Rewards",
         "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/",
         "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13"
       }
     ],
     "platformNote": null,
@@ -13446,6 +14278,7 @@
     },
     "where": "Starts at the war memorial on Catalan Boulevard, Downtown",
     "needs": [
+      "Chapter 3 reached",
       "A boat",
       "A flashlight"
     ],
@@ -13483,6 +14316,12 @@
         "title": "GTA 6 Brainwashing questline walkthrough: How to get a permanent Focus boost",
         "url": "https://www.videogameschronicle.com/guide/gta-6-brainwashing-questline-walkthrough-how-to-get-a-permanent-focus-boost/",
         "checkedAt": "2026-12-07"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13"
       }
     ],
     "platformNote": null,
@@ -13498,6 +14337,7 @@
       ]
     },
     "needs": [
+      "Chapter 3 reached",
       "President's Bunker trail finished"
     ],
     "reward": "Permanent Focus boost, a unique pistol and a tattoo"
