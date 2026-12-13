@@ -103,6 +103,16 @@ export async function listQueue(store: JsonStore): Promise<QueueItem[]> {
 export async function getOverrides(store: JsonStore): Promise<Record<string, Override>> {
   return (await store.get<Record<string, Override>>(OVERRIDES)) ?? {};
 }
+
+/**
+ * Approved corrections as one player may see them: entries they can't read in full (paid sections they don't own) are left
+ * out entirely. Without `protectedOnly`: entries without spoiler details. With it: spoiler details only (fetched on reveal).
+ */
+export function overridesForViewer(o: Record<string, Override>, canSee: (e: { gameId: string; category: string }) => boolean, protectedOnly: boolean) {
+  const mine = Object.values(o).filter((x) => canSee(x.entry));
+  if (protectedOnly) return Object.fromEntries(mine.filter((x) => x.entry.details).map((x) => [x.entry.id, { title: x.entry.title, summary: x.entry.details!.summary, steps: x.entry.details!.steps }]));
+  return mine.map(({ entry: { details, ...e }, approvedAt, version }) => ({ ...e, hasDetails: !!details, approvedAt, version }));
+}
 export async function getHistory(store: JsonStore): Promise<HistoryRecord[]> {
   return (await store.get<HistoryRecord[]>(HISTORY)) ?? [];
 }

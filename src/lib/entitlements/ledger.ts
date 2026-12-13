@@ -1,4 +1,4 @@
-import type { AuditEntry, EntitlementStatus, Grant, PurchaseRecord, PurchaseState, Repo, Store, VerifiedPurchase } from './model';
+import type { AuditEntry, EntitlementSource, EntitlementStatus, Grant, PurchaseRecord, PurchaseState, Repo, Store, VerifiedPurchase } from './model';
 import { PRODUCTS, productForStoreId } from './model';
 
 export type RecordResult =
@@ -16,6 +16,14 @@ export async function recordPurchase(repo: Repo, userId: string, v: VerifiedPurc
   if (!product) return { ok: false, reason: 'unknown-product' };
   const at = now.toISOString();
   const existing = await repo.findPurchase(v.store, v.token);
+  // A purchase whose account was deleted is detached (no owner). The store has just re-verified the token for this caller
+  // (it only reaches us from the store account that made the purchase), so it can attach to their new account: restoring
+  // after deleting an account never means paying twice. Logged, so support can see what happened.
+  const reattached = !!existing && existing.userId === '';
+  if (existing && reattached) {
+    await audit(repo, { at, actor: userId, action: 'purchase.reattached', target: tokenRef(v.store, v.token), detail: 'detached purchase restored to a new account' });
+    existing.userId = userId;
+  }
   if (existing && existing.userId !== userId) {
     await audit(repo, { at, actor: userId, action: 'purchase.refused', target: tokenRef(v.store, v.token), detail: 'token belongs to another account' });
     return { ok: false, reason: 'token-belongs-to-another-account' };
@@ -27,7 +35,7 @@ export async function recordPurchase(repo: Repo, userId: string, v: VerifiedPurc
     ...v, state, userId, productId: product.id, acknowledged: v.acknowledged || Boolean(existing?.acknowledged),
     createdAt: existing?.createdAt ?? at, updatedAt: at,
   };
-  const changed = !existing || existing.state !== purchase.state || existing.acknowledged !== purchase.acknowledged;
+  const changed = !existing || reattached || existing.state !== purchase.state || existing.acknowledged !== purchase.acknowledged;
   if (changed) {
     await repo.savePurchase(purchase);
     await audit(repo, { at, actor: userId, action: existing ? 'purchase.updated' : 'purchase.recorded', target: tokenRef(v.store, v.token), detail: purchase.state });
@@ -58,14 +66,22 @@ export async function grantManually(repo: Repo, adminId: string, userId: string,
   await audit(repo, { at, actor: adminId, action: 'grant.added', target: `${userId}:${grant}`, detail: reason.trim() });
 }
 
-/** The one question the server asks before returning anything Pro-only. */
+/** The one question the server asks before returning anything a customer has to own. */
 export async function statusFor(repo: Repo, userId: string, grant: Grant): Promise<EntitlementStatus> {
   if ((await repo.grantsFor(userId)).some((g) => g.active && g.grant === grant)) return 'owned';
   const productIds = new Set(PRODUCTS.filter((p) => p.grants.includes(grant)).map((p) => p.id));
   const mine = (await repo.purchasesFor(userId)).filter((p) => productIds.has(p.productId));
   if (mine.some((p) => UNLOCKS.has(p.state))) return 'owned';
   if (mine.some((p) => p.state === 'pending')) return 'pending';
+  if (mine.some((p) => isFinal(p.state))) return 'revoked';
   return 'none';
+}
+
+/** Status plus how it was obtained, for My Library and the admin view. A manual grant is never shown as a purchase. */
+export async function ownership(repo: Repo, userId: string, grant: Grant): Promise<{ status: EntitlementStatus; via: EntitlementSource | null }> {
+  if ((await repo.grantsFor(userId)).some((g) => g.active && g.grant === grant)) return { status: 'owned', via: 'grant' };
+  const status = await statusFor(repo, userId, grant);
+  return { status, via: status === 'none' ? null : 'purchase' };
 }
 
 export const hasAccess = async (repo: Repo, userId: string, grant: Grant) => (await statusFor(repo, userId, grant)) === 'owned';
@@ -75,5 +91,5 @@ export const needsAcknowledgement = (p: PurchaseRecord) => p.state === 'purchase
 
 const isFinal = (s: PurchaseState) => s === 'refunded' || s === 'revoked';
 /** Audit entries never hold the full token. */
-const tokenRef = (store: Store, token: string) => `${store}:…${token.slice(-8)}`;
+export const tokenRef = (store: Store, token: string) => `${store}:…${token.slice(-8)}`;
 const audit = (repo: Repo, e: AuditEntry) => repo.audit(e);

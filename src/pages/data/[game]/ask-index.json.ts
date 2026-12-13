@@ -9,7 +9,8 @@ export function getStaticPaths() { return games.map((g) => ({ params: { game: g.
 export const GET: APIRoute = ({ params }) => {
   const game = games.find((g) => g.id === params.game)!;
   const label = Object.fromEntries(game.guideCategories.map((c) => [c.id, c.label]));
-  const docs: AskDoc[] = publicEntries(game.id).map((e) => entryDoc(e, label[e.category] ?? e.category));
+  // Paid entries (paywall builds) are left out: owners get their ASK items from the guide-content function.
+  const docs: AskDoc[] = publicEntries(game.id).filter((e) => !e.locked).map((e) => entryDoc(e, label[e.category] ?? e.category));
   const m = mapData(game.id);
   if (m) {
     const cat = new Map(m.categories.map((c) => [c.id, c.label]));

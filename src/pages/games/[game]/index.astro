@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import CozmcInline from '../../../components/CozmcInline.astro';
 import { CREW_CALLOUTS } from '../../../config';
 import NextUp from '../../../islands/NextUp';
-import { games, getGame, getPlatform, mapData, nextUpIdeas, publicEntries, publicObjectives, sourcesFor } from '../../../lib/content/load';
+import { accessFor, games, getGame, getPlatform, mapData, nextUpIdeas, publicEntries, publicObjectives, sourcesFor } from '../../../lib/content/load';
 
 export function getStaticPaths() { return games.map((g) => ({ params: { game: g.id } })); }
 const game = getGame(Astro.params.game!);
@@ -48,7 +48,7 @@ const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US'
       <li><a href="/progress/"><strong>My progress</strong><span>Back up or restore your ticks</span></a></li>
     </ul>
 
-    {ideas.length > 0 && <NextUp client:visible gameId={game.id} ideas={ideas} categories={game.guideCategories} base={guidesHref} />}
+    {ideas.length > 0 && <NextUp client:visible gameId={game.id} ideas={ideas} categories={game.guideCategories} base={guidesHref} trackingNeedsGuide={accessFor(game.id).trackingNeedsOwnership} />}
 
     <section class="block" aria-labelledby="quests-h">
       <div class="head-row"><h2 id="quests-h">Quest board</h2><a href={guidesHref}>All guides →</a></div>

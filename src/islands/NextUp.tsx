@@ -4,6 +4,7 @@ import { contextKey, emptyContext, setBookmark } from '../lib/progress/model';
 import { GUIDES_CONTEXT } from '../lib/progress/contexts';
 import { candidates, pickNext, type TimeChoice } from '../lib/suggest';
 import { useProgress } from './useProgress';
+import { useCanTrack } from './useOwnership';
 import './tracker.css';
 
 type Idea = Pick<PublicEntry, 'id' | 'slug' | 'category' | 'title' | 'summary' | 'where' | 'needs' | 'reward' | 'play' | 'platformIds' | 'spoilerLevel' | 'chapter'>;
@@ -16,6 +17,8 @@ interface Props {
   base: string;
   /** Smaller heading level when embedded under another h2. */
   compact?: boolean;
+  /** Paywall builds only: favorites need the full guide. */
+  trackingNeedsGuide?: boolean;
 }
 
 const TIMES: { id: TimeChoice; label: string }[] = [
@@ -28,7 +31,8 @@ const TIMES: { id: TimeChoice; label: string }[] = [
  * "What should I do next?": pick a time and (optionally) a mood, get one idea you haven't checked off.
  * Uses only spoiler-free fields, skips finished entries and remembers nothing beyond the existing favorites.
  */
-export default function NextUp({ gameId, ideas, categories, base, compact }: Props) {
+export default function NextUp({ gameId, ideas, categories, base, compact, trackingNeedsGuide = false }: Props) {
+  const canTrack = useCanTrack(gameId, trackingNeedsGuide);
   const state = useProgress();
   const { progress, update, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -91,9 +95,11 @@ export default function NextUp({ gameId, ideas, categories, base, compact }: Pro
             <div class="idea-actions">
               <a class="btn btn-primary" href={`${base}${pick.category}/#entry-${pick.slug}`}>Open the guide →</a>
               <button type="button" class="btn btn-quiet" onClick={() => time && suggest(time, mood)}>Another idea</button>
-              <button type="button" class="btn btn-quiet" aria-pressed={fav} onClick={() => update((p) => setBookmark(p, key, pick.id, !fav))}>
-                {fav ? '★ Saved to favorites' : '☆ Save to favorites'}
-              </button>
+              {canTrack && (
+                <button type="button" class="btn btn-quiet" aria-pressed={fav} onClick={() => update((p) => setBookmark(p, key, pick.id, !fav))}>
+                  {fav ? '★ Saved to favorites' : '☆ Save to favorites'}
+                </button>
+              )}
             </div>
             {left !== null && <p class="small muted">{left} idea{left === 1 ? '' : 's'} fit{left === 1 ? 's' : ''} right now.</p>}
           </article>

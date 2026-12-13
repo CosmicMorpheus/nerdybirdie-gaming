@@ -40,8 +40,17 @@ export async function currentUser(): Promise<{ id: string; email: string | null 
   return u ? { id: u.id, email: u.email ?? null } : null;
 }
 
-export async function sendMagicLink(email: string): Promise<string | null> {
-  const { error } = await supabase().auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/account/` } });
+/** Emailed sign-in link. `returnTo` is a path on this site (never a full URL), so the link can't send anyone elsewhere. */
+export async function sendMagicLink(email: string, returnTo = '/account/'): Promise<string | null> {
+  const path = returnTo.startsWith('/') && !returnTo.startsWith('//') ? returnTo : '/account/';
+  const { error } = await supabase().auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}${path}` } });
+  return error ? error.message : null;
+}
+
+/** Google sign-in (needs the Google provider set up in Supabase; shown only when GOOGLE_SIGNIN is on). */
+export async function signInWithGoogle(returnTo = '/library/'): Promise<string | null> {
+  const path = returnTo.startsWith('/') && !returnTo.startsWith('//') ? returnTo : '/library/';
+  const { error } = await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}${path}` } });
   return error ? error.message : null;
 }
 

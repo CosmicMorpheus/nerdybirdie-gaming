@@ -1,12 +1,12 @@
 ---
 import Prose from '../layouts/Prose.astro';
-import { creatorsFor, games, publicEntries } from '../lib/content/load';
+import { creatorsFor, entrySourcePublishers, games } from '../lib/content/load';
 // Who our guide facts come from, counted from the published entries' own source lists.
 const counts = new Map<string, number>();
 let total = 0;
-for (const g of games) for (const e of publicEntries(g.id)) {
+for (const g of games) for (const pubs of entrySourcePublishers(g.id)) {
   total++;
-  for (const p of new Set(e.sources.map((s) => s.publisher))) counts.set(p, (counts.get(p) ?? 0) + 1);
+  for (const p of new Set(pubs)) counts.set(p, (counts.get(p) ?? 0) + 1);
 }
 const publishers = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const creators = games.flatMap((g) => creatorsFor(g.id));

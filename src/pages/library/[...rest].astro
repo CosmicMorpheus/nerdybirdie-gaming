@@ -1,0 +1,23 @@
+---
+/**
+ * My Library (paid guides). Built only in paywall builds: the rest-parameter route lets getStaticPaths return no page at
+ * all otherwise, so the live site's pages stay exactly as they are until paid guides are switched on.
+ */
+import Base from '../../layouts/Base.astro';
+import LibraryPanel from '../../islands/LibraryPanel';
+import TestAccounts from '../../islands/TestAccounts';
+import { PAYWALL, TEST_ACCOUNTS } from '../../config';
+import { accessFor, games } from '../../lib/content/load';
+
+export function getStaticPaths() { return PAYWALL ? [{ params: { rest: undefined } }] : []; }
+const guides = games.filter((g) => accessFor(g.id).locked).map((g) => ({ id: g.id, title: g.title, href: `/games/${g.id}/guides/`, unlockHref: `/games/${g.id}/unlock/` }));
+---
+<Base title="My Library" description="Your purchased guides, connected accounts and purchase help." current="library" noindex>
+  <div class="wrap narrow">
+    <h1>My Library</h1>
+    <p class="lead muted">Guides you own, on every device where you sign in.</p>
+    {TEST_ACCOUNTS && <TestAccounts client:load />}
+    <LibraryPanel client:load guides={guides} />
+  </div>
+</Base>
+<style> h1 { padding-top: 28px; } .narrow { max-width: 760px; display: grid; gap: 16px; } .lead { margin-top: -8px; } </style>

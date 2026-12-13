@@ -1,5 +1,5 @@
 ---
-import { BRAND, COZMC, PARENT_SITE_URL } from '../config';
+import { BRAND, COZMC, PARENT_SITE_URL, PAYWALL } from '../config';
 import { mapData, publicObjectives } from '../lib/content/load';
 interface Props { gameId: string }
 const g = `/games/${Astro.props.gameId}`;
@@ -12,7 +12,7 @@ const g = `/games/${Astro.props.gameId}`;
           <source media="(prefers-reduced-motion: no-preference)" srcset={BRAND.animatedLogo.small} type="image/webp" />
           <img class="nb-logo" src={BRAND.logo.src} srcset={`${BRAND.logo.src} 1x, ${BRAND.logo.src2x} 2x`} alt="Nerdy Birdie logo" width="96" height="96" loading="lazy" decoding="async" />
         </picture>
-        <p class="muted small">Free, spoiler-safe guides and trackers for players. {PARENT_SITE_URL ? <>A <a href={PARENT_SITE_URL}>NerdyBirdie LLC</a> site.</> : null}</p>
+        <p class="muted small">{PAYWALL ? 'Spoiler-safe guides and trackers for players, with free previews.' : 'Free, spoiler-safe guides and trackers for players.'} {PARENT_SITE_URL ? <>A <a href={PARENT_SITE_URL}>NerdyBirdie LLC</a> site.</> : null}</p>
         <div class="bbb">
           <span class="sr-only">Brick by Brick, WE Build.</span>
           <video class="bbb-anim" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"

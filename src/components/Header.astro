@@ -1,11 +1,13 @@
 ---
-import { BRAND, COZMC, PARENT_SITE_URL, SITE_NAME } from '../config';
+import { BRAND, COZMC, PARENT_SITE_URL, PAYWALL, SITE_NAME } from '../config';
 import { getGame } from '../lib/content/load';
 import { GAME_KEYS, SITE_NAV, gameLinks } from '../lib/nav';
 interface Props { current?: string; gameId: string }
 const { current, gameId } = Astro.props;
 // Site sections up top; the game's own sections (Overview, Guides, Map, Achievements) are in GameNav on game pages
 // and in the phone menu here, for the page's game (or the primary game on site-wide pages).
+// Paid guides (paywall builds only): "My Library" lists the customer's purchased guides and account.
+const siteNav = [...SITE_NAV, ...(PAYWALL ? [{ href: '/library/', label: 'My Library', key: 'library' }] : [])];
 const inGame = (GAME_KEYS as readonly string[]).includes(current ?? '');
 const navCurrent = (key: string) => (current === key ? 'page' : key === 'games' && inGame ? 'true' : undefined);
 const game = getGame(gameId);
@@ -18,7 +20,7 @@ const gLinks = gameLinks(gameId);
       <span>Nerdy Birdie <small>Gaming Guides</small></span>
     </a>
     <nav class="nav" aria-label="Main">
-      {SITE_NAV.map((n) => <a href={n.href} aria-current={navCurrent(n.key)}>{n.label}</a>)}
+      {siteNav.map((n) => <a href={n.href} aria-current={navCurrent(n.key)}>{n.label}</a>)}
     </nav>
     <div class="right">
       <a class="search" href="/search/">
@@ -32,7 +34,7 @@ const gLinks = gameLinks(gameId);
         <summary>Menu</summary>
         <div class="sheet">
           <nav aria-label="Mobile">
-            {SITE_NAV.map((n) => <a href={n.href} aria-current={navCurrent(n.key)}>{n.label}</a>)}
+            {siteNav.map((n) => <a href={n.href} aria-current={navCurrent(n.key)}>{n.label}</a>)}
             <a href="/search/">Search</a>
             <p class="m-group">{game.shortTitle}</p>
             {gLinks.map((n) => <a class="m-sub" href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}

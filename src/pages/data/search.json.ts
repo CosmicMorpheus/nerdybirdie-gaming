@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { games, getPlatform, publicEntries, publicObjectives } from '../../lib/content/load';
 import type { SearchDoc } from '../../lib/search';
 
-/** Search index built from spoiler-safe fields only. */
+/** Search index built from spoiler-safe fields only. In a paywall build, paid entries contribute only their free title. */
 export const GET: APIRoute = () => {
   const docs: SearchDoc[] = [];
   for (const g of games) {
@@ -15,9 +15,10 @@ export const GET: APIRoute = () => {
     for (const e of publicEntries(g.id)) {
       // Spoiler-free fields only (never `details`): the same text the guide card shows before anything is revealed.
       const cat = g.guideCategories.find((c) => c.id === e.category)?.label ?? '';
+      // Paid entries in a paywall build are previews (title only), so these are empty for them.
       const keywords = [...e.steps, ...e.facts.map((f) => `${f.label} ${f.value}`), e.where ?? '', ...(e.needs ?? []), e.reward ?? '',
         ...(e.controls ?? []).map((c) => c.action)].join(' ');
-      docs.push({ id: e.id, title: e.title, text: `${cat} · ${e.summary}`, keywords, url: `/games/${g.id}/guides/${e.category}/#entry-${e.slug}`, kind: cat || 'Guide', game: g.shortTitle,
+      docs.push({ id: e.id, title: e.title, text: e.locked ? `${cat} · In the full guide` : `${cat} · ${e.summary}`, keywords, url: `/games/${g.id}/guides/${e.category}/#entry-${e.slug}`, kind: cat || 'Guide', game: g.shortTitle,
         gameId: g.id, ...(e.chapter ? { chapter: e.chapter } : {}) });
     }
     for (const o of publicObjectives(g.id)) {

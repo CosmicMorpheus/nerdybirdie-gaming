@@ -5,6 +5,7 @@ import { GUIDES_CONTEXT } from '../lib/progress/contexts';
 import { getStorage } from '../lib/progress/store';
 import { BUDGETS, buildPlan, planLength, type Budget } from '../lib/plan';
 import { useProgress } from './useProgress';
+import { useCanTrack } from './useOwnership';
 import './tracker.css';
 
 type Idea = Pick<PublicEntry, 'id' | 'slug' | 'category' | 'title' | 'summary' | 'where' | 'needs' | 'reward' | 'play' | 'platformIds' | 'spoilerLevel' | 'chapter'>;
@@ -15,6 +16,9 @@ interface Props {
   categories: { id: string; label: string }[];
   /** Guides base path, e.g. /games/gta-vi/guides/ */
   base: string;
+  /** Paywall builds only: ticking and favorites need the full guide (src/lib/content/access.ts). */
+  trackingNeedsGuide?: boolean;
+  unlockHref?: string;
 }
 
 /** Tonight's plan is kept on this device for 12 hours, so it's still there after a reload or a quick check mid-session. */
@@ -46,7 +50,8 @@ function writeSaved(gameId: string, s: Saved | null) {
  * "Tonight": pick how long you have, get a short plan (up to three ideas) you can tick off, favorite or shuffle.
  * Spoiler-free fields only; follows the player's console and "Where are you in the story?".
  */
-export default function TonightPlanner({ gameId, gameName, ideas, categories, base }: Props) {
+export default function TonightPlanner({ gameId, gameName, ideas, categories, base, trackingNeedsGuide = false, unlockHref }: Props) {
+  const canTrack = useCanTrack(gameId, trackingNeedsGuide);
   const state = useProgress();
   const { progress, update, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -94,7 +99,7 @@ export default function TonightPlanner({ gameId, gameName, ideas, categories, ba
                 const inputId = `plan-${i.slug}`;
                 return (
                   <li key={i.id} class={`plan-item${done ? ' done' : ''}`}>
-                    <input id={inputId} class="check" type="checkbox" checked={done} disabled={!ready}
+                    <input id={inputId} class="check" type="checkbox" checked={done} disabled={!ready || !canTrack}
                       onChange={(ev) => update((p) => setCompleted(p, key, i.id, (ev.target as HTMLInputElement).checked))} />
                     <div class="plan-main">
                       <label for={inputId} class="title">{i.title}</label>
@@ -102,15 +107,18 @@ export default function TonightPlanner({ gameId, gameName, ideas, categories, ba
                       <p class="desc">{i.summary}</p>
                       <div class="idea-actions">
                         <a class="btn btn-quiet" href={`${base}${i.category}/#entry-${i.slug}`}>Open the guide<span class="sr-only">: {i.title}</span> →</a>
-                        <button type="button" class="btn btn-quiet" aria-pressed={fav} disabled={!ready} onClick={() => update((p) => setBookmark(p, key, i.id, !fav))}>
-                          {fav ? '★ Saved' : '☆ Save to favorites'}<span class="sr-only">: {i.title}</span>
-                        </button>
+                        {canTrack && (
+                          <button type="button" class="btn btn-quiet" aria-pressed={fav} disabled={!ready} onClick={() => update((p) => setBookmark(p, key, i.id, !fav))}>
+                            {fav ? '★ Saved' : '☆ Save to favorites'}<span class="sr-only">: {i.title}</span>
+                          </button>
+                        )}
                       </div>
                     </div>
                   </li>
                 );
               })}
             </ol>
+            {!canTrack && <p class="small muted">Checking things off and saving favorites come with the full guide.{unlockHref && <> <a href={unlockHref}>What's in the full guide</a></>}</p>}
             <div class="idea-actions">
               <button type="button" class="btn btn-quiet" onClick={() => minutes && plan(minutes, ids)}>Shuffle the plan</button>
               <button type="button" class="btn btn-quiet" onClick={clear}>Clear</button>

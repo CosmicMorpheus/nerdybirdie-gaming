@@ -1,3 +1,5 @@
+import { ACCOUNTS_ENABLED } from './lib/account/config';
+
 /**
  * Site settings: the one file to edit for links and names.
  * Never put a link here that hasn't been checked. An empty string means "not configured" and the
@@ -40,8 +42,39 @@ export const PARENT_SITE_URL = 'https://nerdy-birdie.com/';
 /** Contact for corrections. Empty until the founder supplies one; the page then points to Discord. */
 export const CONTACT_EMAIL = '';
 
-/** Search engines may index the site only when this is set at build time (launch, after approval). */
-export const INDEXABLE = import.meta.env.PUBLIC_INDEXABLE === 'true';
+/** True on the test site build (NB_ENV=staging). */
+export const STAGING: boolean = typeof __NB_STAGING__ !== 'undefined' && __NB_STAGING__;
+
+/** Search engines may index the site only when this is set at build time (launch, after approval). Never on the test site. */
+export const INDEXABLE = import.meta.env.PUBLIC_INDEXABLE === 'true' && !STAGING;
+
+/**
+ * Paid guides (founder, 29 Nov 2026). Off unless PUBLIC_PAYWALL=true at build time; set only on the test site for now.
+ * Off = every guide shows in full, exactly as before. On = premium guides show the free preview, and owners load the rest
+ * from the guide-content function after it checks their account. Turning it on in production needs the founder's approval.
+ */
+export const PAYWALL = import.meta.env.PUBLIC_PAYWALL === 'true';
+
+/**
+ * Test accounts on the test site (Milestone 2): a persona picker instead of real sign-in, until the Supabase project exists.
+ * The server side refuses outright off staging (src/lib/access/test-auth.ts); this flag only shows the picker.
+ */
+export const TEST_ACCOUNTS = STAGING && import.meta.env.PUBLIC_TEST_ACCOUNTS === 'true' && !ACCOUNTS_ENABLED;
+
+/**
+ * Simulated purchase buttons (test site only): with the test personas, or with real test accounts once Supabase is on
+ * (PUBLIC_TEST_STORE=true). The server refuses them on production hosts either way.
+ */
+export const TEST_PURCHASES = STAGING && (TEST_ACCOUNTS || import.meta.env.PUBLIC_TEST_STORE === 'true');
+
+/** "Continue with Google" on the sign-in form. Off until the Google provider is configured in Supabase (PUBLIC_GOOGLE_SIGNIN=true). */
+export const GOOGLE_SIGNIN = ACCOUNTS_ENABLED && import.meta.env.PUBLIC_GOOGLE_SIGNIN === 'true';
+
+/** Google Play listing for the Android app. Empty until the app is published; the button stays hidden until then. */
+export const ANDROID_APP_URL = '';
+
+/** Customer support. Empty until the founder supplies a support email; pages then point to Discord and Corrections. */
+export const SUPPORT_EMAIL = '';
 
 /**
  * Brand images. Masters supplied by the founder live in assets/brand/supplied-<date>/ (never edited); these are web-sized

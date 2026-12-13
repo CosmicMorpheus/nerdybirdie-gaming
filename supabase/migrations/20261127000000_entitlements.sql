@@ -1,5 +1,6 @@
--- Optional Pro unlock (founder decision A, 27 Nov 2026). The guides stay free; this records verified store purchases and
--- manual grants, so a Pro owner keeps access on every device. NOT applied anywhere yet: run it in the staging project first.
+-- Guide purchases (founder, 29 Nov 2026: per-guide purchases; replaces the 27 Nov Pro unlock before this was ever applied).
+-- Records verified store purchases and manual grants, so an owner keeps access on every device.
+-- NOT applied anywhere yet: run it in the staging project first.
 --
 -- Rules enforced HERE, not in the app:
 --   * Customers can read only their own purchases and grants. They can never write them.
@@ -8,7 +9,9 @@
 
 create table if not exists public.purchases (
   id               bigint generated always as identity primary key,
-  user_id          uuid not null references auth.users (id) on delete restrict,
+  -- Null once the customer deletes their account: the record is kept (accounting, fraud prevention) but no longer tied to anyone.
+  user_id          uuid references auth.users (id) on delete set null,
+  account_deleted_at timestamptz,
   store            text not null check (store in ('google_play', 'test')),
   purchase_token   text not null,
   store_product_id text not null,
@@ -26,7 +29,7 @@ create index if not exists purchases_unacknowledged_idx on public.purchases (sta
 create table if not exists public.grants (
   id          bigint generated always as identity primary key,
   user_id     uuid not null references auth.users (id) on delete cascade,
-  grant_key   text not null check (grant_key ~ '^(pro|guide:[a-z0-9-]+)$'),
+  grant_key   text not null check (grant_key ~ '^(guide|map):[a-z0-9-]+$'),
   granted_by  uuid not null references auth.users (id),
   reason      text not null check (length(trim(reason)) > 0),
   active      boolean not null default true,
@@ -56,5 +59,12 @@ create policy "read own grants"    on public.grants    for select to authenticat
 -- audit_log: no policies, so only the service role can read or write it.
 
 -- Purchase records are kept when an account is deleted (accounting and fraud prevention; the retention period goes on the
--- Privacy page before launch). Account deletion therefore runs in a server function that detaches them first; the
--- `on delete restrict` above stops an accidental cascade from destroying purchase history.
+-- Privacy page before launch). Deleting the auth user (netlify/functions/account-delete.mts) sets user_id to null through the
+-- foreign key above, and this trigger stamps when that happened. Grants, progress, profile and Discord link cascade away.
+create or replace function public.stamp_account_deleted() returns trigger language plpgsql as $$
+begin
+  if old.user_id is not null and new.user_id is null then new.account_deleted_at := now(); end if;
+  return new;
+end $$;
+create trigger purchases_account_deleted before update of user_id on public.purchases
+  for each row execute function public.stamp_account_deleted();

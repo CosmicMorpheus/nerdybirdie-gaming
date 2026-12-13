@@ -15,6 +15,9 @@ import { StorageNotice } from './StorageNotice';
 import { useProgress } from './useProgress';
 import VideoEmbed from './VideoEmbed';
 import { ASK_SERVER } from '../config';
+import { useOwnership } from './useOwnership';
+import { authed } from '../lib/access/client';
+import { OwnershipNotice } from './OwnershipNotice';
 import './tracker.css';
 
 interface Props {
@@ -35,6 +38,11 @@ interface Props {
   askStory?: boolean;
   /** Put the search box and filters above the progress summary (the guide index, where search is the main way in). */
   searchFirst?: boolean;
+  /**
+   * Set only for a premium guide in a paywall build. Paid entries arrive as previews (title only); owners' full entries come
+   * from the guide-content function. tracking = ticking needs the guide.
+   */
+  paywall?: { unlockHref: string; guideTitle: string; tracking: boolean };
 }
 /** 'all' = both consoles; 'pc' explains there's no PC version rather than hiding everything. */
 type PlatformChoice = 'all' | 'pc' | string;
@@ -89,7 +97,10 @@ function ControlsTable({ rows, platform, caption }: { rows: ControlRow[]; platfo
 /** Above this many entries, the all-sections view waits for a search or a section instead of listing everything. */
 const COLLAPSE_AT = 40;
 
-export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks = {}, platforms = [], modes = [], askStory = true, searchFirst = false }: Props) {
+export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks: builtLinks = {}, platforms = [], modes = [], askStory = true, searchFirst = false, paywall }: Props) {
+  const own = useOwnership(gameId, !!paywall);
+  const canTrack = !paywall?.tracking || own.state === 'owned';
+  const mapLinks = own.premium ? { ...builtLinks, ...own.premium.mapLinks } : builtLinks;
   const state = useProgress();
   const { progress, update, remember, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -121,13 +132,16 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   const [approved, setApproved] = useState<PublicEntry[]>([]);
   useEffect(() => {
     if (!ASK_SERVER) return;
-    fetch('/api/guide-overrides').then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : [])).then((list: PublicEntry[]) => {
+    authed('/api/guide-overrides').then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : [])).then((list: PublicEntry[]) => {
       if (Array.isArray(list)) setApproved(list.filter((e) => !fixedCategory || e.category === fixedCategory));
     }).catch(() => {});
   }, []);
-  const entries = useMemo(() => approved.length
-    ? builtEntries.filter((e) => !approved.some((a) => a.id === e.id)).concat(approved)
-    : builtEntries, [builtEntries, approved]);
+  const entries = useMemo(() => {
+    // Owners: swap each paid preview for the full entry the server returned. Everyone else keeps the preview.
+    const full = own.premium ? new Map(own.premium.entries.map((e) => [e.id, e])) : null;
+    const base = full ? builtEntries.map((e) => full.get(e.id) ?? e) : builtEntries;
+    return approved.length ? base.filter((e) => !approved.some((a) => a.id === e.id)).concat(approved) : base;
+  }, [builtEntries, approved, own.premium]);
   // A link to #entry-<slug> (from search or "What should I do next?") opens that entry and scrolls to it.
   useEffect(() => {
     const open = () => {
@@ -161,7 +175,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
     if (details) return Promise.resolve(details);
     loading.current ??= Promise.all([
       fetch(protectedUrl).then((r) => (r.ok ? r.json() : Promise.reject())),
-      approved.length ? fetch('/api/guide-overrides?protected=1').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : Promise.resolve({}),
+      approved.length ? authed('/api/guide-overrides?protected=1').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : Promise.resolve({}),
     ]).then(([base, extra]: [Details, Details]) => ({ ...base, ...extra }))
       .then((d: Details) => { setDetails(d); setDetailsError(false); return d; })
       .catch(() => { loading.current = null; setDetailsError(true); return null; });
@@ -213,7 +227,9 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   const renderEntry = (e: PublicEntry) => {
               const done = e.id in ctx.completed;
               const isOpen = open.has(e.id);
-              const showSpoiler = e.hasDetails && (revealed.has(`d:${e.id}`) || modeAllows(e.spoilerLevel, mode)) && details?.[e.id];
+              if (e.locked) return renderLocked(e);
+              const det = own.premium?.details[e.id] ?? details?.[e.id];
+              const showSpoiler = e.hasDetails && (revealed.has(`d:${e.id}`) || modeAllows(e.spoilerLevel, mode)) && det;
               const inputId = `e-${e.slug}`;
               const v = VERIFY[e.verification];
               const vids = videos.flatMap((x) => x.moments.filter((m) => m.target === e.id).map((m) => ({ x, m })));
@@ -223,15 +239,15 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
               return (
                 <li key={e.id} id={`entry-${e.slug}`} class={`entry${done ? ' done' : ''}`}>
                   <div class="entry-head">
-                    <input id={inputId} class="check" type="checkbox" checked={done} disabled={!ready}
+                    <input id={inputId} class="check" type="checkbox" checked={done} disabled={!ready || !canTrack}
                       onChange={(ev) => update((p) => setCompleted(p, key, e.id, (ev.target as HTMLInputElement).checked))} />
                     <div class="entry-main">
                       <div class="title-row">
                         <label for={inputId} class="title">{e.title}</label>
-                        <button type="button" class="fav" aria-pressed={fav} disabled={!ready}
+                        {canTrack && (<button type="button" class="fav" aria-pressed={fav} disabled={!ready}
                           onClick={() => update((p) => setBookmark(p, key, e.id, !fav))}>
                           <span aria-hidden="true">{fav ? '★' : '☆'}</span><span class="sr-only">Favorite: {e.title}</span>
-                        </button>
+                        </button>)}
                       </div>
                       <div class="tags">
                         <span class={`tag ${v.cls}`} title={v.hint}>{v.label}</span>
@@ -276,13 +292,13 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                       {e.hasDetails && (showSpoiler ? (
                         <div class="spoiler-box">
                           <p class="hud-label">{SPOILER_LABEL[e.spoilerLevel]} · revealed</p>
-                          <p>{details![e.id]!.summary}</p>
-                          {(details![e.id]!.steps ?? []).length > 0 && <ul>{details![e.id]!.steps!.map((s) => <li>{s}</li>)}</ul>}
+                          <p>{det!.summary}</p>
+                          {(det!.steps ?? []).length > 0 && <ul>{det!.steps!.map((s) => <li>{s}</li>)}</ul>}
                         </div>
                       ) : (
                         <div class="spoiler-box locked">
                           <p class="small">This entry has <strong>{SPOILER_LABEL[e.spoilerLevel].toLowerCase()}</strong> details. They stay hidden until you choose to see them.</p>
-                          <button type="button" class="act reveal" onClick={async () => { if (await loadDetails()) setRevealed((r) => new Set(r).add(`d:${e.id}`)); }}>
+                          <button type="button" class="act reveal" onClick={async () => { if (own.premium?.details[e.id] || await loadDetails()) setRevealed((r) => new Set(r).add(`d:${e.id}`)); }}>
                             Reveal {SPOILER_LABEL[e.spoilerLevel].toLowerCase()}<span class="sr-only"> for {e.title}</span>
                           </button>
                         </div>
@@ -312,6 +328,24 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                 </li>
               );
   };
+  // A paid entry for someone who doesn't own the guide: its free title and labels, and where to get the rest.
+  const renderLocked = (e: PublicEntry) => (
+    <li key={e.id} id={`entry-${e.slug}`} class="entry locked-entry">
+      <div class="entry-head">
+        <input class="check" type="checkbox" checked={e.id in ctx.completed} disabled aria-label={`${e.title} (in the full guide)`} />
+        <div class="entry-main">
+          <span class="title">{e.title}</span>
+          <div class="tags">
+            <span class="tag full">Full guide</span>
+            {e.spoilerLevel !== 'none' && <span class="tag miss">{SPOILER_LABEL[e.spoilerLevel]}</span>}
+            {category === 'all' && !fixedCategory && <span class="tag">{catLabel(e.category)}</span>}
+            {e.chapter && <span class="tag">Chapter {e.chapter}</span>}
+          </div>
+          {paywall && <p class="desc small muted">The details are in the full guide. <a href={paywall.unlockHref}>What's in the full guide<span class="sr-only"> ({e.title})</span></a></p>}
+        </div>
+      </div>
+    </li>
+  );
   // Browsing every section at once: group by section. One section: split by chapter ("Any chapter" first).
   const allSections = !fixedCategory && category === 'all';
   // On a big site the all-sections list starts empty: the quest board above is the way in, and this is for searching.
@@ -402,6 +436,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
 
   return (
     <div class="tracker entries">
+      {paywall && <OwnershipNotice own={own} unlockHref={paywall.unlockHref} guideTitle={paywall.guideTitle} />}
       {searchFirst && toolbar}
       <div class="summary panel">
         <div class="ranks">

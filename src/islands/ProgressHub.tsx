@@ -8,6 +8,7 @@ import { isLaterChapter } from '../lib/story';
 import { checkId, newSince, prepUnlocked } from '../lib/hub';
 import StoryChapter from './StoryChapter';
 import { useProgress } from './useProgress';
+import { useCanTrack } from './useOwnership';
 import './tracker.css';
 
 type Boost = Pick<PublicEntry, 'id' | 'slug' | 'category' | 'title' | 'chapter' | 'verification'> & { stats: NonNullable<PublicEntry['statBoosts']> };
@@ -27,6 +28,9 @@ interface Props {
   updates: Update[];
   /** Spoiler-safe title and link for each guide entry, for favorites and recent ticks. */
   titles: Record<string, { t: string; h: string }>;
+  /** Paywall builds only: ticking needs the full guide (src/lib/content/access.ts). */
+  trackingNeedsGuide?: boolean;
+  unlockHref?: string;
 }
 
 const seenKey = (gameId: string) => `nbg:seen-updates:${gameId}`;
@@ -36,7 +40,8 @@ const seenKey = (gameId: string) => `nbg:seen-updates:${gameId}`;
  * boosts earned, a finale checklist (only once you've reached that chapter) and what's new since your last visit.
  * Everything comes from the progress already saved on this device.
  */
-export default function ProgressHub({ gameId, gameName, guidesHref, chapters, entryIds, boosts, endingPrep, prepLinks, updates, titles }: Props) {
+export default function ProgressHub({ gameId, gameName, guidesHref, chapters, entryIds, boosts, endingPrep, prepLinks, updates, titles, trackingNeedsGuide = false, unlockHref }: Props) {
+  const canTrack = useCanTrack(gameId, trackingNeedsGuide);
   const state = useProgress();
   const { progress, update, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -90,12 +95,13 @@ export default function ProgressHub({ gameId, gameName, guidesHref, chapters, en
           <p class="big">{ready ? `${t.percent ?? 0}%` : '…'}</p>
           <div class="bar" role="progressbar" aria-label="Guide entries checked off" aria-valuemin={0} aria-valuemax={t.total} aria-valuenow={t.done}><i style={{ width: `${t.percent ?? 0}%` }} /></div>
           <p class="small muted">{t.done} of {t.total} guide entries checked off. <a href={guidesHref}>Quest board →</a></p>
+          {!canTrack && <p class="small muted">Checking things off and saving favorites come with the full guide.{unlockHref && <> <a href={unlockHref}>What's in the full guide</a></>}</p>}
         </section>
         <section class="panel hub-card" aria-labelledby="hub-fav-h">
           <h3 id="hub-fav-h" class="h-small">Favorites{ready && favs.length ? ` · ${favs.length}` : ''}</h3>
           {!ready ? <p class="small muted">…</p> : favs.length ? (
             <ul class="hub-links">{favs.slice(0, 5).map((id) => <li key={id}><a href={titles[id]!.h}>★ {titles[id]!.t}</a></li>)}</ul>
-          ) : <p class="small muted">Tap ☆ on any guide entry to keep it here.</p>}
+          ) : <p class="small muted">{canTrack ? 'Tap ☆ on any guide entry to keep it here.' : 'Saving favorites comes with the full guide.'}</p>}
           {favs.length > 5 && <p class="small"><a href={guidesHref}>{favs.length - 5} more in the guides (Favorites filter) →</a></p>}
         </section>
         <section class="panel hub-card" aria-labelledby="hub-recent-h">
@@ -118,7 +124,7 @@ export default function ProgressHub({ gameId, gameName, guidesHref, chapters, en
               const id = `boost-${b.slug}`;
               return (
                 <li key={b.id} class={done ? 'done' : ''}>
-                  <input id={id} class="check" type="checkbox" checked={done} disabled={!ready}
+                  <input id={id} class="check" type="checkbox" checked={done} disabled={!ready || !canTrack}
                     onChange={(ev) => update((p) => setCompleted(p, key, b.id, (ev.target as HTMLInputElement).checked))} />
                   <div>
                     <label for={id} class="title">{b.title}</label>
@@ -149,7 +155,7 @@ export default function ProgressHub({ gameId, gameName, guidesHref, chapters, en
                   const done = cid in ctx.completed;
                   return (
                     <li key={i.id} class={done ? 'done' : ''}>
-                      <input id={`prep-${i.id}`} class="check" type="checkbox" checked={done} disabled={!ready}
+                      <input id={`prep-${i.id}`} class="check" type="checkbox" checked={done} disabled={!ready || !canTrack}
                         onChange={(ev) => update((p) => setCompleted(p, key, cid, (ev.target as HTMLInputElement).checked))} />
                       <label for={`prep-${i.id}`} class="title prep-label">{i.label}</label>
                     </li>

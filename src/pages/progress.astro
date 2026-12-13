@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProgressManager from '../islands/ProgressManager';
 import ProgressHub from '../islands/ProgressHub';
 import { GUIDES_CONTEXT, MAP_CONTEXT } from '../lib/progress/contexts';
-import { games, getPlatform, mapData, publicEntries, publicObjectives, trackablePinIds, updatesFor } from '../lib/content/load';
+import { accessFor, games, getPlatform, mapData, publicEntries, publicObjectives, trackablePinIds, updatesFor } from '../lib/content/load';
 import { contextKey } from '../lib/progress/model';
 const game = games[0]!;
 const contexts = games.flatMap((g) => {
@@ -16,6 +16,7 @@ const contexts = games.flatMap((g) => {
 }).concat(games.map((g) => ({ key: contextKey(g.id, GUIDES_CONTEXT), label: `${g.shortTitle} · guide entries`, href: `/games/${g.id}/guides/`, objectiveIds: publicEntries(g.id).map((e) => e.id) })))
   .concat(games.filter((g) => mapData(g.id)).map((g) => ({ key: contextKey(g.id, MAP_CONTEXT), label: `${g.shortTitle} · map finds`, href: `/games/${g.id}/map/`, objectiveIds: trackablePinIds(g.id) })));
 const entries = publicEntries(game.id);
+const access = accessFor(game.id);
 // The hub: story chapter, guide %, stat boosts, finale prep (chapter-gated) and what's new. Spoiler-safe fields only.
 const guidesHref = `/games/${game.id}/guides/`;
 const hub = {
@@ -23,10 +24,13 @@ const hub = {
   chapters: entries.reduce((m, e) => Math.max(m, e.chapter ?? 0), 0),
   entryIds: entries.map((e) => e.id),
   boosts: entries.filter((e) => e.statBoosts).map((e) => ({ id: e.id, slug: e.slug, category: e.category, title: e.title, chapter: e.chapter, verification: e.verification, stats: e.statBoosts! })),
-  endingPrep: game.endingPrep ?? null,
-  prepLinks: (game.endingPrep?.guideSlugs ?? []).map((sl) => entries.find((e) => e.slug === sl)).filter((e) => !!e)
+  // The finale checklist is walkthrough advice, so a paywall build leaves it out (it would be in the page for everyone).
+  endingPrep: access.locked ? null : game.endingPrep ?? null,
+  prepLinks: (access.locked ? [] : game.endingPrep?.guideSlugs ?? []).map((sl) => entries.find((e) => e.slug === sl)).filter((e) => !!e)
     .map((e) => ({ href: `${guidesHref}${e!.category}/#entry-${e!.slug}`, title: e!.title })),
   updates: updatesFor(game.id).slice(0, 12),
+  trackingNeedsGuide: access.trackingNeedsOwnership,
+  ...(access.locked ? { unlockHref: `/games/${game.id}/unlock/` } : {}),
   titles: Object.fromEntries(entries.map((e) => [e.id, { t: e.title, h: `${guidesHref}${e.category}/#entry-${e.slug}` }])),
 };
 const sections = game.guideCategories.map((c) => ({ label: c.label, href: `/games/${game.id}/guides/${c.id}/`, entryIds: entries.filter((e) => e.category === c.id).map((e) => e.id) }));

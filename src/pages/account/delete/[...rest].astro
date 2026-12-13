@@ -1,0 +1,35 @@
+---
+/**
+ * Account deletion page (paid-guide builds). Google Play requires a web page where customers can delete their account and data
+ * without the app. Built only in paywall builds, so the live site's pages stay as they are until accounts open there.
+ * What's kept after deletion is described here in plain words; the retention period itself goes in the Privacy Policy
+ * (founder and lawyer, Milestone 4) and is not invented here.
+ */
+import Base from '../../../layouts/Base.astro';
+import DeleteAccount from '../../../islands/DeleteAccount';
+import { PAYWALL, SITE_NAME } from '../../../config';
+export function getStaticPaths() { return PAYWALL ? [{ params: { rest: undefined } }] : []; }
+---
+<Base title="Delete your account" description={`How to delete your ${SITE_NAME} account and what happens to your data.`} noindex>
+  <div class="wrap narrow">
+    <h1>Delete your account</h1>
+    <p class="lead muted">You can delete your {SITE_NAME} account here, from any browser, without the app.</p>
+    <DeleteAccount client:load />
+    <section class="panel">
+      <h2>What's deleted</h2>
+      <ul>
+        <li>Your account and sign-in (email address).</li>
+        <li>Progress saved to your account.</li>
+        <li>Your profile and any linked Discord account.</li>
+        <li>Guide access granted by support.</li>
+      </ul>
+      <h2>What's kept</h2>
+      <ul>
+        <li>Records of purchases (which guide, which store, when, and their status), detached from your account so they're no longer linked to it. We keep these for accounting, tax and fraud prevention. How long is stated in our <a href="/privacy/">Privacy Policy</a>.</li>
+        <li>Google Play keeps its own record of your purchase. If you bought a guide on Google Play and later create a new account, <strong>Restore purchases</strong> in the app can attach it again, so you don't pay twice.</li>
+      </ul>
+      <p class="small muted">Deleting your account doesn't remove progress saved in this browser as a guest; you can clear that from <a href="/progress/">My Progress</a>.</p>
+    </section>
+  </div>
+</Base>
+<style> h1 { padding-top: 28px; } .narrow { max-width: 760px; display: grid; gap: 16px; } .lead { margin-top: -8px; } ul { padding-left: 20px; } li { margin: 6px 0; } </style>

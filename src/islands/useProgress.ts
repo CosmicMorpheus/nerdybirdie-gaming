@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { ACCOUNTS_ENABLED } from '../lib/account/config';
+import { PAYWALL } from '../config';
 import { RETRY_DELAYS, syncOnce, type SyncStatus } from '../lib/account/sync';
 import { syncMerge } from '../lib/progress/merge';
 import { emptyProgress, STORAGE_KEY, type Progress } from '../lib/progress/model';
@@ -19,6 +20,11 @@ interface Snapshot {
   sync: SyncStatus;
   /** The signed-in player, if any. */
   account: { id: string; email: string | null } | null;
+  /**
+   * Cloud saving: 'allowed', or 'needs-guide' in a paywall build when the account owns no guide (cloud-saved progress is
+   * part of the full guide; the database enforces it too). Progress still saves on the device either way.
+   */
+  cloud: 'allowed' | 'needs-guide';
 }
 export interface ProgressState extends Snapshot {
   update: (f: (p: Progress) => Progress) => void;
@@ -33,7 +39,7 @@ export interface ProgressState extends Snapshot {
  * device plus automatic sync after every change, with retries. Other tabs are picked up via the storage event.
  */
 /** What the server renders. Every island's FIRST render must use this, or hydration keeps stale attributes. */
-const INITIAL: Snapshot = { progress: emptyProgress(), ready: false, status: 'empty', saveError: null, saveState: null, sync: 'disabled', account: null };
+const INITIAL: Snapshot = { progress: emptyProgress(), ready: false, status: 'empty', saveError: null, saveState: null, sync: 'disabled', account: null, cloud: 'allowed' };
 let snap: Snapshot = INITIAL;
 const listeners = new Set<(s: Snapshot) => void>();
 let storage: KV | null = null;
@@ -58,7 +64,7 @@ function load() {
 
 async function pushNow(): Promise<void> {
   const u = snap.account;
-  if (!u) return;
+  if (!u || snap.cloud !== 'allowed') return;
   if (pushing) { dirty = true; return; } // one sync at a time; run again when this one finishes
   pushing = true;
   dirty = false;
@@ -84,7 +90,7 @@ async function pushNow(): Promise<void> {
 }
 
 function schedule() {
-  if (!snap.account) return;
+  if (!snap.account || snap.cloud !== 'allowed') return;
   set({ sync: 'pending' });
   if (timer) clearTimeout(timer);
   timer = setTimeout(() => void pushNow(), 700);
@@ -100,18 +106,31 @@ function start() {
   addEventListener('online', () => { if (snap.account) void pushNow(); });
   if (!ACCOUNTS_ENABLED) return;
   void import('../lib/account/client').then(async ({ currentUser, supabase }) => {
-    const signIn = (u: { id: string; email: string | null } | null) => {
+    const signIn = async (u: { id: string; email: string | null } | null) => {
       key = u ? accountKey(u.id) : STORAGE_KEY;
-      set({ account: u, sync: u ? 'pending' : 'disabled' });
+      const cloud = u ? await cloudFor() : 'allowed';
+      set({ account: u, cloud, sync: u && cloud === 'allowed' ? 'pending' : 'disabled' });
       load();
-      if (u) void pushNow();
+      if (u && cloud === 'allowed') void pushNow();
     };
-    signIn(await currentUser());
+    await signIn(await currentUser());
     supabase().auth.onAuthStateChange((_e, session) => {
       const u = session?.user ? { id: session.user.id, email: session.user.email ?? null } : null;
-      if (u?.id !== snap.account?.id) signIn(u);
+      if (u?.id !== snap.account?.id) void signIn(u);
     });
   }).catch(() => set({ sync: 'failed' }));
+}
+
+/** Paywall builds: cloud saving only while the account owns a guide (asks the server; the database enforces it as well). */
+async function cloudFor(): Promise<Snapshot['cloud']> {
+  if (!PAYWALL) return 'allowed';
+  try {
+    const { fetchLibrary } = await import('../lib/access/client');
+    const lib = await fetchLibrary();
+    return lib.guides.some((g) => g.state === 'owned') ? 'allowed' : 'needs-guide';
+  } catch {
+    return 'needs-guide';
+  }
 }
 
 function replace(p: Progress): SaveResult {
