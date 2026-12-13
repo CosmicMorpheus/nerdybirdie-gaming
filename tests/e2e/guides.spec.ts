@@ -57,17 +57,24 @@ test('search and filters: section, spoiler level, verification, done', async ({ 
   await ready(page);
   const rows = page.locator('li.entry');
   await expect(rows).toHaveCount(9); // test build shows the draft too, labelled
-  await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('FIXTURE-SECRET');
+  // Spoiler text is never searched: its unique word finds nothing, and the phrase only gets labelled close matches on "fixture".
+  await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('SECRET');
   await expect(rows).toHaveCount(0);
+  await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('FIXTURE-SECRET');
+  await expect(page.getByRole('status').filter({ hasText: /No entry has every word/ })).toBeVisible();
+  await expect(page.locator('li.entry', { hasText: 'FIXTURE-SECRET' })).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('fx-walk');
   await expect(rows).toHaveCount(2);
   await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('');
   await page.getByRole('combobox', { name: /^Section/ }).selectOption('money');
   await expect(rows).toHaveCount(2);
   await page.getByRole('combobox', { name: /^Section/ }).selectOption('all');
-  await page.getByLabel('Spoiler level').selectOption('major');
+  // Rarely used filters live under "More filters", which says how many are on.
+  await page.locator('.more-filters > summary').click();
+  await page.getByLabel('Filter by spoiler rating').selectOption('major');
   await expect(rows).toHaveCount(1);
-  await page.getByLabel('Spoiler level').selectOption('all');
+  await expect(page.locator('.more-filters > summary')).toHaveText(/More filters · 1 on/);
+  await page.getByLabel('Filter by spoiler rating').selectOption('all');
   await page.getByLabel('Verification').selectOption('rumor');
   await expect(rows).toHaveCount(1);
   await page.getByLabel('Verification').selectOption('all');
@@ -199,10 +206,13 @@ test('controls table: both consoles by default, one column after picking a conso
   await expect(table.getByRole('columnheader')).toHaveText(['Action', 'PS5', 'Xbox', 'How']);
   await expect(table.getByRole('row', { name: /Fixture duck/ })).toContainText('Classic: Square');
   await expect(table.getByRole('row', { name: /Fixture duck/ })).toContainText('Hold');
+  await page.locator('.more-filters > summary').click();
   await page.getByLabel('Platform').selectOption('ps5');
   await expect(table.getByRole('columnheader')).toHaveText(['Action', 'PS5', 'How']);
   await page.reload();
   await ready(page);
+  await expect(page.locator('.more-filters > summary')).toHaveText(/1 on/); // folded away, but it says a filter is on
+  await page.locator('.more-filters > summary').click();
   await expect(page.getByLabel('Platform')).toHaveValue('ps5'); // remembered on this device
   await page.getByLabel('Platform').selectOption('pc');
   await expect(page.getByRole('status').filter({ hasText: /no PC version/i })).toBeVisible();
@@ -211,6 +221,7 @@ test('controls table: both consoles by default, one column after picking a conso
 test('mode filter: GTA Online is marked not out yet and shows nothing invented', async ({ page }) => {
   await page.goto(G + 'tips/');
   await ready(page);
+  await page.locator('.more-filters > summary').click();
   await page.getByLabel('Mode').selectOption('online');
   await expect(page.getByRole('status').filter({ hasText: /GTA Online isn't available yet/ })).toBeVisible();
   await expect(page.locator('li.entry')).toHaveCount(0);

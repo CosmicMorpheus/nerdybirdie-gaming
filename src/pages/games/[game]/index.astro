@@ -28,7 +28,7 @@ const hubGroups = hubs.length
 const ideas = nextUpIdeas(game.id);
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
-<Base gameId={game.id} title={game.title} current="games" description={`${game.title}: platforms, achievement tracker and verified guides. Spoiler-free by default.`}>
+<Base gameId={game.id} title={game.title} current="overview" description={`${game.title}: platforms, achievement tracker and verified guides. Spoiler-free by default.`}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a> / <span aria-current="page">{game.shortTitle}</span></nav>
     <p class="eyebrow">Game overview</p>
@@ -83,7 +83,7 @@ const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US'
       <p class="small muted">Spoiler-free by default. Saved on this device, no sign-up. <a href="/progress/#move">Continue in another browser</a>.</p>
     </section>
 
-    <CozmcInline text={`Playing ${game.shortTitle}? Swap tips with the community.`} crew={CREW_CALLOUTS[game.id]} />
+    <CozmcInline text={`Playing ${game.shortTitle}? Swap tips with the community.`} crew={CREW_CALLOUTS[game.id]} ask="Looking for people to play with?" />
   </div>
 </Base>
 <style>

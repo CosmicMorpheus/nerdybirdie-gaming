@@ -1,0 +1,29 @@
+---
+import { getGame } from '../lib/content/load';
+import { gameLinks } from '../lib/nav';
+/** The game's own sections, shown under the site header on every page inside a game (/games/<id>/…). Not sticky. */
+interface Props { gameId: string; current?: string }
+const { gameId, current } = Astro.props;
+const game = getGame(gameId);
+const g = `/games/${gameId}`;
+const links = gameLinks(gameId);
+---
+<nav class="game-nav" aria-label={`${game.shortTitle} sections`}>
+  <div class="wrap gn-row">
+    <a class="gn-game" href={`${g}/`}>{game.shortTitle}</a>
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</nav>
+<style>
+  .game-nav { background: var(--vc-slate, #0f1424); border-bottom: 1px solid var(--vc-line); }
+  .gn-row { display: flex; align-items: center; gap: 16px; min-height: 48px; overflow-x: auto; scrollbar-width: none; }
+  .gn-row::-webkit-scrollbar { display: none; }
+  .gn-game { flex: none; font: 700 14px/1 var(--body); color: var(--vc-sunset); text-decoration: none; padding: 6px 10px 6px 0; border-right: 1px solid var(--vc-line); }
+  .game-nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .game-nav li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--vc-muted); text-decoration: none; font-size: 15px; white-space: nowrap; }
+  .game-nav li a:hover { color: var(--vc-pearl); }
+  .game-nav li a[aria-current='page'] { color: var(--vc-pearl); box-shadow: inset 0 -2px 0 var(--vc-pink); }
+  @media (max-width: 640px) { .gn-row { gap: 8px; } .game-nav li a { padding: 0 10px; font-size: 14px; } }
+</style>

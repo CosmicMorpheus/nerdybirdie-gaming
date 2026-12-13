@@ -27,6 +27,7 @@ const hub = {
   prepLinks: (game.endingPrep?.guideSlugs ?? []).map((sl) => entries.find((e) => e.slug === sl)).filter((e) => !!e)
     .map((e) => ({ href: `${guidesHref}${e!.category}/#entry-${e!.slug}`, title: e!.title })),
   updates: updatesFor(game.id).slice(0, 12),
+  titles: Object.fromEntries(entries.map((e) => [e.id, { t: e.title, h: `${guidesHref}${e.category}/#entry-${e.slug}` }])),
 };
 const sections = game.guideCategories.map((c) => ({ label: c.label, href: `/games/${game.id}/guides/${c.id}/`, entryIds: entries.filter((e) => e.category === c.id).map((e) => e.id) }));
 ---
@@ -34,18 +35,10 @@ const sections = game.guideCategories.map((c) => ({ label: c.label, href: `/game
   <div class="wrap narrow">
     <h1>My progress</h1>
     <ProgressHub client:load {...hub} />
-    <aside class="notice account" aria-labelledby="acct-h">
-      <h2 id="acct-h" class="hud-label">Where your progress is saved</h2>
-      <p>Saved <strong>in this browser on this device</strong>, with no account. To keep playing somewhere else, use
-        <a href="#move">Continue in another browser</a> below, or download a backup file. Clearing your browser's site data erases progress that isn't backed up.</p>
-    </aside>
     <ProgressManager client:load contexts={contexts} guideKey={contextKey(game.id, GUIDES_CONTEXT)} sections={sections} />
   </div>
 </Base>
 <style>
   h1 { padding-top: 28px; }
   .narrow { max-width: 860px; }
-  .account { margin-bottom: 18px; }
-  .account h2 { margin: 0 0 6px; }
-  .account p { margin: 0; }
 </style>

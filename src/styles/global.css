@@ -65,7 +65,9 @@
 @media (max-width: 640px) { :root { --gutter: 16px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+/* Anchor links and "jump to" targets land below the sticky header (64px, 56px on narrow screens) with a little air. */
+@media (max-width: 960px) { html { scroll-padding-top: 68px; } }
 body {
   margin: 0;
   background: var(--vc-midnight);
@@ -91,6 +93,9 @@ h3 { font-family: 'Space Grotesk', var(--body); font-size: 20px; }
 h1 { font-size: clamp(34px, 5.5vw, 64px); margin: 8px 0 14px; }
 h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 6px; }
 h3 { font-size: 18px; margin: 0 0 4px; }
+/* Pixel type is for page titles and big section titles. Headings inside panels and tools, where people read and act,
+   use the calmer Space Grotesk so the reading areas stay quiet. */
+.panel h2, .tracker h2, .notice h2 { font-family: 'Space Grotesk', var(--body); font-size: clamp(19px, 2vw, 22px); line-height: 1.25; }
 .eyebrow { font: 400 11px/1.6 var(--pixel); letter-spacing: 0.04em; text-transform: uppercase; color: var(--vc-sunset); }
 .pixel { font-family: var(--pixel); font-weight: 400; letter-spacing: 0.02em; }
 .muted { color: var(--vc-muted); }

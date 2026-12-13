@@ -101,7 +101,7 @@ export default function AskCozmc({ gameId, gameName, greeting, discord }: Props)
   return (
     <>
       <button ref={fab} type="button" class="ask-fab" aria-expanded={open} aria-controls="ask-panel" onClick={() => setOpen(!open)}>
-        <span aria-hidden="true">?</span> {NAME}
+        <span aria-hidden="true">?</span> <span class="ask-name">{NAME}</span>
       </button>
       {open && (
         <section id="ask-panel" class="ask-panel" role="dialog" aria-label={NAME}>
@@ -111,6 +111,8 @@ export default function AskCozmc({ gameId, gameName, greeting, discord }: Props)
             <button type="button" class="ask-close" aria-label={`Close ${NAME}`} onClick={() => { setOpen(false); fab.current?.focus(); }}>✕</button>
           </header>
           <div class="ask-log" ref={log} aria-live="polite">
+            <p class="ask-about">I look things up in this site's published guide and link you to the right entry. I can't see your game or your save,
+              and if the guide doesn't cover something I'll say so rather than guess.</p>
             <p class="ask-bubble ask-from">{greeting}</p>
             {msgs.map((m, i) => m.role === 'player' ? <p key={i} class="ask-bubble ask-me">{m.text}</p> : (
               <div key={i} class="ask-bubble ask-from">
@@ -156,7 +158,8 @@ export default function AskCozmc({ gameId, gameName, greeting, discord }: Props)
           </form>
           <p class="ask-foot">{ASK_SERVER
             ? 'Free, no sign-up. Answers use our guide first; outside sources are labelled. Questions help us improve the guide.'
-            : 'Free, no sign-up. Searches our published guide on your device; your questions aren’t sent anywhere. Unofficial fan guide.'}</p>
+            : 'Free, no sign-up. Searches our published guide on your device; your questions aren’t sent anywhere. Unofficial fan guide.'}
+            {discord && <> <a href={discord} target="_blank" rel="noopener">Need a hand? Ask the community<span class="sr-only"> on the COZMC Discord (opens in a new tab)</span></a>.</>}</p>
         </section>
       )}
     </>

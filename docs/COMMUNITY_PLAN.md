@@ -11,8 +11,14 @@ The guides never require Discord.
 - **Copy:** `CREW_CALLOUTS['gta-vi']` in `src/config.ts`. Upgrading to a later case is a copy edit there, plus a row in
   `docs/DECISIONS.md` naming the Rockstar source and date.
 - **Placement:** the COZMC strip (`src/components/CozmcInline.astro`) at the foot of three kinds of GTA VI page: the game page,
-  the guide index and every guide section. It always sits after the guide content. The header, mobile menu, footer, the home
-  page's community section and ASK "COZMC" are unchanged. No pop-ups and nothing inside entries.
+  the guide index and every guide section. It always sits after the guide content. No pop-ups.
+- **Community page (13 Dec 2026, UX review):** `/community/` explains what COZMC is, how it connects to Nerdy Birdie, who it's
+  for, what a new member can do first, and that it's free. Linked from the header ("Community"), the phone menu, the footer
+  ("What is COZMC?") and every COZMC strip. Facts only: no member counts, activity, events, response times or testimonials.
+  Future GTA community play is described only as an idea being explored, with no servers, dates or access promised.
+- **Contextual invitations (13 Dec 2026):** game page crew callout asks "Looking for people to play with?"; an opened guide
+  entry offers "Found another way? Share your discovery" (next to Report a problem); search with no results and the ASK
+  "COZMC" panel offer "Need a hand? Ask the community". All use the one central invite.
 - **Test:** `tests/e2e/real-site.spec.ts` "@phone GTA VI crew callout" checks the exact copy, the exact invite, that it opens
   in a new tab, that it never says server, lobby, reserve or guarantee in case 1, and that the guide works without joining.
 
@@ -30,7 +36,7 @@ Site copy:
 > **Find your GTA crew.**
 > Join the COZMC Discord to trade tips, meet players on your platform, and hear about future crew nights.
 > **[Join the COZMC Discord]** · cozmc.us
-> *Optional: every guide here stays free and works without joining.*
+> *Optional: the guides work the same whether you join or not.*
 
 In Discord (founder):
 - A join question "Which platform do you play GTA VI on?" with Xbox and PlayStation, each giving a role.
@@ -70,3 +76,17 @@ support and Rockstar's rules. The site says nothing until the founder approves t
 ## Never planned
 
 Paid access, tokens, wallet checks, Discord sign-in on the site, or a custom bot or integration.
+
+## Recommended Discord onboarding changes (13 Dec 2026, not applied)
+
+The UX review did not authorise changing the Discord server. For the founder to consider:
+
+1. **Welcome line for guide readers.** A short message in the first channel a new member sees: "Came from Nerdy Birdie Gaming
+   Guides? Say hi and tell us what you're playing." So people arriving from `/community/` know where to start.
+2. **A clear "ask for help" channel** added to the Server Guide, so "Ask the community" on the site leads somewhere obvious.
+   Once it exists, put its invite in `COZMC.gtaHelpChannel` (`src/config.ts`) and ASK "COZMC" uses it.
+3. **A "share a discovery" channel or thread** for "Found another way? Share your discovery", so finds are easy to spot
+   and credit when they become guide entries.
+4. **Platform roles** (case 1 above) so "meet players on your platform" works from day one.
+5. **Check the first-time path on a phone** with a new Discord account: rules, join questions and the 5-minute wait
+   (Medium verification) before posting. Consider saying so on `/community/` once confirmed.

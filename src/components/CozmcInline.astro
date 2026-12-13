@@ -2,26 +2,27 @@
 import CommunityLinks from './CommunityLinks.astro';
 import { BRAND, type CrewCallout } from '../config';
 /** `crew` (from CREW_CALLOUTS) replaces the one-line text with the game's crew callout: heading, sentence and small print. */
-interface Props { text?: string; crew?: CrewCallout }
-const { text = 'Stuck on one? Ask the community.', crew } = Astro.props;
+interface Props { text?: string; crew?: CrewCallout; /** Optional question above the crew heading ("Looking for people to play with?"). */ ask?: string }
+const { text = 'Stuck on one? Ask the community.', crew, ask } = Astro.props;
 ---
 {crew ? (
   <aside class="cozmc cz-inline crew" aria-labelledby="cz-crew-h" data-cz-callout={crew.stage}>
     <div class="lead-in">
       <img src={BRAND.cozmcMascotFist} alt="" width="40" height="40" loading="lazy" decoding="async" />
       <div>
-        <p class="kicker"><strong>COZMC</strong></p>
+        <p class="kicker"><strong>COZMC</strong>{ask && <span class="ask-q"> · {ask}</span>}</p>
         <h2 id="cz-crew-h">{crew.title}</h2>
         <p>{crew.text}</p>
       </div>
     </div>
     <div class="links"><CommunityLinks size="compact" discordLabel={crew.button} siteLabel="cozmc.us" /></div>
-    <p class="note">{crew.note}</p>
+    <p class="note">{crew.note} <a href="/community/">What is COZMC?</a></p>
   </aside>
 ) : (
   <aside class="cozmc cz-inline" aria-label="COZMC community">
     <p class="lead-in"><img src={BRAND.cozmcMascotFist} alt="" width="40" height="40" loading="lazy" decoding="async" /><span><strong>COZMC</strong> · {text}</span></p>
     <div class="links"><CommunityLinks size="compact" discordLabel="Join the Discord" siteLabel="cozmc.us" /></div>
+    <p class="note">Free to join. <a href="/community/">What is COZMC?</a></p>
   </aside>
 )}
 
@@ -44,5 +45,8 @@ const { text = 'Stuck on one? Ask the community.', crew } = Astro.props;
   .crew h2 { font: 800 clamp(1.3rem, 2.4vw, 1.6rem)/1.05 var(--cz-condensed); text-transform: uppercase; color: var(--cz-text);
     text-shadow: none; margin: 4px 0 6px; }
   .crew .lead-in p:not(.kicker) { max-width: 38rem; line-height: 1.5; }
+  .note { flex-basis: 100%; font-size: 13.5px; }
+  .note a { color: var(--cz-phos); }
+  .ask-q { font-size: 15px; color: var(--cz-text); }
   .crew .note { flex-basis: 100%; font-size: 13.5px; color: var(--cz-mist); opacity: 0.85; }
 </style>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import CozmcInline from '../../../../components/CozmcInline.astro';
+import LabelLegend from '../../../../components/LabelLegend.astro';
 import EntryBrowser from '../../../../islands/EntryBrowser';
 import MapChecklist from '../../../../islands/MapChecklist';
 import SpotChecklist from '../../../../islands/SpotChecklist';
@@ -25,13 +26,7 @@ const hasCreators = creatorsFor(game.id).length > 0;
     <p class="eyebrow">{game.shortTitle} guide</p>
     <h1>{section.label}</h1>
     <p class="lead muted">{section.blurb}</p>
-    <p class="legend" aria-label="What the labels mean">
-      <span><span class="tag v-ok">✓ Confirmed</span> checked against the linked source</span>
-      <span><span class="tag v-warn">? Unconfirmed</span> reported, not yet independently checked (not the same as wrong)</span>
-      <span><span class="tag v-bad">! Rumor</span> leak or speculation, never shown as fact</span>
-      <span><span class="tag v-theory">◇ Fan theory</span> what players think it means, not confirmed</span>
-      <span><span class="tag paid">Paid / optional</span> needs a purchase or subscription</span>
-    </p>
+    <LabelLegend />
     {section.id === 'fun' && (
       <NextUp client:load gameId={game.id} ideas={nextUpIdeas(game.id)} categories={game.guideCategories} base={`/games/${game.id}/guides/`} />
     )}
@@ -50,7 +45,7 @@ const hasCreators = creatorsFor(game.id).length > 0;
         targets={{ gang: '39 count toward 100%', smash: '34 count toward 100%', store: '100 needed for 100%', bank: '22 bank jobs + 8 vaults', payday: '7 count toward 100%' }} />
     )}
     <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)}
-      protectedUrl={`/data/${game.id}/protected.json`} fixedCategory={section.id} platforms={guidePlatforms(game)} modes={game.modes} />
+      protectedUrl={`/data/${game.id}/protected.json`} fixedCategory={section.id} platforms={guidePlatforms(game)} modes={game.modes} searchFirst />
     {/* The daily feed only follows the primary game's creators (netlify/lib/feed), so only games with their own creators file show it. */}
     {DISCOVERY_FEED && hasCreators && DISCOVERY_SECTIONS.includes(section.id) && (
       <Discoveries client:idle heading="New creator videos for this section" gameName={game.shortTitle} category={section.id} hideWhenOff
@@ -65,6 +60,6 @@ const hasCreators = creatorsFor(game.id).length > 0;
 </Base>
 <style>
   .crumbs { font-size: 14px; color: var(--vc-muted); padding-top: 22px; }
-  .lead { max-width: 70ch; margin: 0 0 24px; }
+  .lead { max-width: 70ch; margin: 0 0 12px; }
   .after { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; margin: 28px 0; }
 </style>

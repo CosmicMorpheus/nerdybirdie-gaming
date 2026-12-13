@@ -1,19 +1,15 @@
 ---
 import { BRAND, COZMC, PARENT_SITE_URL, SITE_NAME } from '../config';
-import { mapData, publicObjectives } from '../lib/content/load';
+import { getGame } from '../lib/content/load';
+import { GAME_KEYS, SITE_NAV, gameLinks } from '../lib/nav';
 interface Props { current?: string; gameId: string }
 const { current, gameId } = Astro.props;
-// Guide links follow the game the page belongs to (or the primary game on site-wide pages), so no title is hard-coded here.
-const g = `/games/${gameId}`;
-const nav = [
-  { href: '/games/', label: 'Games', key: 'games' },
-  { href: `${g}/guides/`, label: 'Guides', key: 'guides' },
-  ...(mapData(gameId) ? [{ href: `${g}/map/`, label: 'Map', key: 'map' }] : []),
-  // Shown once a verified achievement list exists (the page itself stays reachable from the game page).
-  ...(publicObjectives(gameId).length ? [{ href: `${g}/achievements/`, label: 'Achievements', key: 'achievements' }] : []),
-  { href: '/progress/', label: 'My Progress', key: 'progress' },
-  { href: '/updates/', label: 'Updates', key: 'updates' },
-];
+// Site sections up top; the game's own sections (Overview, Guides, Map, Achievements) are in GameNav on game pages
+// and in the phone menu here, for the page's game (or the primary game on site-wide pages).
+const inGame = (GAME_KEYS as readonly string[]).includes(current ?? '');
+const navCurrent = (key: string) => (current === key ? 'page' : key === 'games' && inGame ? 'true' : undefined);
+const game = getGame(gameId);
+const gLinks = gameLinks(gameId);
 ---
 <header class="hdr">
   <div class="wrap row">
@@ -22,7 +18,7 @@ const nav = [
       <span>Nerdy Birdie <small>Gaming Guides</small></span>
     </a>
     <nav class="nav" aria-label="Main">
-      {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+      {SITE_NAV.map((n) => <a href={n.href} aria-current={navCurrent(n.key)}>{n.label}</a>)}
     </nav>
     <div class="right">
       <a class="search" href="/search/">
@@ -36,8 +32,11 @@ const nav = [
         <summary>Menu</summary>
         <div class="sheet">
           <nav aria-label="Mobile">
-            {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+            {SITE_NAV.map((n) => <a href={n.href} aria-current={navCurrent(n.key)}>{n.label}</a>)}
             <a href="/search/">Search</a>
+            <p class="m-group">{game.shortTitle}</p>
+            {gLinks.map((n) => <a class="m-sub" href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+            <a class="m-sub" href="/updates/">What's new</a>
             {PARENT_SITE_URL && <a href={PARENT_SITE_URL}>NerdyBirdie LLC home</a>}
           </nav>
           <div class="cozmc m-cz">
@@ -63,7 +62,7 @@ const nav = [
   .nav { display: flex; gap: 4px; }
   .nav a { text-decoration: none; color: var(--vc-muted); font-size: 15px; padding: 8px 10px; border-radius: 8px; }
   .nav a:hover { color: var(--vc-pearl); }
-  .nav a[aria-current='page'] { color: var(--vc-pearl); box-shadow: inset 0 -2px 0 var(--vc-pink); border-radius: 0; }
+  .nav a[aria-current] { color: var(--vc-pearl); box-shadow: inset 0 -2px 0 var(--vc-pink); border-radius: 0; }
   .right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
   .search { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--vc-line); border-radius: 10px;
     background: var(--vc-slate); color: var(--vc-muted); font-size: 14px; text-decoration: none; min-width: 190px; }
@@ -89,6 +88,8 @@ const nav = [
   .sheet nav { display: flex; flex-direction: column; }
   .sheet nav a { padding: 14px 4px; border-bottom: 1px solid var(--vc-line); text-decoration: none; font-size: 17px; font-weight: 600; }
   .sheet nav a[aria-current='page'] { color: var(--vc-pink); }
+  .sheet .m-group { margin: 18px 0 0; padding: 0 4px 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vc-muted); }
+  .sheet nav a.m-sub { padding-left: 16px; font-weight: 500; }
   .m-cz { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--cz-bg-1); border: 1px solid var(--cz-line); border-radius: 0; padding: 16px; }
   .m-cz p { margin: 0; font: 700 11px var(--cz-pixel); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cz-phos); }
   @media (max-width: 960px) {

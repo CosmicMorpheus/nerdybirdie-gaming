@@ -232,7 +232,7 @@ export const Entry = z.strictObject({
   objectiveIds: z.array(z.string()),
   /** draft = hidden from the public site. */
   status: z.enum(['draft', 'published']),
-  /** Needs a purchase or subscription (e.g. GTA+, a special edition). Shown as "Paid / optional". */
+  /** Needs a purchase or subscription (e.g. GTA+, a special edition). Shown as "Paid in game". */
   paid: z.boolean().optional(),
   /** Short, spoiler-free "where to go", shown on the card. */
   where: z.string().min(1).optional(),

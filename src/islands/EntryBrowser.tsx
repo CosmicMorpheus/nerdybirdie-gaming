@@ -4,7 +4,8 @@ import type { PublicVideo } from '../lib/content/load';
 import { contextKey, emptyContext, setBookmark, setCompleted, setPrefs, setResume } from '../lib/progress/model';
 import { lastVerified } from '../lib/suggest';
 import { tally } from '../lib/progress/totals';
-import { search } from '../lib/search';
+import { searchSplit } from '../lib/search';
+import { COZMC } from '../config';
 import { isSpoilerMode, modeAllows, SPOILER_MODES } from '../lib/spoilers';
 import { GUIDES_CONTEXT } from '../lib/progress/contexts';
 import { isLaterChapter } from '../lib/story';
@@ -32,6 +33,8 @@ interface Props {
   modes?: Game['modes'];
   /** Ask "Where are you in the story?" above the list. Off where the page asks it elsewhere (the guide index). */
   askStory?: boolean;
+  /** Put the search box and filters above the progress summary (the guide index, where search is the main way in). */
+  searchFirst?: boolean;
 }
 /** 'all' = both consoles; 'pc' explains there's no PC version rather than hiding everything. */
 type PlatformChoice = 'all' | 'pc' | string;
@@ -86,7 +89,7 @@ function ControlsTable({ rows, platform, caption }: { rows: ControlRow[]; platfo
 /** Above this many entries, the all-sections view waits for a search or a section instead of listing everything. */
 const COLLAPSE_AT = 40;
 
-export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks = {}, platforms = [], modes = [], askStory = true }: Props) {
+export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks = {}, platforms = [], modes = [], askStory = true, searchFirst = false }: Props) {
   const state = useProgress();
   const { progress, update, remember, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -135,7 +138,15 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
       if (!fixedCategory) setCategory(e.category);
       setOpen((o) => new Set(o).add(e.id));
       setLinked((l) => new Set(l).add(e.id));
-      requestAnimationFrame(() => document.getElementById(`entry-${e.slug}`)?.scrollIntoView({ block: 'start' }));
+      // The page leaves room for the sticky header (scroll-padding-top in global.css). Content loading above the entry
+      // (the story question, suggestions) can push it down after the first scroll, so check again unless the player has moved.
+      let moved = false;
+      const stop = () => { moved = true; };
+      for (const t of ['wheel', 'touchstart', 'keydown'] as const) addEventListener(t, stop, { once: true, passive: true });
+      const go = () => { if (!moved) document.getElementById(`entry-${e.slug}`)?.scrollIntoView({ block: 'start' }); };
+      requestAnimationFrame(go);
+      setTimeout(go, 400);
+      setTimeout(() => { go(); for (const t of ['wheel', 'touchstart', 'keydown'] as const) removeEventListener(t, stop); }, 1200);
     };
     open();
     addEventListener('hashchange', open);
@@ -162,7 +173,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   }, [ready, mode, open]);
 
   const inSection = useMemo(() => entries.filter((e) => category === 'all' || e.category === category), [entries, category]);
-  const visible = useMemo(() => {
+  const { list: visible, approx } = useMemo(() => {
     let list = inSection;
     if (spoiler !== 'all') list = list.filter((e) => e.spoilerLevel === spoiler);
     if (verify !== 'all') list = list.filter((e) => e.verification === verify);
@@ -180,9 +191,11 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
       // Spoiler-free fields only, so results never hint at hidden details.
       const docs = list.map((e) => ({ e, title: e.title, text: [e.summary, ...e.steps, ...e.facts.map((f) => `${f.label} ${f.value}`), catLabel(e.category),
         e.where ?? '', ...(e.needs ?? []), e.reward ?? '', ...(e.controls ?? []).map((c) => `${c.action} ${c.ps5} ${c.xbox} ${c.when ?? ''}`)].join(' ') }));
-      list = search(docs, query, 500).map((d) => d.e);
+      // Entries with every word; if there are none, the closest ones (some of the words), labelled as such below.
+      const { exact, close } = searchSplit(docs, query, 500, 40);
+      return { list: (exact.length ? exact : close).map((d) => d.e), approx: !exact.length && close.length > 0 };
     }
-    return list;
+    return { list, approx: false };
   }, [inSection, spoiler, verify, status, query, ctx, favOnly, activity, modeFilter, platform, modes]);
   // Split off entries from chapters the player hasn't reached (after the filters, so counts match what they asked for).
   const isHidden = (e: PublicEntry) => !showLater && isLaterChapter(e.chapter, storyPos) && !linked.has(e.id);
@@ -223,7 +236,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                       <div class="tags">
                         <span class={`tag ${v.cls}`} title={v.hint}>{v.label}</span>
                         {e.spoilerLevel !== 'none' && <span class="tag miss">{SPOILER_LABEL[e.spoilerLevel]}</span>}
-                        {e.paid && <span class="tag paid" title="Needs a purchase or subscription. Nothing in the game requires it.">Paid / optional</span>}
+                        {e.paid && <span class="tag paid" title="Needs a real-money purchase or subscription in the game, like GTA+. Optional.">Paid in game</span>}
                         {category === 'all' && !fixedCategory && <span class="tag">{catLabel(e.category)}</span>}
                         {e.chapter && <span class={`tag${isLaterChapter(e.chapter, storyPos) ? ' ahead' : ''}`}>Chapter {e.chapter}{isLaterChapter(e.chapter, storyPos) ? ' · ahead of you' : ''}</span>}
                         {e.mode === 'online' && <span class="tag">Online</span>}
@@ -290,7 +303,10 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                           ))}
                         </ul>
                       </details>
-                      <a class="report-link" href={`/corrections/?entry=${encodeURIComponent(e.slug)}`}>Report a problem with this entry</a>
+                      <p class="entry-foot">
+                        {COZMC.discord && <a class="report-link" href={COZMC.discord} target="_blank" rel="noopener">Found another way? Share your discovery<span class="sr-only"> on the COZMC Discord (opens in a new tab)</span></a>}
+                        <a class="report-link" href={`/corrections/?entry=${encodeURIComponent(e.slug)}`}>Report a problem with this entry</a>
+                      </p>
                     </div>
                   )}
                 </li>
@@ -314,54 +330,25 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
     });
   })();
 
-  return (
-    <div class="tracker entries">
-      <div class="summary panel">
-        <div class="ranks">
-          <p class="hud-label">{fixedCategory ? catLabel(fixedCategory) : 'All sections'}</p>
-          <p class="big">{t.percent === null ? '—' : `${t.done}/${t.total}`}</p>
-          <p class="muted small">{t.percent === null ? 'Nothing verified here yet' : `${t.percent}% checked off`}</p>
-        </div>
-        <div class="xp">
-          {t.percent === 100 && <p><span class="stamp">Section cleared</span></p>}
-          <div class="bar" role="progressbar" aria-label="Entries checked off" aria-valuemin={0} aria-valuemax={t.total} aria-valuenow={t.done}>
-            <i style={{ width: `${t.percent ?? 0}%` }} />
-          </div>
-          <SaveStatus state={state} />
-        </div>
-        <label class="field-label">
-          Spoilers
-          <select value={mode} onChange={(e) => {
-            const v = (e.target as HTMLSelectElement).value;
-            if (isSpoilerMode(v)) { update((s) => setPrefs(s, { spoilerMode: v })); setRevealed(new Set()); }
-          }}>
-            {SPOILER_MODES.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
-          </select>
-        </label>
-      </div>
-      <StorageNotice state={state} />
-      {askStory && hasChapters && <StoryChapter gameId={gameId} chapters={chapters} state={state} />}
-
-      {inSection.length === 0 ? (
-        <div class="empty" role="status">
-          <strong>Nothing verified for {fixedCategory ? catLabel(fixedCategory) : 'this guide'} yet.</strong> We only add entries we can check against
-          a reliable source, so this stays empty rather than guessing. New entries appear here as they're verified.
-        </div>
-      ) : (
-        <>
-          <div class="toolbar filters">
-            <label class="search-field">
-              <span class="sr-only">Search guide entries</span>
-              <input type="search" placeholder="Search tips, missions, vehicles…" value={query} onInput={(e) => setQuery((e.target as HTMLInputElement).value)} />
+  const activeFilters = [platform !== 'all', modeFilter !== 'all', activity !== 'all', spoiler !== 'all', verify !== 'all'].filter(Boolean).length;
+  const clearFilters = () => { setModeFilter('all'); setActivity('all'); setSpoiler('all'); setVerify('all'); setPlatformPick('all'); };
+  const toolbar = inSection.length > 0 && (
+        <div class="toolbar filters">
+          <label class="search-field">
+            <span class="sr-only">Search guide entries</span>
+            <input type="search" placeholder="Search tips, missions, vehicles…" value={query} onInput={(e) => setQuery((e.target as HTMLInputElement).value)} />
+          </label>
+          {!fixedCategory && (
+            <label class="field-label compact">Section
+              <select value={category} onChange={(e) => setCategory((e.target as HTMLSelectElement).value)}>
+                <option value="all">All sections</option>
+                {categories.filter((c) => entries.some((e) => e.category === c.id)).map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+              </select>
             </label>
-            {!fixedCategory && (
-              <label class="field-label compact">Section
-                <select value={category} onChange={(e) => setCategory((e.target as HTMLSelectElement).value)}>
-                  <option value="all">All sections</option>
-                  {categories.filter((c) => entries.some((e) => e.category === c.id)).map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-                </select>
-              </label>
-            )}
+          )}
+          <details class="more-filters">
+            <summary>More filters{activeFilters > 0 ? ` · ${activeFilters} on` : ''}</summary>
+            <div class="more-filters-body">
             {platforms.length > 0 && (
               <label class="field-label compact">Platform
                 <select value={platform} onChange={(ev) => {
@@ -391,7 +378,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                 </select>
               </label>
             )}
-            <label class="field-label compact">Spoiler level
+            <label class="field-label compact">Filter by spoiler rating
               <select value={spoiler} onChange={(e) => setSpoiler((e.target as HTMLSelectElement).value as typeof spoiler)}>
                 <option value="all">Any</option><option value="none">None</option><option value="minor">Mild</option><option value="major">Major</option>
               </select>
@@ -401,20 +388,65 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                 <option value="all">Any</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option><option value="theory">Fan theory</option><option value="rumor">Rumor</option>
               </select>
             </label>
-            <div class="seg status" role="group" aria-label="Show">
-              {(['all', 'todo', 'done'] as Status[]).map((s) => (
-                <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)}>{s === 'all' ? 'All' : s === 'todo' ? 'To do' : 'Done'}</button>
-              ))}
-              <button type="button" aria-pressed={favOnly} onClick={() => setFavOnly((f) => !f)}>★ Favorites</button>
+              {activeFilters > 0 && <button type="button" class="linkish" onClick={clearFilters}>Clear these filters</button>}
             </div>
+          </details>
+          <div class="seg status" role="group" aria-label="Show">
+            {(['all', 'todo', 'done'] as Status[]).map((s) => (
+              <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)}>{s === 'all' ? 'All' : s === 'todo' ? 'To do' : 'Done'}</button>
+            ))}
+            <button type="button" aria-pressed={favOnly} onClick={() => setFavOnly((f) => !f)}>★ Favorites</button>
           </div>
+        </div>
+  );
+
+  return (
+    <div class="tracker entries">
+      {searchFirst && toolbar}
+      <div class="summary panel">
+        <div class="ranks">
+          <p class="hud-label">{fixedCategory ? catLabel(fixedCategory) : 'All sections'}</p>
+          <p class="big">{t.percent === null ? '—' : `${t.done}/${t.total}`}</p>
+          <p class="muted small">{t.percent === null ? 'Nothing verified here yet' : `${t.percent}% checked off`}</p>
+        </div>
+        <div class="xp">
+          {t.percent === 100 && <p><span class="stamp">Section cleared</span></p>}
+          <div class="bar" role="progressbar" aria-label="Entries checked off" aria-valuemin={0} aria-valuemax={t.total} aria-valuenow={t.done}>
+            <i style={{ width: `${t.percent ?? 0}%` }} />
+          </div>
+          <SaveStatus state={state} />
+        </div>
+        <label class="field-label">
+          Show spoilers <span class="field-hint">What shows without a Reveal click, on every guide</span>
+          <select value={mode} onChange={(e) => {
+            const v = (e.target as HTMLSelectElement).value;
+            if (isSpoilerMode(v)) { update((s) => setPrefs(s, { spoilerMode: v })); setRevealed(new Set()); }
+          }}>
+            {SPOILER_MODES.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+          </select>
+        </label>
+      </div>
+      <StorageNotice state={state} />
+      {askStory && hasChapters && <StoryChapter gameId={gameId} chapters={chapters} state={state} />}
+
+      {inSection.length === 0 ? (
+        <div class="empty" role="status">
+          <strong>Nothing verified for {fixedCategory ? catLabel(fixedCategory) : 'this guide'} yet.</strong> We only add entries we can check against
+          a reliable source, so this stays empty rather than guessing. New entries appear here as they're verified.
+        </div>
+      ) : (
+        <>
+          {!searchFirst && toolbar}
           {detailsError && <p class="notice error" role="status">Couldn't load spoiler details. Check your connection and try again.</p>}
           {platform === 'pc' && <p class="notice" role="status">{PC_NOTE}</p>}
           {chosenMode && !chosenMode.available && <p class="notice" role="status"><strong>{chosenMode.label} isn't available yet.</strong> {chosenMode.note} (checked {chosenMode.checkedAt})</p>}
 
           {idle ? (
-            <p class="browse-hint" role="status">Search all {inSection.length} entries above, or pick a section from the board or the Section menu.</p>
+            <p class="browse-hint" role="status">{searchFirst
+              ? `Type above to search all ${inSection.length} entries, or pick a goal or section below.`
+              : `Search all ${inSection.length} entries above, or pick a section from the board or the Section menu.`}</p>
           ) : (<>
+          {approx && <p class="notice" role="status">No entry has every word of “{query.trim()}”, so these are the closest matches.</p>}
           {groups.length > 1 && (
             <nav class="chapter-jump" aria-label={allSections ? 'Jump to section' : 'Jump to chapter'}>
               {groups.map((g) => <a key={g.anchor} href={`#${g.anchor}`}>{g.label} <span class="muted">{g.done}/{g.items.length}</span></a>)}

@@ -107,35 +107,6 @@ export default function ProgressManager({ contexts, guideKey, sections }: Props)
   return (
     <div class="tracker">
       <StorageNotice state={state} />
-      <section class="panel move" id="move" aria-labelledby="move-h">
-        <h2 id="move-h">Continue in another browser</h2>
-        <p class="muted">No account needed. Copy or share this link, then open it on your other phone, browser or computer to pick up where you left off.
-          Your progress is packed into the link itself and isn't sent to us.</p>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" onClick={copyLink} disabled={!ready}>{copied ? 'Link copied ✓' : 'Copy transfer link'}</button>
-          {typeof navigator !== 'undefined' && 'share' in navigator && <button type="button" class="btn btn-quiet" onClick={shareLink} disabled={!ready}>Share…</button>}
-        </div>
-        {link && <label class="field-label">Your transfer link (anyone with it can load this progress)<textarea class="code" readOnly rows={2} value={link} onFocus={(e) => (e.target as HTMLTextAreaElement).select()} /></label>}
-        <form class="btn-row" onSubmit={(e) => { e.preventDefault(); if (paste.trim()) void loadCode(paste); }}>
-          <label class="search-field"><span class="sr-only">Paste a transfer link or code</span>
-            <input type="text" autoComplete="off" placeholder="Paste a transfer link or code from your other browser" value={paste} onInput={(e) => setPaste((e.target as HTMLInputElement).value)} /></label>
-          <button type="submit" class="btn btn-quiet" disabled={!paste.trim()}>Load</button>
-        </form>
-        {pending?.source === 'transfer' && (
-          <div class="confirm" role="group" aria-label="Load transferred progress">
-            <p><strong>Load progress from your other browser?</strong></p>
-            <ul>
-              {pending.diff.length === 0 && <li>The transferred progress is empty.</li>}
-              {pending.diff.map((d) => <li key={d.key}>{labelFor(d.key)}: {d.incoming} ticked there, {d.current} here ({d.added} new)</li>)}
-            </ul>
-            <button type="button" class="btn btn-primary" autoFocus onClick={combine}>Combine (recommended)</button>
-            <button type="button" class="btn btn-quiet" onClick={restore}>Replace this browser's progress</button>
-            <button type="button" class="btn btn-quiet" onClick={() => { setPending(null); setMessage({ kind: 'ok', text: 'Cancelled. Nothing was changed.' }); }}>Cancel</button>
-          </div>
-        )}
-        {message && pending?.source !== 'file' && <p class={message.kind === 'error' ? 'notice error' : 'notice'} role="status">{message.text}</p>}
-      </section>
-
       <section class="panel">
         <h2>Your progress on this device</h2>
         <ul class="ctx-list">
@@ -171,6 +142,40 @@ export default function ProgressManager({ contexts, guideKey, sections }: Props)
           })}
         </ul>
         <SaveStatus state={state} />
+      </section>
+
+      <aside class="notice account" id="keep" aria-labelledby="acct-h">
+        <h2 id="acct-h" class="h-small">Where your progress is saved</h2>
+        <p>Saved <strong>in this browser on this device</strong>, with no account. To keep playing somewhere else, use
+          <a href="#move">Continue in another browser</a> below, or download a backup file. Clearing your browser's site data erases progress that isn't backed up.</p>
+      </aside>
+      <section class="panel move" id="move" aria-labelledby="move-h">
+        <h2 id="move-h">Continue in another browser</h2>
+        <p class="muted">No account needed. Copy or share this link, then open it on your other phone, browser or computer to pick up where you left off.
+          Your progress is packed into the link itself and isn't sent to us.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onClick={copyLink} disabled={!ready}>{copied ? 'Link copied ✓' : 'Copy transfer link'}</button>
+          {typeof navigator !== 'undefined' && 'share' in navigator && <button type="button" class="btn btn-quiet" onClick={shareLink} disabled={!ready}>Share…</button>}
+        </div>
+        {link && <label class="field-label">Your transfer link (anyone with it can load this progress)<textarea class="code" readOnly rows={2} value={link} onFocus={(e) => (e.target as HTMLTextAreaElement).select()} /></label>}
+        <form class="btn-row" onSubmit={(e) => { e.preventDefault(); if (paste.trim()) void loadCode(paste); }}>
+          <label class="search-field"><span class="sr-only">Paste a transfer link or code</span>
+            <input type="text" autoComplete="off" placeholder="Paste a transfer link or code from your other browser" value={paste} onInput={(e) => setPaste((e.target as HTMLInputElement).value)} /></label>
+          <button type="submit" class="btn btn-quiet" disabled={!paste.trim()}>Load</button>
+        </form>
+        {pending?.source === 'transfer' && (
+          <div class="confirm" role="group" aria-label="Load transferred progress">
+            <p><strong>Load progress from your other browser?</strong></p>
+            <ul>
+              {pending.diff.length === 0 && <li>The transferred progress is empty.</li>}
+              {pending.diff.map((d) => <li key={d.key}>{labelFor(d.key)}: {d.incoming} ticked there, {d.current} here ({d.added} new)</li>)}
+            </ul>
+            <button type="button" class="btn btn-primary" autoFocus onClick={combine}>Combine (recommended)</button>
+            <button type="button" class="btn btn-quiet" onClick={restore}>Replace this browser's progress</button>
+            <button type="button" class="btn btn-quiet" onClick={() => { setPending(null); setMessage({ kind: 'ok', text: 'Cancelled. Nothing was changed.' }); }}>Cancel</button>
+          </div>
+        )}
+        {message && pending?.source !== 'file' && <p class={message.kind === 'error' ? 'notice error' : 'notice'} role="status">{message.text}</p>}
       </section>
 
       <details class="panel backup" open={!compact}>

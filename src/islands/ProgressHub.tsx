@@ -25,6 +25,8 @@ interface Props {
   prepLinks: { href: string; title: string }[];
   /** The game's update history, newest first. */
   updates: Update[];
+  /** Spoiler-safe title and link for each guide entry, for favorites and recent ticks. */
+  titles: Record<string, { t: string; h: string }>;
 }
 
 const seenKey = (gameId: string) => `nbg:seen-updates:${gameId}`;
@@ -34,7 +36,7 @@ const seenKey = (gameId: string) => `nbg:seen-updates:${gameId}`;
  * boosts earned, a finale checklist (only once you've reached that chapter) and what's new since your last visit.
  * Everything comes from the progress already saved on this device.
  */
-export default function ProgressHub({ gameId, gameName, guidesHref, chapters, entryIds, boosts, endingPrep, prepLinks, updates }: Props) {
+export default function ProgressHub({ gameId, gameName, guidesHref, chapters, entryIds, boosts, endingPrep, prepLinks, updates, titles }: Props) {
   const state = useProgress();
   const { progress, update, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -58,23 +60,57 @@ export default function ProgressHub({ gameId, gameName, guidesHref, chapters, en
   const boostDone = shownBoosts.filter((b) => b.id in ctx.completed).length;
   const prepOpen = endingPrep && prepUnlocked(pos, endingPrep.fromChapter);
   const prepDone = endingPrep ? endingPrep.items.filter((i) => checkId(gameId, i.id) in ctx.completed).length : 0;
+  const resume = progress.prefs.resume;
+  const favs = ctx.bookmarks.filter((id) => titles[id]);
+  // Latest ticks first (the stored value is when it was ticked). Only guide entries: checklist items have no page of their own.
+  const recent = Object.entries(ctx.completed).filter(([id]) => titles[id]).sort((a, b) => (a[1] < b[1] ? 1 : -1)).slice(0, 5);
+  const ago = (iso: string) => {
+    const days = Math.floor((Date.now() - Date.parse(iso)) / 864e5);
+    return Number.isNaN(days) ? '' : days <= 0 ? 'today' : days === 1 ? 'yesterday' : days < 30 ? `${days} days ago` : fmt(iso.slice(0, 10));
+  };
   const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
   return (
     <div class="tracker hub-page">
       <h2 class="hub-game">{gameName}</h2>
-      {chapters > 0 && <StoryChapter gameId={gameId} chapters={chapters} state={state} />}
-
-      <section class="panel hub-card" aria-labelledby="hub-guide-h">
-        <h3 id="hub-guide-h" class="hud-label">Guide progress</h3>
-        <p class="big">{ready ? `${t.percent ?? 0}%` : '…'}</p>
-        <div class="bar" role="progressbar" aria-label="Guide entries checked off" aria-valuemin={0} aria-valuemax={t.total} aria-valuenow={t.done}><i style={{ width: `${t.percent ?? 0}%` }} /></div>
-        <p class="small muted">{t.done} of {t.total} guide entries checked off. <a href={guidesHref}>Open the quest board →</a></p>
+      <section class="panel hub-card hub-continue" aria-labelledby="hub-cont-h">
+        <h3 id="hub-cont-h" class="h-small">Continue playing</h3>
+        {ready && resume
+          ? <a class="btn btn-primary" href={resume.href}>↻ Continue: {resume.label}</a>
+          : <a class="btn btn-primary" href={guidesHref}>Open the {gameName} guides</a>}
+        <p class={`save-line small${state.saveState === 'error' ? ' err' : ''}`} role="status">
+          {!ready ? 'Loading your progress…' : state.saveState === 'error' ? "✕ Couldn't save your last change on this device."
+            : '✓ Saved in this browser on this device, no account.'} <a href="#keep">Back up or move it ↓</a>
+        </p>
       </section>
+
+      <div class="hub-row">
+        <section class="panel hub-card" aria-labelledby="hub-guide-h">
+          <h3 id="hub-guide-h" class="h-small">Guide checklist</h3>
+          <p class="big">{ready ? `${t.percent ?? 0}%` : '…'}</p>
+          <div class="bar" role="progressbar" aria-label="Guide entries checked off" aria-valuemin={0} aria-valuemax={t.total} aria-valuenow={t.done}><i style={{ width: `${t.percent ?? 0}%` }} /></div>
+          <p class="small muted">{t.done} of {t.total} guide entries checked off. <a href={guidesHref}>Quest board →</a></p>
+        </section>
+        <section class="panel hub-card" aria-labelledby="hub-fav-h">
+          <h3 id="hub-fav-h" class="h-small">Favorites{ready && favs.length ? ` · ${favs.length}` : ''}</h3>
+          {!ready ? <p class="small muted">…</p> : favs.length ? (
+            <ul class="hub-links">{favs.slice(0, 5).map((id) => <li key={id}><a href={titles[id]!.h}>★ {titles[id]!.t}</a></li>)}</ul>
+          ) : <p class="small muted">Tap ☆ on any guide entry to keep it here.</p>}
+          {favs.length > 5 && <p class="small"><a href={guidesHref}>{favs.length - 5} more in the guides (Favorites filter) →</a></p>}
+        </section>
+        <section class="panel hub-card" aria-labelledby="hub-recent-h">
+          <h3 id="hub-recent-h" class="h-small">Recently checked off</h3>
+          {!ready ? <p class="small muted">…</p> : recent.length ? (
+            <ul class="hub-links">{recent.map(([id, at]) => <li key={id}><a href={titles[id]!.h}>{titles[id]!.t}</a> <span class="small muted">{ago(at)}</span></li>)}</ul>
+          ) : <p class="small muted">Nothing yet. Tick an entry in the guides and it shows up here.</p>}
+        </section>
+      </div>
+
+      {chapters > 0 && <StoryChapter gameId={gameId} chapters={chapters} state={state} />}
 
       {boosts.length > 0 && (
         <section class="panel hub-card" aria-labelledby="hub-boosts-h">
-          <h3 id="hub-boosts-h" class="hud-label">Stat boosts earned · {boostDone} of {shownBoosts.length}</h3>
+          <h3 id="hub-boosts-h" class="h-small">Stat boosts earned · {boostDone} of {shownBoosts.length}</h3>
           <p class="small muted">Optional jobs and secrets that permanently lengthen your Health, Stamina or Focus bar. Tick one here or in the guide once you've got it.</p>
           <ul class="hub-list">
             {shownBoosts.map((b) => {
@@ -103,7 +139,7 @@ export default function ProgressHub({ gameId, gameName, guidesHref, chapters, en
 
       {endingPrep && (
         <section class="panel hub-card" aria-labelledby="hub-prep-h">
-          <h3 id="hub-prep-h" class="hud-label">{endingPrep.title}{prepOpen ? ` · ${prepDone} of ${endingPrep.items.length}` : ''}</h3>
+          <h3 id="hub-prep-h" class="h-small">{endingPrep.title}{prepOpen ? ` · ${prepDone} of ${endingPrep.items.length}` : ''}</h3>
           {prepOpen ? (
             <>
               <p class="small muted">{endingPrep.intro}</p>
@@ -129,7 +165,7 @@ export default function ProgressHub({ gameId, gameName, guidesHref, chapters, en
       )}
 
       <section class="panel hub-card" aria-labelledby="hub-new-h">
-        <h3 id="hub-new-h" class="hud-label">{fresh?.first ? 'Latest in the guide' : 'New in the guide since your last visit'}</h3>
+        <h3 id="hub-new-h" class="h-small">{fresh?.first ? 'Latest in the guide' : 'New in the guide since your last visit'}</h3>
         {!fresh ? <p class="small muted">…</p> : fresh.list.length ? (
           <ul class="hub-news">
             {fresh.list.slice(0, 5).map((u) => (

@@ -1,6 +1,6 @@
 .ask-fab { position: fixed; right: 16px; bottom: 16px; z-index: 1200; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px;
   border-radius: 999px; border: 2px solid #000; background: var(--cz-phos); color: #000; font: 700 15px var(--body); cursor: pointer; box-shadow: var(--shadow-px); }
-.ask-fab span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #000; color: var(--cz-phos); font: 400 11px var(--pixel); }
+.ask-fab span[aria-hidden] { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #000; color: var(--cz-phos); font: 400 11px var(--pixel); }
 .ask-fab:focus-visible { box-shadow: var(--focus); }
 .ask-panel { position: fixed; right: 16px; bottom: 76px; z-index: 1210; width: min(420px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 110px));
   display: flex; flex-direction: column; background: var(--cz-bg-1); color: var(--cz-text); border: 2px solid #000; border-radius: 12px; box-shadow: var(--shadow-px), 0 20px 50px rgba(0, 0, 0, 0.5); }
@@ -31,10 +31,17 @@
 .ask-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--cz-line); background: #120e22; color: var(--cz-text); font: 16px var(--body); }
 .ask-form .btn { min-height: 44px; padding: 0 16px; }
 .ask-foot { margin: 0; padding: 0 12px 10px; font-size: 11px; color: var(--cz-mist); }
+.ask-foot a { color: var(--cz-phos); }
+.ask-about { margin: 0 0 4px; font-size: 13px; line-height: 1.45; color: var(--cz-mist); }
 @media (max-width: 640px) {
-  .ask-fab { right: 12px; bottom: 12px; min-height: 44px; padding: 0 14px; font-size: 14px; }
+  /* Phones: a round 52px button (name kept for screen readers) so it covers as little of the page as possible,
+     and room at the bottom so the last lines of the page and footer can scroll clear of it. */
+  .ask-fab { right: 12px; bottom: 12px; width: 52px; height: 52px; min-height: 0; padding: 0; justify-content: center; }
+  .ask-fab span[aria-hidden] { width: 30px; height: 30px; font-size: 13px; }
+  .ask-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ask-panel { inset: 0; width: auto; height: auto; border-radius: 0; border: 0; }
-  main { padding-bottom: 72px; }
+  main { padding-bottom: 24px; }
+  .ftr { padding-bottom: 76px !important; }
 }
 /* On the map page the phone bottom sheet owns the bottom edge: sit above it. */
 @media (max-width: 860px) { body:has(.map-panel) .ask-fab { bottom: 64px; } }

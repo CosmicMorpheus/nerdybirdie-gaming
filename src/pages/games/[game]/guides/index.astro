@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import CozmcInline from '../../../../components/CozmcInline.astro';
+import LabelLegend from '../../../../components/LabelLegend.astro';
 import { CREW_CALLOUTS } from '../../../../config';
 import GuideBoard from '../../../../islands/GuideBoard';
 import EntryBrowser from '../../../../islands/EntryBrowser';
@@ -15,6 +16,9 @@ const toolLinks = {
   ...(mapData(game.id) ? { map: { href: `/games/${game.id}/map/`, label: 'Map' } } : {}),
 };
 const chapters = entries.reduce((m, e) => Math.max(m, e.chapter ?? 0), 0);
+// Goals that have something in them, for the chips under the search (the same rule GuideBoard uses).
+const goalChips = (game.goalHubs ?? []).filter((h) => h.categoryIds.some((id) => entries.some((e) => e.category === id))
+  || (h.tools ?? []).some((t) => t in toolLinks));
 const categories = game.guideCategories.map((c) => ({ ...c, entryIds: entries.filter((e) => e.category === c.id).map((e) => e.id) }));
 ---
 <Base gameId={game.id} title={`${game.shortTitle} guides`} current="guides" description={`Spoiler-safe ${game.title} guide entries you can check off. Every entry lists its sources and when they were checked.`}>
@@ -22,25 +26,27 @@ const categories = game.guideCategories.map((c) => ({ ...c, entryIds: entries.fi
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a> / <a href={`/games/${game.id}/`}>{game.shortTitle}</a> / <span aria-current="page">Guides</span></nav>
     <p class="eyebrow">{game.shortTitle} · Quest board</p>
     <h1>Guides</h1>
-    <p class="lead muted">Check off tips, missions and finds as you go. Every entry says how sure we are (Confirmed, Unconfirmed or Rumor) and links to its sources.
-      Sections stay empty until we can verify something for them.</p>
-    <p class="legend" aria-label="What the labels mean">
-      <span><span class="tag v-ok">✓ Confirmed</span> checked against the linked source</span>
-      <span><span class="tag v-warn">? Unconfirmed</span> reported, not yet independently checked (not the same as wrong)</span>
-      <span><span class="tag v-bad">! Rumor</span> leak or speculation, never shown as fact</span>
-      <span><span class="tag v-theory">◇ Fan theory</span> what players think it means, not confirmed</span>
-      <span><span class="tag paid">Paid / optional</span> needs a purchase or subscription</span>
-    </p>
+    <p class="lead muted">Search everything, or pick a goal. Every entry says how sure we are and links to its sources.</p>
+    <h2 class="sr-only">Search the guides</h2>
+    <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} platforms={guidePlatforms(game)} modes={game.modes} askStory={false} searchFirst />
+    {goalChips.length > 0 && (
+      <nav class="hub-jump goal-chips" aria-label="Jump to a goal">
+        <span class="small muted">Jump to a goal:</span>
+        {goalChips.map((h) => <a class="chip" href={`#goal-${h.id}`}>{h.label}</a>)}
+      </nav>
+    )}
     {chapters > 0 && <StoryAsk client:load gameId={game.id} chapters={chapters} />}
     {nextUpIdeas(game.id).length > 0 && <NextUp client:load gameId={game.id} ideas={nextUpIdeas(game.id)} categories={game.guideCategories} base={`/games/${game.id}/guides/`} />}
-    <GuideBoard client:load gameId={game.id} base={`/games/${game.id}/guides/`} categories={categories} hubs={game.goalHubs} toolLinks={toolLinks} />
-    <h2 class="browse-h">Search all guides</h2>
-    <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} platforms={guidePlatforms(game)} modes={game.modes} askStory={false} />
+    <h2 class="browse-h">Guides by goal</h2>
+    <GuideBoard client:load gameId={game.id} base={`/games/${game.id}/guides/`} categories={categories} hubs={game.goalHubs} toolLinks={toolLinks} jump={false} />
+    <div class="legend-wrap"><LabelLegend /></div>
     <div style="margin-top:32px"><CozmcInline text="Found something? Share it in the community." crew={CREW_CALLOUTS[game.id]} /></div>
   </div>
 </Base>
 <style>
   .crumbs { font-size: 14px; color: var(--vc-muted); padding-top: 22px; }
-  .lead { max-width: 72ch; margin: 0 0 28px; }
-  .browse-h { margin: 44px 0 16px; }
+  .lead { max-width: 72ch; margin: 0 0 18px; }
+  .browse-h { margin: 36px 0 12px; }
+  .goal-chips { align-items: center; margin: 14px 0 22px; }
+  .legend-wrap { margin: 28px 0 0; }
 </style>

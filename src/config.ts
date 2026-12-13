@@ -30,7 +30,7 @@ export const CREW_CALLOUTS: Readonly<Record<string, CrewCallout>> = {
     title: 'Find your GTA crew.',
     text: 'Join the COZMC Discord to trade tips, meet players on your platform, and hear about future crew nights.',
     button: 'Join the COZMC Discord',
-    note: 'Optional: every guide here stays free and works without joining.',
+    note: 'Optional: the guides work the same whether you join or not.',
   },
 };
 

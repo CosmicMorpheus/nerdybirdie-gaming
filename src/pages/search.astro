@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteSearch from '../islands/SiteSearch';
+import { COZMC } from '../config';
 ---
 <Base title="Search" description="Search Nerdy Birdie Gaming Guides." noindex>
   <div class="wrap narrow">
     <h1>Search</h1>
-    <p class="muted small">Search is spoiler-safe: it only looks at titles and descriptions that are safe in spoiler-free mode.</p>
-    <SiteSearch client:load indexUrl="/data/search.json" />
+    <p class="muted small">Search is spoiler-safe: it only looks at the parts of each guide that are never hidden (titles, descriptions and steps), never at spoiler details.</p>
+    <SiteSearch client:load indexUrl="/data/search.json" discordUrl={COZMC.discord} />
   </div>
 </Base>
 <style> h1 { padding-top: 28px; } .narrow { max-width: 860px; } </style>

@@ -13,10 +13,12 @@ interface Props {
   hubs?: NonNullable<Game['goalHubs']>;
   /** Links for a hub's `tools`, only for tools this game has. */
   toolLinks?: Partial<Record<'achievements' | 'map', { href: string; label: string }>>;
+  /** Show the "Jump to a goal" chips above the hubs. Off where the page shows them itself (next to the search). */
+  jump?: boolean;
 }
 
 /** Guide sections as a quest board, with your progress in each, grouped into goal hubs when the game has them. */
-export default function GuideBoard({ gameId, base, categories, hubs = [], toolLinks = {} }: Props) {
+export default function GuideBoard({ gameId, base, categories, hubs = [], toolLinks = {}, jump = true }: Props) {
   const { progress, ready } = useProgress();
   const done = progress.contexts[contextKey(gameId, GUIDES_CONTEXT)]?.completed ?? {};
   const filled = categories.filter((c) => c.entryIds.length);
@@ -52,9 +54,11 @@ export default function GuideBoard({ gameId, base, categories, hubs = [], toolLi
 
   return (
     <>
-      <nav class="hub-jump" aria-label="Jump to a goal">
-        {groups.map(({ h }) => <a key={h.id} class="chip" href={`#goal-${h.id}`}>{h.label}</a>)}
-      </nav>
+      {jump && (
+        <nav class="hub-jump" aria-label="Jump to a goal">
+          {groups.map(({ h }) => <a key={h.id} class="chip" href={`#goal-${h.id}`}>{h.label}</a>)}
+        </nav>
+      )}
       {groups.map(({ h, sections, tools }) => (
         <section key={h.id} class="hub" aria-labelledby={`goal-${h.id}`}>
           <h2 id={`goal-${h.id}`} class="hub-h">{h.label}</h2>

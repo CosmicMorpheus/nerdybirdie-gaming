@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const REAL = 'http://localhost:4321';
-const PAGES = ['/', '/games/', '/games/gta-vi/', '/games/gta-vi/achievements/', '/games/gta-vi/guides/', '/games/gta-vi/guides/tips/', '/games/gta-vi/guides/fun/', '/games/gta-vi/guides/controls/', '/games/gta-vi/guides/secrets/', '/games/gta-vi/guides/settings/', '/games/gta-vi/guides/walkthrough/', '/games/gta-vi/guides/collectibles/', '/games/gta-vi/map/', '/account/', '/progress/', '/search/', '/about/', '/privacy/', '/corrections/', '/credits/', '/updates/'];
+const PAGES = ['/', '/games/', '/games/gta-vi/', '/games/gta-vi/achievements/', '/games/gta-vi/guides/', '/games/gta-vi/guides/tips/', '/games/gta-vi/guides/fun/', '/games/gta-vi/guides/controls/', '/games/gta-vi/guides/secrets/', '/games/gta-vi/guides/settings/', '/games/gta-vi/guides/walkthrough/', '/games/gta-vi/guides/collectibles/', '/games/gta-vi/map/', '/account/', '/progress/', '/search/', '/about/', '/privacy/', '/corrections/', '/credits/', '/updates/', '/community/'];
 
 test('COZMC links are exact, separate, and open safely', async ({ page }) => {
   await page.goto(REAL + '/');
@@ -88,7 +88,7 @@ test('@phone GTA VI crew callout: exact copy, central invite, optional, after th
     await expect(c, path).toHaveCount(1);
     await expect(c.getByRole('heading', { level: 2 })).toHaveText('Find your GTA crew.');
     await expect(c).toContainText('Join the COZMC Discord to trade tips, meet players on your platform, and hear about future crew nights.');
-    await expect(c).toContainText('Optional: every guide here stays free and works without joining.');
+    await expect(c).toContainText('Optional: the guides work the same whether you join or not.');
     expect(await c.innerText(), `${path}: no promises`).not.toMatch(/guarantee|server|reserve|lobby/i);
     const join = c.getByRole('link', { name: /^Join the COZMC Discord/ });
     await expect(join).toHaveAttribute('href', 'https://discord.gg/VBeBE7MSSq');
@@ -136,7 +136,7 @@ test('@phone story chapter: ask once, hide later chapters, show anyway, remember
   await page.goto(REAL + '/search/?q=bird%20in%20the%20hand');
   await expect(page.locator('.later-note')).toContainText('from story chapters you haven\'t reached');
   await expect(page.locator('.results li')).toHaveCount(0);
-  await page.locator('.later-note').getByRole('button', { name: /Show it anyway/ }).click();
+  await page.locator('.later-note').getByRole('button', { name: /Show (it|them) anyway/ }).click();
   await expect(page.locator('.results li', { hasText: 'Bird in the Hand' })).toBeVisible();
   // Change it: finished the story shows everything.
   await page.goto(W);
@@ -296,7 +296,7 @@ test('robberies: own section on the board, every robbery spot listed, grouped by
 test('guides overview: the long list waits for a search, and results are grouped by section', async ({ page }) => {
   await page.goto(REAL + '/games/gta-vi/guides/');
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
-  await expect(page.getByText(/Search all \d+ entries above/)).toBeVisible();
+  await expect(page.getByText(/Type above to search all \d+ entries/)).toBeVisible();
   await expect(page.locator('li.entry')).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('safe');
   await expect(page.getByRole('navigation', { name: 'Jump to section' })).toContainText('Robberies & heists');
@@ -486,4 +486,157 @@ test('logo: animated card-galaxy version in the footer and on About, still logo 
     expect(await foot.evaluate((i: HTMLImageElement) => i.currentSrc)).toMatch(expected);
     await ctx.close();
   }
+});
+
+// ---- UX review fixes (Dec 2026): search, direct links, navigation, community, progress, phone overlay ----
+
+test('search: "scuba" and "scuba gear" both reach the diving entry; nothing published says so and offers ways on', async ({ page }) => {
+  for (const q of ['scuba', 'scuba gear', 'diving gear']) {
+    await page.goto(`${REAL}/search/?q=${encodeURIComponent(q)}`);
+    await expect(page.locator('.results li strong').first()).toHaveText('Scuba diving and the metal detector');
+  }
+  // A typo gets a suggestion; the suggestion runs the search.
+  await page.goto(`${REAL}/search/?q=scubba`);
+  await page.locator('.did-you-mean').getByRole('button', { name: 'scuba' }).click();
+  await expect(page).toHaveURL(/\?q=scuba$/);
+  // No match at all: says it's about what we've published, not the game, and offers sections and the community.
+  await page.goto(`${REAL}/search/?q=${encodeURIComponent('zzzz qqqq')}`);
+  const empty = page.locator('.search-empty');
+  await expect(empty).toContainText("Nothing we've published matches");
+  await expect(empty).toContainText("doesn't mean it isn't in the game");
+  await expect(empty.getByRole('link', { name: 'Easter eggs & secrets' })).toHaveAttribute('href', '/games/gta-vi/guides/secrets/');
+  await expect(empty.getByRole('link', { name: /Ask the community on the COZMC Discord/ })).toHaveAttribute('href', 'https://discord.gg/VBeBE7MSSq');
+});
+
+test('search stays spoiler-safe: the index holds no spoiler details', async ({ request }) => {
+  const index = await (await request.get(REAL + '/data/search.json')).text();
+  const prot = JSON.parse(await (await request.get(REAL + '/data/gta-vi/protected.json')).text()) as Record<string, { summary: string; steps?: string[] }>;
+  const leaks = Object.values(prot).flatMap((d) => [d.summary, ...(d.steps ?? [])]).filter((t) => t.length > 40 && index.includes(t));
+  expect(leaks).toEqual([]);
+});
+
+for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['phone width', { width: 390, height: 844 }]] as const) {
+  test(`direct links land below the sticky header (${label})`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport });
+    const page = await ctx.newPage();
+    for (const path of ['/games/gta-vi/guides/controls/#entry-controls-outfit-from-trunk', '/games/gta-vi/guides/exploration/#entry-exploration-diving-and-metal-detector']) {
+      await page.goto(REAL + path);
+      const id = path.replace(/.*#/, '#');
+      await expect(page.locator(`${id} .entry-more`)).toBeVisible(); // opened, details expanded
+      await page.waitForTimeout(1300); // after the late re-check
+      const hdr = (await page.locator('header.hdr').boundingBox())!;
+      const title = (await page.locator(`${id} .title`).boundingBox())!;
+      expect(title.y).toBeGreaterThanOrEqual(hdr.y + hdr.height);
+      expect(title.y).toBeLessThan(hdr.y + hdr.height + 80);
+    }
+    await ctx.close();
+  });
+}
+
+test('guide index: search comes first, rare filters fold away, goals sit next to it', async ({ page }) => {
+  await page.goto(REAL + '/games/gta-vi/guides/');
+  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  const box = (await page.getByRole('searchbox', { name: 'Search guide entries' }).boundingBox())!;
+  expect(box.y).toBeLessThan(500);
+  await expect(page.getByLabel('Verification')).toBeHidden();
+  await page.locator('.more-filters > summary').click();
+  await expect(page.getByLabel('Verification')).toBeVisible();
+  await expect(page.getByLabel('Show spoilers')).toHaveValue('safe');
+  await expect(page.getByRole('navigation', { name: 'Jump to a goal' })).toContainText('Fun tonight');
+  await page.getByRole('searchbox', { name: 'Search guide entries' }).fill('scuba gear');
+  await expect(page.locator('li.entry .title').first()).toHaveText('Scuba diving and the metal detector');
+});
+
+test('navigation: site sections in the header, the game\'s own sections on game pages; URLs unchanged', async ({ page }) => {
+  await page.goto(REAL + '/games/gta-vi/map/');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Games', 'Community', 'My Progress']);
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Games' })).toHaveAttribute('aria-current', 'true');
+  const gameNav = page.getByRole('navigation', { name: 'GTA VI sections' });
+  await expect(gameNav.getByRole('link')).toHaveText(['GTA VI', 'Overview', 'Guides', 'Map', 'Achievements']);
+  await expect(gameNav.getByRole('link', { name: 'Map' })).toHaveAttribute('aria-current', 'page');
+  await expect(gameNav.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/games/gta-vi/guides/');
+  await page.goto(REAL + '/progress/');
+  await expect(page.getByRole('navigation', { name: 'GTA VI sections' })).toHaveCount(0);
+  await expect(page.locator('footer').getByRole('link', { name: 'Updates' })).toHaveAttribute('href', '/updates/');
+});
+
+test('@phone the menu lists site sections, then the game\'s sections', async ({ page }) => {
+  await page.goto(REAL + '/');
+  await page.locator('.menu summary').click();
+  const m = page.getByRole('navigation', { name: 'Mobile' });
+  await expect(m.getByRole('link', { name: 'Community' })).toHaveAttribute('href', '/community/');
+  await expect(m.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/games/gta-vi/guides/');
+  await expect(m.getByRole('link', { name: "What's new" })).toHaveAttribute('href', '/updates/');
+});
+
+test('community page: what COZMC is, free, real invite only, no invented claims or promises', async ({ page }) => {
+  await page.goto(REAL + '/community/');
+  await expect(page.locator('h1')).toHaveText('Find your people.');
+  const main = page.locator('main');
+  await expect(main).toContainText('Join COZMC, the gaming community connected to Nerdy Birdie.');
+  await expect(main).toContainText('Membership is free');
+  await expect(main.getByRole('link', { name: /Join the COZMC Discord/ })).toHaveAttribute('href', 'https://discord.gg/VBeBE7MSSq');
+  await expect(main.getByRole('link', { name: /Visit cozmc.us/ })).toHaveAttribute('href', 'https://cozmc.us/');
+  await expect(main).toContainText("We're exploring future GTA community sessions and private-server possibilities.");
+  const text = await main.innerText();
+  expect(text).not.toMatch(/\d[\d,]*\+? (members|players)|online now|testimonial|guarantee|reserved|respon(d|se) (time|within)|every (week|night)/i);
+  for (const a of await page.locator('a[href^="http"]').all()) expect(await a.getAttribute('href')).toMatch(/^https:\/\/(discord\.gg\/VBeBE7MSSq|cozmc\.us\/|nerdy-birdie\.com\/)/);
+});
+
+test('contextual invites: game page asks about playing together; an open entry invites a discovery', async ({ page }) => {
+  await page.goto(REAL + '/games/gta-vi/');
+  await expect(page.locator('[data-cz-callout]')).toContainText('Looking for people to play with?');
+  await expect(page.locator('[data-cz-callout]').getByRole('link', { name: 'What is COZMC?' })).toHaveAttribute('href', '/community/');
+  await page.goto(REAL + '/games/gta-vi/guides/exploration/#entry-exploration-diving-and-metal-detector');
+  await expect(page.locator('#entry-exploration-diving-and-metal-detector').getByRole('link', { name: /Found another way\? Share your discovery/ }))
+    .toHaveAttribute('href', 'https://discord.gg/VBeBE7MSSq');
+});
+
+test('labels: "Paid in game" means in-game purchases; this branch adds no price, checkout or subscription', async ({ page }) => {
+  await page.goto(REAL + '/games/gta-vi/guides/money/');
+  await page.locator('.legend-box > summary').click();
+  await expect(page.locator('.legend-box')).toContainText('Paid in game');
+  await expect(page.locator('.legend-box')).toContainText('about the game, not this site');
+  for (const path of ['/', '/games/gta-vi/', '/games/gta-vi/guides/', '/community/', '/progress/']) {
+    await page.goto(REAL + path);
+    expect(await page.locator('body').innerText()).not.toMatch(/\$1\.99|checkout|subscribe now|monthly plan/i);
+  }
+});
+
+test('my progress: continue, favorites and recent ticks first; storage, transfer and backup after; saved progress kept', async ({ page }) => {
+  await page.goto(REAL + '/progress/');
+  await page.evaluate(() => {
+    const now = new Date().toISOString();
+    localStorage.setItem('nbg:progress', JSON.stringify({ schemaVersion: 1, updatedAt: now,
+      contexts: { 'gta-vi|guides': { completed: { 'gta-vi:entry:exploration-diving-and-metal-detector': now }, bookmarks: ['gta-vi:entry:secret-evergreen-cabin'], notes: {}, unchecked: {} } },
+      prefs: { spoilerMode: 'safe', platformByGame: {}, storyByGame: {}, resume: { href: '/games/gta-vi/guides/exploration/', label: 'GTA VI · Exploration', at: now }, map: { view: null, filters: null, pin: null } } }));
+  });
+  await page.reload();
+  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  const heads = await page.locator('main h2, main h3').allInnerTexts();
+  expect(heads.slice(0, 5)).toEqual(['GTA VI', 'Continue playing', 'Guide checklist', 'Favorites · 1', 'Recently checked off']);
+  expect(heads.indexOf('Where your progress is saved')).toBeGreaterThan(heads.indexOf('Guide progress by section'));
+  expect(heads.indexOf('Back up and restore')).toBeGreaterThan(heads.indexOf('Continue in another browser'));
+  await expect(page.getByRole('link', { name: '↻ Continue: GTA VI · Exploration' })).toHaveAttribute('href', '/games/gta-vi/guides/exploration/');
+  await expect(page.locator('.save-line')).toContainText('in this browser on this device');
+  await expect(page.locator('main')).not.toContainText(/synced|cloud/i);
+  await expect(page.locator('#hub-fav-h').locator('..')).toContainText('The locked Evergreen Cabin');
+  await expect(page.locator('#hub-recent-h').locator('..')).toContainText('Scuba diving and the metal detector');
+  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('nbg:progress')!).contexts['gta-vi|guides']);
+  expect(Object.keys(kept.completed)).toEqual(['gta-vi:entry:exploration-diving-and-metal-detector']);
+  expect(kept.bookmarks).toEqual(['gta-vi:entry:secret-evergreen-cabin']);
+});
+
+test('@phone ASK button is a small round button that leaves the page end readable, and explains its limits', async ({ page }) => {
+  await page.goto(REAL + '/games/gta-vi/guides/tips/');
+  const fab = page.getByRole('button', { name: /ASK "COZMC"/ });
+  const b = (await fab.boundingBox())!;
+  expect(b.width).toBeLessThanOrEqual(56);
+  expect(b.height).toBeGreaterThanOrEqual(44);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  const last = (await page.locator('footer .disclaimer').boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual(b.y);
+  await fab.click();
+  await expect(page.locator('.ask-about')).toContainText("I can't see your game or your save");
+  await expect(page.locator('.ask-foot').getByRole('link', { name: /Need a hand\? Ask the community/ })).toHaveAttribute('href', 'https://discord.gg/VBeBE7MSSq');
 });

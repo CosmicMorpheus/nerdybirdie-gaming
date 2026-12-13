@@ -125,7 +125,7 @@ export default function Tracker({ gameId, gameShortTitle, platforms, categories,
           </div>
         </fieldset>
         <label class="field-label">
-          Spoilers
+          Show spoilers <span class="field-hint">What shows without a Reveal click, on every guide</span>
           <select value={mode} onChange={(e) => {
             const v = (e.target as HTMLSelectElement).value;
             if (isSpoilerMode(v)) { update((s) => setPrefs(s, { spoilerMode: v })); setRevealed(new Set()); }

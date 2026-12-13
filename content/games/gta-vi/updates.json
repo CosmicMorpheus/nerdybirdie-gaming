@@ -3,6 +3,18 @@
   "updates": [
     {
       "date": "2026-12-13",
+      "title": "Easier to find things",
+      "items": [
+        "Search understands more ways of asking: \"scuba gear\", \"diving equipment\" and \"boats\" now find what you meant, small typos get a \"Did you mean\", and when nothing matches it tells you why and where to look next.",
+        "The guides page now starts with search, with goals right beside it. Rarely used filters are tucked under \"More filters\".",
+        "Links to a guide entry now land with its title in view, not hidden under the top bar.",
+        "New Community page: what COZMC is, who it's for and what you can do when you join (it's free).",
+        "My Progress now starts with Continue playing, your favorites and what you checked off recently. Backup and moving to another browser are further down.",
+        "Each game now has its own bar for Overview, Guides, Map and Achievements."
+      ]
+    },
+    {
+      "date": "2026-12-13",
       "title": "Chapter 5, every stat boost, and a guide that knows your chapter",
       "items": [
         "New: tell the guide which chapter you're on, and it hides everything from chapters you haven't reached: in the guide, search and \"What should I do next?\". It's saved on your device only, and you can change it or show everything any time.",

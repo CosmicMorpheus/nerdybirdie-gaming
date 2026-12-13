@@ -25,12 +25,13 @@ const g = `/games/${Astro.props.gameId}`;
       <nav aria-label="Site">
         <h2 class="h">Site</h2>
         <a href="/games/">Games</a><a href={`${g}/guides/`}>Guides</a>{mapData(Astro.props.gameId) && <a href={`${g}/map/`}>Map</a>}
-        {publicObjectives(Astro.props.gameId).length > 0 && <a href={`${g}/achievements/`}>Achievements</a>}<a href="/progress/">My progress</a>
+        {publicObjectives(Astro.props.gameId).length > 0 && <a href={`${g}/achievements/`}>Achievements</a>}<a href="/progress/">My progress</a><a href="/community/">Community</a>
         <a href="/about/">About</a><a href="/updates/">Updates</a><a href="/corrections/">Corrections</a><a href="/credits/">Credits</a><a href="/privacy/">Privacy</a>
         {PARENT_SITE_URL && <a href={PARENT_SITE_URL}>NerdyBirdie LLC home</a>}
       </nav>
       <nav aria-label="Community" class="cozmc">
         <h2 class="h cz">COZMC community</h2>
+        <a href="/community/">What is COZMC? (free to join)</a>
         {COZMC.discord && <a href={COZMC.discord} target="_blank" rel="noopener">COZMC Discord ↗<span class="sr-only"> (opens in a new tab)</span></a>}
         <a href={COZMC.site} target="_blank" rel="noopener">cozmc.us ↗<span class="sr-only"> (opens in a new tab)</span></a>
       </nav>

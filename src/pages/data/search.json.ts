@@ -9,10 +9,15 @@ export const GET: APIRoute = () => {
     docs.push({ id: g.id, title: g.title, text: g.summary, url: `/games/${g.id}/`, kind: 'Game', game: g.shortTitle });
     docs.push({ id: `${g.id}:tracker`, title: `${g.shortTitle} achievements & trophies tracker`, text: 'Track achievements and trophies, spoiler-free', url: `/games/${g.id}/achievements/`, kind: 'Tracker', game: g.shortTitle });
     docs.push({ id: `${g.id}:guides`, title: `${g.shortTitle} guides (quest board)`, text: g.guideCategories.map((c) => c.label).join(', '), url: `/games/${g.id}/guides/`, kind: 'Guides', game: g.shortTitle });
+    for (const c of g.guideCategories) {
+      docs.push({ id: `${g.id}:section:${c.id}`, title: `${c.label} (${g.shortTitle} guide section)`, text: c.blurb, url: `/games/${g.id}/guides/${c.id}/`, kind: 'Guide section', game: g.shortTitle });
+    }
     for (const e of publicEntries(g.id)) {
-      // Spoiler-free fields only (never `details`).
+      // Spoiler-free fields only (never `details`): the same text the guide card shows before anything is revealed.
       const cat = g.guideCategories.find((c) => c.id === e.category)?.label ?? '';
-      docs.push({ id: e.id, title: e.title, text: `${cat} · ${e.summary}`, url: `/games/${g.id}/guides/${e.category}/#entry-${e.slug}`, kind: cat || 'Guide', game: g.shortTitle,
+      const keywords = [...e.steps, ...e.facts.map((f) => `${f.label} ${f.value}`), e.where ?? '', ...(e.needs ?? []), e.reward ?? '',
+        ...(e.controls ?? []).map((c) => c.action)].join(' ');
+      docs.push({ id: e.id, title: e.title, text: `${cat} · ${e.summary}`, keywords, url: `/games/${g.id}/guides/${e.category}/#entry-${e.slug}`, kind: cat || 'Guide', game: g.shortTitle,
         gameId: g.id, ...(e.chapter ? { chapter: e.chapter } : {}) });
     }
     for (const o of publicObjectives(g.id)) {

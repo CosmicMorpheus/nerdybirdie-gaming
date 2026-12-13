@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import CommunityLinks from '../components/CommunityLinks.astro';
+import { BRAND, COZMC, SITE_NAME } from '../config';
+/*
+ * What COZMC is and how it connects to this site. Facts only (docs/COMMUNITY_PLAN.md): no member counts, activity levels,
+ * events, response times or testimonials, and no promise of servers, sessions or spots. The invite and what Discord
+ * shows first were checked 2026-12-13 through Discord's public invite API.
+ */
+---
+<Base title="Community" current="community" description={`COZMC is the free gaming community connected to ${SITE_NAME}. Find other players, ask questions and share what you discover.`}>
+  <div class="wrap community">
+    <p class="eyebrow">Community</p>
+    <h1>Find your people.</h1>
+    <p class="lead">Enjoy more of the game. Join COZMC, the gaming community connected to Nerdy Birdie. Find other players, ask questions,
+      and share what you discover.</p>
+
+    <section class="cozmc cz-card" aria-labelledby="join-h">
+      <div class="cz-top">
+        <img class="wm" src={BRAND.cozmcWordmark.src} srcset={`${BRAND.cozmcWordmark.src} 1x, ${BRAND.cozmcWordmark.src2x} 2x`} alt="COZMC"
+          width={Math.round(32 * BRAND.cozmcWordmark.ratio)} height="32" decoding="async" />
+        <p class="cz-k"><i class="dot" aria-hidden="true"></i>Free to join</p>
+      </div>
+      <h2 id="join-h">Join the COZMC Discord</h2>
+      <p>Membership is free. You need a Discord account. Joining is optional: the guides work the same whether you join or not.</p>
+      <CommunityLinks size="compact" discordLabel="Join the COZMC Discord" siteLabel="Visit cozmc.us" />
+    </section>
+
+    <div class="grid">
+      <section aria-labelledby="what-h">
+        <h2 id="what-h" class="h-calm">What is COZMC?</h2>
+        <p>COZMC is a gaming community with its own home at <a href={COZMC.site} target="_blank" rel="noopener">cozmc.us<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+          and a Discord server. It's connected to Nerdy Birdie: {SITE_NAME} is the guide, COZMC is where players talk.</p>
+      </section>
+      <section aria-labelledby="who-h">
+        <h2 id="who-h" class="h-calm">Who it's for</h2>
+        <p>Anyone who'd like to play with other people, get a hand when they're stuck, or tell someone about the thing they just found.</p>
+      </section>
+      <section aria-labelledby="first-h">
+        <h2 id="first-h" class="h-calm">What you can do when you join</h2>
+        <ul>
+          <li>Read the server rules and answer Discord's quick setup questions. They're the first thing you'll see.</li>
+          <li>Ask a question when you're stuck.</li>
+          <li>Share a discovery, or a better way to do something.</li>
+          <li>Find other players.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="site-h">
+        <h2 id="site-h" class="h-calm">How it connects to this site</h2>
+        <ul>
+          <li>No sign-in here: this site never asks for your Discord account.</li>
+          <li>Spotted a mistake? The <a href="/corrections/#report">corrections page</a> builds a short report you can paste into the Discord.</li>
+          <li>ASK "COZMC", the helper button on every page, answers from our published guide. When it can't, it points you to the community.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="exploring" aria-labelledby="gta-h">
+      <h2 id="gta-h" class="h-calm">GTA community play: an idea we're exploring</h2>
+      <p>We're exploring future GTA community sessions and private-server possibilities. Join Discord to help shape the idea and hear updates as plans develop.</p>
+      <p class="small muted">Nothing is planned or promised yet: no servers, dates or access, and nothing on this site includes access to them.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .community { padding-top: 28px; padding-bottom: 48px; max-width: 980px; }
+  .lead { font-size: 19px; max-width: 62ch; margin: 0 0 24px; color: var(--vc-pearl); }
+  .cz-card { padding: clamp(20px, 3vw, 30px); background: linear-gradient(160deg, #071105, var(--cz-bg-1) 70%); border: 1px solid var(--cz-line);
+    box-shadow: 6px 6px 0 #000; margin: 0 0 32px; }
+  .cz-card h2 { font: 700 clamp(22px, 3vw, 28px)/1.15 var(--cz-condensed); text-transform: uppercase; color: #fff; margin: 10px 0 8px; }
+  .cz-card p { color: var(--cz-mist); max-width: 60ch; }
+  .cz-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cz-top .wm { height: 32px; width: auto; }
+  .cz-k { margin: 0; font: 700 11px var(--cz-pixel); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cz-phos); display: flex; align-items: center; gap: 8px; }
+  .cz-k .dot { width: 8px; height: 8px; background: var(--cz-phos); box-shadow: 0 0 8px var(--cz-phos); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 8px 32px; }
+  .grid ul { padding-left: 20px; margin: 0; }
+  .grid li { margin: 0 0 6px; }
+  .h-calm { font: 700 20px/1.3 var(--body); letter-spacing: 0; text-transform: none; margin: 18px 0 8px; }
+  .exploring { margin-top: 28px; padding: 18px 20px; border: 1px dashed var(--vc-line); border-radius: 8px; }
+  .exploring .h-calm { margin-top: 0; }
+</style>
