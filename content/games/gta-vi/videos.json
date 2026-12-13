@@ -353,5 +353,25 @@
         "verified": false
       }
     ]
+  },
+  {
+    "id": "thegigadad-best-trucks-offroad-vv4bpibqj7u",
+    "url": "https://www.youtube.com/watch?v=VV4bpIbqJ7U",
+    "title": "The best trucks and off-road vehicles: locations and best upgrades (TheGigaDad)",
+    "creator": "TheGigaDad",
+    "channelUrl": "https://www.youtube.com/@TheGigaDad",
+    "spoilerLevel": "none",
+    "status": "review",
+    "availability": "unknown",
+    "checkedAt": null,
+    "notes": "Supplied by the site owner on 2026-12-13. Title and channel checked with YouTube oEmbed on 2026-12-13 (\"The BEST Trucks and Off-Road Vehicles in GTA 6! (Locations & Best Upgrades)\"). Not watched from the build environment, so the start time is unknown (0) and the upgrade advice in it is not used in any entry. Approve after watching.",
+    "moments": [
+      {
+        "target": "gta-vi:entry:vehicles-standout-trucks-vans",
+        "start": 0,
+        "label": "Best trucks and off-roaders, where to find them and what to upgrade",
+        "verified": false
+      }
+    ]
   }
 ]

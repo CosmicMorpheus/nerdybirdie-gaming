@@ -235,7 +235,7 @@ test('real guide entries: every entry cites a source with a check date', async (
   for (const e of await entries.all()) {
     await e.getByRole('button', { name: /More details/ }).click();
     await e.locator('summary', { hasText: 'Sources and last checked' }).click();
-    await expect(e.locator('.sources-box a').first()).toHaveAttribute('href', /^https:\/\/(www\.rockstargames\.com|www\.ign\.com|www\.youtube\.com|www\.gamesradar\.com|www\.pcgamer\.com|www\.pushsquare\.com|www\.videogameschronicle\.com|www\.powerpyx\.com)\//);
+    await expect(e.locator('.sources-box a').first()).toHaveAttribute('href', /^https:\/\/(www\.rockstargames\.com|www\.ign\.com|www\.youtube\.com|www\.gamesradar\.com|www\.pcgamer\.com|www\.pushsquare\.com|www\.videogameschronicle\.com|www\.powerpyx\.com|www\.gtabase\.com)\//);
     await expect(e.locator('.sources-box')).toContainText(/checked \d{4}-\d{2}-\d{2}/);
   }
 });

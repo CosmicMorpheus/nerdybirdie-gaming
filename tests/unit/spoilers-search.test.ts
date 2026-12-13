@@ -70,6 +70,20 @@ describe('search', () => {
     expect(search(guide, 'car')[0]!.title).toBe('Flip your car back over (or push a boat)');
     expect(search(guide, 'car').map((d) => d.title)).not.toContain('Scuba diving and the metal detector');
   });
+  it('car words: tuning finds mod shops, NOS finds nitrous, sliding finds drifting', () => {
+    const cars = [
+      { title: 'Mod shops: which one to use, and what to do first', text: 'Tips' },
+      { title: 'Nitrous boost: fit it, then hold the horn button while accelerating', text: 'Controls' },
+      { title: 'How drifting works: handbrake, handling and drift cars', text: 'Tips' },
+      { title: 'Enter a street race', text: 'Fun things to do' },
+    ];
+    expect(search(cars, 'tuning')[0]!.title).toBe('Mod shops: which one to use, and what to do first');
+    expect(search(cars, 'upgrades')[0]!.title).toBe('Mod shops: which one to use, and what to do first');
+    expect(search(cars, 'modding')[0]!.title).toBe('Mod shops: which one to use, and what to do first');
+    expect(search(cars, 'NOS')[0]!.title).toBe('Nitrous boost: fit it, then hold the horn button while accelerating');
+    expect(search(cars, 'sliding')[0]!.title).toBe('How drifting works: handbrake, handling and drift cars');
+    expect(search(cars, 'racing').map((d) => d.title)).toContain('Enter a street race');
+  });
   it('close matches when no result has every word, never mixed into the exact list', () => {
     const r = searchSplit(guide, 'gear shark');
     expect(r.exact).toEqual([]);

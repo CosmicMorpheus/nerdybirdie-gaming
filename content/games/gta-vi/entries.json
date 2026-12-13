@@ -12607,6 +12607,138 @@
     "status": "published"
   },
   {
+    "id": "gta-vi:entry:tip-mod-shops-specialists",
+    "gameId": "gta-vi",
+    "slug": "tip-mod-shops-specialists",
+    "category": "tips",
+    "title": "Mod shops: which one to use, and what to do first",
+    "summary": "Leonida has 14 mod shops. Any car shop can fit the basic upgrades, but every vehicle has one specialist shop with its full parts list. While you drive it, that shop's map icon shows a small blue wrench.",
+    "steps": [
+      "Check the vehicle's details for its Specialist, or look for the blue wrench on a mod shop icon while you're driving it.",
+      "Car specialists: Vice Auto Customs (tuners), Capri Classic (muscle cars), Euroform Automotive (luxury), Lowballers Customs (lowriders), Stockyard Speedshop (hot rods) and Wasteland Off-Road (off-roaders).",
+      "Bike-only shops: Two Wheel Fury Motorsport (sports bikes), Dirt Merchants (dirt bikes) and Ledford Motorcycle Workshop (choppers). They don't work on cars.",
+      "Extra styling for any car: Coastal Auto Care (retro looks), Whisler Motorsport (track-racing looks) and Vice Vinyl (wraps and liveries). Rideout Customs and One-Eyed Willie's come with the Ultimate Edition.",
+      "Stolen car? Register it at a Pay 'n' Spray before spending money on it: mod shops can't register cars. A damaged car gets a free repair before you modify it.",
+      "Pro Build kits fit a whole package in one purchase. Spending over $20,000 in one visit completes the Custom Ride challenge; any 5 modifications complete Vehicle Modder."
+    ],
+    "facts": [
+      {
+        "label": "Mod shops",
+        "value": "14"
+      },
+      {
+        "label": "First shop",
+        "value": "Coastal Auto Care, Key Lento (Chapter 1)"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Mod Shops Locations",
+        "url": "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GTABase",
+        "title": "All GTA 6 Mod Shop Locations",
+        "url": "https://www.gtabase.com/gta-6/map/?feature=vehicle-mod-shop",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Challenges Guide",
+        "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+        "checkedAt": "2026-12-13",
+        "supports": "Vehicle Modder and Custom Ride challenges, Pro Build kits"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "where": "Orange car icons on the map (filter: Map > Vehicles > Mod Shops)"
+  },
+  {
+    "id": "gta-vi:entry:tip-how-drifting-works",
+    "gameId": "gta-vi",
+    "slug": "tip-how-drifting-works",
+    "category": "tips",
+    "title": "How drifting works: handbrake, handling and drift cars",
+    "summary": "Hold the handbrake while turning at speed and the car slides round the corner. How easily a car slides comes down to its handling: GTABase's numbers show the ready-made Drifter Elegy has half the Asphalt Handling of a normal Elegy, so it gets sideways easily but is harder to keep straight.",
+    "steps": [
+      "At speed, hold Cross / A (the handbrake) as you steer into the corner. It's the quickest way round a hairpin, or to turn back the way you came.",
+      "It works on boats too, for tight turns.",
+      "GTABase rates every vehicle on Speed, Acceleration, Asphalt Handling, Off-Road Handling and Strength. Lower Asphalt Handling means less grip on roads.",
+      "The Drifter Elegy has a built-in drift chassis: Asphalt Handling 2.4, against 4.8 on a normal Elegy. GTABase says it starts and holds deep sideways angles far more easily than a normal Elegy even with drift tires fitted, but takes practice to control.",
+      "Drifting also earns stunt points in stunt runs such as the Waning Sands Motocross Stunt Run."
+    ],
+    "facts": [
+      {
+        "label": "Button",
+        "value": "Handbrake: hold Cross / A"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "GTABase",
+        "title": "GTA 6 Driving Tips: Drifting, Ducking, Drive-Bys & Hidden Tricks",
+        "url": "https://www.gtabase.com/gta-6/articles/gta-6-driving-tips",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GTABase",
+        "title": "Drifter Elegy: GTA 6 Standout Location & How To Get",
+        "url": "https://www.gtabase.com/gta-6/vehicles/drifter-elegy",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Controls Guide",
+        "url": "https://www.ign.com/wikis/gta-6/Controls_Guide",
+        "checkedAt": "2026-12-07",
+        "supports": "Handbrake and horn/nitrous buttons"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Race Challenge Locations & Gold Medals",
+        "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": "The handling numbers are GTABase's ratings; the game itself may present them differently.",
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "play": {
+      "time": "quick",
+      "moods": [
+        "challenge",
+        "chill"
+      ]
+    },
+    "controls": [
+      {
+        "action": "Handbrake turn / drift",
+        "ps5": "Cross",
+        "xbox": "A",
+        "press": "hold",
+        "when": "Turning at speed"
+      }
+    ]
+  },
+  {
     "id": "gta-vi:entry:tip-dogs-and-compounds",
     "gameId": "gta-vi",
     "slug": "tip-dogs-and-compounds",
@@ -13321,6 +13453,64 @@
     "mapPinIds": [],
     "objectiveIds": [],
     "status": "published"
+  },
+  {
+    "id": "gta-vi:entry:vehicles-drifter-elegy",
+    "gameId": "gta-vi",
+    "slug": "vehicles-drifter-elegy",
+    "category": "vehicles",
+    "title": "Drifter Elegy: the ready-made drift car",
+    "summary": "A one-off Annis Elegy '90 set up for drifting, parked in a garage at Gellhorn International Raceway. Its drift chassis slides into deep angles far more easily than a normal Elegy, at the cost of grip.",
+    "steps": [
+      "Find it in a garage at Gellhorn International Raceway. It uses an ordinary key, so you don't need the Key Cloner.",
+      "It has a standard tracker: register it at a Pay 'n' Spray ($14,250) to keep it and modify it. Sold stolen, it fetches about $2,375, depending on its condition.",
+      "Its specialist mod shop is Vice Auto Customs (tuners).",
+      "GTABase's ratings: Speed 7.1, Acceleration 7.0, Asphalt Handling 2.4 (a normal Elegy has 4.8), Off-Road Handling 2.2, Strength 3.7.",
+      "It's one of the Street Racer standout vehicles, listed in the Standout tab of the Progress menu."
+    ],
+    "facts": [
+      {
+        "label": "Register",
+        "value": "$14,250"
+      },
+      {
+        "label": "Sells for (stolen)",
+        "value": "About $2,375"
+      },
+      {
+        "label": "Specialist shop",
+        "value": "Vice Auto Customs"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "GTABase",
+        "title": "Drifter Elegy: GTA 6 Standout Location & How To Get",
+        "url": "https://www.gtabase.com/gta-6/vehicles/drifter-elegy",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "where": "A garage at Gellhorn International Raceway",
+    "needs": [
+      "$14,250 to register it"
+    ],
+    "play": {
+      "time": "quick",
+      "moods": [
+        "explore",
+        "challenge"
+      ]
+    }
   },
   {
     "id": "gta-vi:entry:vehicles-standout-bikes",
@@ -14941,6 +15131,81 @@
     "reward": "Cash and race rewards"
   },
   {
+    "id": "gta-vi:entry:fun-race-prep",
+    "gameId": "gta-vi",
+    "slug": "fun-race-prep",
+    "category": "fun",
+    "title": "Get a vehicle race-ready, and pick the right one for each race",
+    "summary": "Register it, take it to its specialist shop, buy the performance upgrades and add nitrous. Then match the vehicle to the course: tuned sports bikes for tarmac trials, tuned dirt bikes for mud, buggies for dirt ovals.",
+    "steps": [
+      "Use a vehicle you own. A stolen one must be registered at a Pay 'n' Spray before you can modify it.",
+      "Go to its specialist shop (blue wrench on the map icon) for the full upgrade list and buy the Performance upgrades. Kits such as Pro Build or Racing Build - Elite fit a whole package at once.",
+      "Add Nitrous Boost ($5,000, under Performance > Boost). PowerPyx says it's the upgrade that matters most in timed races.",
+      "Tarmac trials: PowerPyx recommends a fully tuned Nagasaki SFB 1000 sports bike, often parked on the street in Ocean Beach, upgraded at Two Wheel Fury Motorsport.",
+      "Mud club trials: a fully tuned Maibatsu Sanchez dirt bike from Dirt Merchants in Port Gellhorn. Boone Speedway: the off-road buggies parked outside are fast enough for gold.",
+      "Your first street race (Chapter 3, Salton): Push Square picks the Chavos XS from the three cars on offer. First place pays $3,000.",
+      "Gold in 10 of the 13 Race Challenges counts toward 100%, so you can skip the three you like least."
+    ],
+    "facts": [
+      {
+        "label": "Race Challenges",
+        "value": "13"
+      },
+      {
+        "label": "Golds for 100%",
+        "value": "10"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Race Challenge Locations & Gold Medals",
+        "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GTABase",
+        "title": "All GTA 6 Mod Shop Locations",
+        "url": "https://www.gtabase.com/gta-6/map/?feature=vehicle-mod-shop",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "GTABase",
+        "title": "How to Use Nitrous Boost in GTA 6 and Install It at a Mod Shop",
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-use-nitrous-boost-in-gta-6-and-install-it-at-a-mod-shop",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Join a Street Race (Yago) Walkthrough",
+        "url": "https://www.pushsquare.com/guides/gta-6-join-a-street-race-yago-walkthrough",
+        "checkedAt": "2026-12-13",
+        "supports": "First street race: car pick and prize"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "needs": [
+      "Cash for upgrades",
+      "A vehicle you own"
+    ],
+    "reward": "Faster times and gold medals toward 100%",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "challenge"
+      ]
+    }
+  },
+  {
     "id": "gta-vi:entry:fun-arcades-and-sports",
     "gameId": "gta-vi",
     "slug": "fun-arcades-and-sports",
@@ -15535,6 +15800,89 @@
         "xbox": "D-pad Up",
         "press": "hold",
         "when": "In a vehicle"
+      }
+    ]
+  },
+  {
+    "id": "gta-vi:entry:controls-nitrous-boost",
+    "gameId": "gta-vi",
+    "slug": "controls-nitrous-boost",
+    "category": "controls",
+    "title": "Nitrous boost: fit it, then hold the horn button while accelerating",
+    "summary": "Nitrous is a $5,000 Performance upgrade for cars and motorcycles. Once it's fitted, hold L3 / LS while you accelerate. A blue meter by the minimap shows what's left, and it refills on its own.",
+    "steps": [
+      "At a mod shop that works on your vehicle: Performance, then Boost, then Nitrous Boost.",
+      "It only fires while you're accelerating. Pressing L3 / LS without accelerating just sounds the horn.",
+      "Rather tap than hold? Settings > Gameplay > Nitrous: switch Hold to Press.",
+      "Blue flames and a blue tint on the screen mean it's on. Crashing at nitrous speed can hurt your character.",
+      "In timed races, PowerPyx found nitrous makes the biggest difference of any upgrade."
+    ],
+    "facts": [
+      {
+        "label": "Price",
+        "value": "$5,000 (GTA+ may discount it)"
+      },
+      {
+        "label": "Works on",
+        "value": "Cars and motorcycles"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "none",
+    "details": null,
+    "verification": "confirmed",
+    "sources": [
+      {
+        "publisher": "GTABase",
+        "title": "How to Use Nitrous Boost in GTA 6 and Install It at a Mod Shop",
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-use-nitrous-boost-in-gta-6-and-install-it-at-a-mod-shop",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Race Challenge Locations & Gold Medals",
+        "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Controls Guide",
+        "url": "https://www.ign.com/wikis/gta-6/Controls_Guide",
+        "checkedAt": "2026-12-07",
+        "supports": "Handbrake and horn/nitrous buttons"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "where": "Any mod shop that works on your vehicle",
+    "needs": [
+      "$5,000"
+    ],
+    "play": {
+      "time": "quick",
+      "moods": [
+        "chaos"
+      ]
+    },
+    "controls": [
+      {
+        "action": "Nitrous boost",
+        "ps5": "L3",
+        "xbox": "LS",
+        "press": "hold",
+        "when": "While accelerating",
+        "note": "Can be changed to Press in Settings > Gameplay"
+      },
+      {
+        "action": "Horn",
+        "ps5": "L3",
+        "xbox": "LS",
+        "press": "tap",
+        "when": "Driving, not accelerating"
       }
     ]
   },

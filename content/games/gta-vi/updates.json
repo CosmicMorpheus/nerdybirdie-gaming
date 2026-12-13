@@ -3,6 +3,16 @@
   "updates": [
     {
       "date": "2026-12-13",
+      "title": "Cars: mods, racing and drifting",
+      "items": [
+        "New: how mod shops work, including which of the 14 is your car's specialist, what to do before you spend money, and which shops only work on bikes.",
+        "New: how to fit and use nitrous, and how to get a car or bike race-ready, with the vehicle guides recommend for each kind of race.",
+        "New: how drifting works (handbrake, handling, drift tires) and where to find the Drifter Elegy, a car built for it.",
+        "Search now understands \"tuning\", \"modding\", \"upgrades\", \"NOS\" and \"sliding\"."
+      ]
+    },
+    {
+      "date": "2026-12-13",
       "title": "Easier to find things",
       "items": [
         "Search understands more ways of asking: \"scuba gear\", \"diving equipment\" and \"boats\" now find what you meant, small typos get a \"Did you mean\", and when nothing matches it tells you why and where to look next.",

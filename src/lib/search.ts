@@ -66,6 +66,10 @@ const SYNONYMS: readonly string[][] = [
   ['clothes', 'outfit', 'clothing'],
   ['settings', 'options'],
   ['controls', 'buttons', 'controller'],
+  ['mod', 'modify', 'modding', 'mods', 'tune', 'tuning', 'upgrade', 'customize', 'customise', 'customization'],
+  ['nitrous', 'nos'],
+  ['drift', 'drifting', 'slide', 'sliding', 'sideways'],
+  ['race', 'racing', 'racer'],
 ];
 const SYN = new Map<string, string[]>();
 for (const g of SYNONYMS) {

@@ -29,7 +29,7 @@ test('not set up yet: Updates explains, the vehicles guide shows nothing extra',
   await expect(page.getByText("Daily source checks haven't started yet")).toBeVisible();
   await page.goto(R + '/games/gta-vi/guides/vehicles/');
   await hydrated(page);
-  await expect(page.getByRole('checkbox', { name: /Elegy/ })).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Venturas BLVD Elegy/ })).toBeVisible();
   await expect(page.locator('.disc')).toHaveCount(0);
 });
 
@@ -71,7 +71,7 @@ test('vehicles guide: same source, filtered by section, saved progress untouched
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.getByText('title hidden (spoiler-safe)')).toBeVisible();
   expect(seen.some((q) => q.includes('category=vehicles'))).toBe(true);
-  await expect(page.getByRole('checkbox', { name: /Elegy/ })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: /Venturas BLVD Elegy/ })).toBeChecked();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('nbg:progress')!));
   expect(Object.keys(saved.contexts['gta-vi|guides'].completed)).toEqual(['gta-vi:entry:gta-plus-elegy']);
   expect(JSON.stringify(saved)).not.toContain(item.id);
