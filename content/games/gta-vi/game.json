@@ -129,6 +129,41 @@
       "blurb": "Credited videos we've checked and found useful."
     }
   ],
+  "endingPrep": {
+    "fromChapter": 5,
+    "title": "Ready for the finale?",
+    "intro": "Four things decide your ending, and you can prepare them all before the point of no return. Tick each one off as you get it; the two guide entries below explain how.",
+    "items": [
+      {
+        "id": "relationship",
+        "label": "Jason and Lucia's relationship is at the top level, \"Hot Together\" (GamesRadar says level 3 of 4 can be enough)"
+      },
+      {
+        "id": "profile-jason",
+        "label": "Jason's criminal profile is Professional (GamesRadar says Hardened also works)"
+      },
+      {
+        "id": "profile-lucia",
+        "label": "Lucia's criminal profile is Professional (GamesRadar says Hardened also works)"
+      },
+      {
+        "id": "savings",
+        "label": "$2,000,000 in Family Savings: savings, not cash in your pocket"
+      },
+      {
+        "id": "fee",
+        "label": "$150,000 ready for the fee you pay before the last two missions"
+      },
+      {
+        "id": "save",
+        "label": "A manual save made before Protective Custody (the point of no return)"
+      }
+    ],
+    "guideSlugs": [
+      "ch5-how-to-steer-your-ending",
+      "ch5-before-the-finale"
+    ]
+  },
   "goalHubs": [
     {
       "id": "fun-tonight",

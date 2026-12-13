@@ -115,6 +115,21 @@ describe('entries', () => {
     }
     expect(validateGameBundle({ ...clone(fxGame), goalHubs: [hub('a', [sec])] }, fxObjectives, P).game.goalHubs).toHaveLength(1);
   });
+  it('stat boosts and finale prep: real data is tagged, and bad prep is rejected', () => {
+    const b = validateGameBundle(realGame, realObjectives, P, realEntries, realVideos);
+    expect(b.entries.filter((e) => e.statBoosts).map((e) => e.slug).sort()).toEqual(
+      ['secret-brainwashing', 'secret-final-flush', 'secret-hell-hole', 'secret-mushroom-trip', 'side-iguana-cull', 'side-mckittrick-farm', 'side-ufo-abduction']);
+    expect(b.game.endingPrep?.fromChapter).toBe(5);
+    const bad = clone(realGame) as any;
+    bad.endingPrep.guideSlugs = ['no-such-entry'];
+    expect(() => validateGameBundle(bad, realObjectives, P, realEntries, realVideos)).toThrow(/no-such-entry/);
+    const dup = clone(realGame) as any;
+    dup.endingPrep.items.push({ ...dup.endingPrep.items[0] });
+    expect(() => validateGameBundle(dup, realObjectives, P, realEntries, realVideos)).toThrow(/duplicate item/);
+    const es = clone(realEntries) as any[];
+    es[0].statBoosts = ['charisma'];
+    expect(() => validateGameBundle(realGame, realObjectives, P, es, realVideos)).toThrow();
+  });
   it('rejects a malformed YouTube id', () => {
     const vs = clone(fxVideos) as any[];
     vs[0].youtubeId = 'https://youtu.be/x';

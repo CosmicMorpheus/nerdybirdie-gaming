@@ -173,6 +173,61 @@ test('goal hubs group the quest board without changing any section link', async 
   await expect(page.locator('h3.hub-h3 a').first()).toHaveAttribute('href', '/games/gta-vi/guides/#goal-fun-tonight');
 });
 
+test('@phone Tonight planner: a plan that fits the time, tick, favorite, remembered, shuffle, clear', async ({ page }) => {
+  await page.goto(REAL + '/');
+  const t = page.locator('section.tonight');
+  await expect(t.getByRole('heading', { name: 'Tonight in GTA VI' })).toBeVisible();
+  await t.getByRole('button', { name: '30 minutes' }).click();
+  await expect(t.locator('.plan-head')).toHaveText(/About 30 minutes · 0 of 2 done/i);
+  await t.getByRole('button', { name: 'About an hour' }).click();
+  const items = t.locator('.plan-item');
+  const n = await items.count();
+  expect(n).toBeGreaterThan(0);
+  expect(n).toBeLessThanOrEqual(3);
+  for (const a of await items.getByRole('link', { name: /Open the guide/ }).all()) await expect(a).toHaveAttribute('href', /^\/games\/gta-vi\/guides\/[a-z-]+\/#entry-[a-z0-9-]+$/);
+  const first = await items.first().locator('.title').innerText();
+  await items.first().locator('.check').check();
+  await expect(t.locator('.plan-head')).toHaveText(new RegExp(`1 of ${n} done`, 'i'));
+  await items.nth(0).getByRole('button', { name: /Save to favorites/ }).click();
+  await expect(items.nth(0).getByRole('button', { name: /Saved/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(t.locator('.plan-item').first().locator('.title')).toHaveText(first);
+  await expect(t.locator('.plan-item').first().locator('.check')).toBeChecked();
+  await t.getByRole('button', { name: 'Shuffle the plan' }).click();
+  await expect(t.locator('.plan-item .title', { hasText: first })).toHaveCount(0); // done, so never planned again
+  await t.getByRole('button', { name: 'Clear' }).click();
+  await expect(t.locator('.plan-item')).toHaveCount(0);
+  await expect(t).toContainText('tell the guide which chapter you\'re on');
+});
+
+test('@phone My Progress hub: chapter, stat boosts, finale prep gated by chapter, new since last visit', async ({ page }) => {
+  await page.goto(REAL + '/progress/');
+  const hub = page.locator('.hub-page');
+  await expect(hub.locator('#hub-boosts-h')).toHaveText(/Stat boosts earned · 0 of 7/i);
+  await expect(hub.locator('#hub-prep-h')).toHaveText(/^Ready for the finale\?$/i);
+  await expect(hub).toContainText("once you tell us you've reached Chapter 5");
+  await expect(hub.locator('#prep-savings')).toHaveCount(0);
+  await expect(hub.locator('#hub-new-h')).toHaveText(/Latest in the guide/i);
+  await hub.locator('.story-ask').getByRole('button', { name: 'Chapter 2', exact: true }).click();
+  await expect(hub.locator('#hub-boosts-h')).toHaveText(/0 of 6/);
+  await expect(hub).toContainText('1 more opens up in later chapters');
+  // Tick a boost here: it's the same tick as in the guide.
+  await hub.locator('#boost-secret-hell-hole').check();
+  await expect(hub.locator('#hub-boosts-h')).toHaveText(/1 of 6/);
+  await hub.locator('.story-line').getByRole('button', { name: /Change/ }).click();
+  await hub.locator('.story-ask').getByRole('button', { name: 'Chapter 5' }).click();
+  await expect(hub.locator('#hub-prep-h')).toHaveText(/0 of 6/);
+  await hub.locator('#prep-savings').check();
+  await expect(hub.locator('#hub-prep-h')).toHaveText(/1 of 6/);
+  await expect(hub.getByRole('link', { name: /How to steer your ending/ })).toHaveAttribute('href', '/games/gta-vi/guides/walkthrough/#entry-ch5-how-to-steer-your-ending');
+  await page.reload();
+  await expect(hub.locator('#prep-savings')).toBeChecked();
+  await expect(hub.locator('#hub-new-h')).toHaveText(/New in the guide since your last visit/i);
+  await expect(hub).toContainText('Nothing new since your last visit');
+  await page.goto(REAL + '/games/gta-vi/guides/secrets/#entry-secret-hell-hole');
+  await expect(page.locator('#e-secret-hell-hole')).toBeChecked();
+});
+
 test('real guide entries: every entry cites a source with a check date', async ({ page }) => {
   await page.goto(REAL + '/games/gta-vi/guides/tips/');
   const entries = page.locator('li.entry');

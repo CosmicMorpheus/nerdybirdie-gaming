@@ -86,6 +86,20 @@ export const Game = z.strictObject({
    * "Play the story"…). Sections keep their own pages and URLs; a section belongs to at most one hub, and any section
    * left out shows under "More guides". `tools` adds links to the game's other tools (achievements tracker, map).
    */
+  /**
+   * "Ready for the finale?" on My Progress: a self-check the player ticks (saved with their progress as
+   * `<game>:check:ending-<id>`). Shown only once the player says they've reached `fromChapter`, so it never spoils
+   * earlier chapters. `guideSlugs` link to the entries that explain each point; every label must be supported there.
+   */
+  endingPrep: z
+    .strictObject({
+      fromChapter: z.number().int().positive(),
+      title: z.string().min(1),
+      intro: z.string().min(1),
+      items: z.array(z.strictObject({ id: slug, label: z.string().min(1) })).min(1),
+      guideSlugs: z.array(slug).min(1),
+    })
+    .optional(),
   goalHubs: z
     .array(z.strictObject({ id: slug, label: z.string().min(1), blurb: z.string().min(1), categoryIds: z.array(slug).min(1), tools: z.array(z.enum(['achievements', 'map'])).optional() }))
     .optional(),
@@ -238,8 +252,11 @@ export const Entry = z.strictObject({
   controls: z.array(ControlRow).optional(),
   /** Only some platforms (e.g. a DualSense feature). Leave out when it applies to every platform the game is on. */
   platformIds: z.array(slug).min(1).optional(),
+  /** Stats this entry permanently increases, for "Stat boosts earned" on My Progress. Only what its sources say. */
+  statBoosts: z.array(z.enum(['health', 'stamina', 'focus'])).min(1).optional(),
 });
 export type Entry = z.infer<typeof Entry>;
+export const STAT_LABEL = { health: 'Health', stamina: 'Stamina', focus: 'Focus' } as const;
 
 /**
  * A creator video (YouTube, Twitch or TikTok). One record per video, with a separate start time ("moment")

@@ -9380,7 +9380,10 @@
         "money",
         "chaos"
       ]
-    }
+    },
+    "statBoosts": [
+      "stamina"
+    ]
   },
   {
     "id": "gta-vi:entry:side-street-racer",
@@ -12847,7 +12850,12 @@
         "explore"
       ]
     },
-    "reward": "Permanent boost to Health, Stamina and Focus"
+    "reward": "Permanent boost to Health, Stamina and Focus",
+    "statBoosts": [
+      "health",
+      "stamina",
+      "focus"
+    ]
   },
   {
     "id": "gta-vi:entry:side-gellhorns-missing-tourists",
@@ -13003,7 +13011,10 @@
     "needs": [
       "$250 to bet"
     ],
-    "reward": "Permanent Focus boost"
+    "reward": "Permanent Focus boost",
+    "statBoosts": [
+      "focus"
+    ]
   },
   {
     "id": "gta-vi:entry:exploration-ahol-street-art",
@@ -13825,7 +13836,10 @@
       ]
     },
     "where": "SE shore of Lake Tallaloko, Lummox County",
-    "reward": "Permanent stamina boost and a tattoo"
+    "reward": "Permanent stamina boost and a tattoo",
+    "statBoosts": [
+      "stamina"
+    ]
   },
   {
     "id": "gta-vi:entry:secret-hell-hole",
@@ -13923,7 +13937,10 @@
       "Night (around midnight)",
       "Weapons and armour"
     ],
-    "reward": "Permanent health boost, a unique shotgun, clothes and a van"
+    "reward": "Permanent health boost, a unique shotgun, clothes and a van",
+    "statBoosts": [
+      "health"
+    ]
   },
   {
     "id": "gta-vi:entry:secret-capri-pentagram",
@@ -14127,7 +14144,10 @@
     "needs": [
       "Phone (WAiNK app)"
     ],
-    "reward": "Permanent max stamina boost"
+    "reward": "Permanent max stamina boost",
+    "statBoosts": [
+      "stamina"
+    ]
   },
   {
     "id": "gta-vi:entry:secret-frampton-bunker",
@@ -14340,7 +14360,10 @@
       "Chapter 3 reached",
       "President's Bunker trail finished"
     ],
-    "reward": "Permanent Focus boost, a unique pistol and a tattoo"
+    "reward": "Permanent Focus boost, a unique pistol and a tattoo",
+    "statBoosts": [
+      "focus"
+    ]
   },
   {
     "id": "gta-vi:entry:secret-marbelle-hotel",

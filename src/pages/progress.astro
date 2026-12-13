@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProgressManager from '../islands/ProgressManager';
+import ProgressHub from '../islands/ProgressHub';
 import { GUIDES_CONTEXT, MAP_CONTEXT } from '../lib/progress/contexts';
-import { games, getPlatform, mapData, publicEntries, publicObjectives, trackablePinIds } from '../lib/content/load';
+import { games, getPlatform, mapData, publicEntries, publicObjectives, trackablePinIds, updatesFor } from '../lib/content/load';
 import { contextKey } from '../lib/progress/model';
 const game = games[0]!;
 const contexts = games.flatMap((g) => {
@@ -15,11 +16,24 @@ const contexts = games.flatMap((g) => {
 }).concat(games.map((g) => ({ key: contextKey(g.id, GUIDES_CONTEXT), label: `${g.shortTitle} · guide entries`, href: `/games/${g.id}/guides/`, objectiveIds: publicEntries(g.id).map((e) => e.id) })))
   .concat(games.filter((g) => mapData(g.id)).map((g) => ({ key: contextKey(g.id, MAP_CONTEXT), label: `${g.shortTitle} · map finds`, href: `/games/${g.id}/map/`, objectiveIds: trackablePinIds(g.id) })));
 const entries = publicEntries(game.id);
+// The hub: story chapter, guide %, stat boosts, finale prep (chapter-gated) and what's new. Spoiler-safe fields only.
+const guidesHref = `/games/${game.id}/guides/`;
+const hub = {
+  gameId: game.id, gameName: game.shortTitle, guidesHref,
+  chapters: entries.reduce((m, e) => Math.max(m, e.chapter ?? 0), 0),
+  entryIds: entries.map((e) => e.id),
+  boosts: entries.filter((e) => e.statBoosts).map((e) => ({ id: e.id, slug: e.slug, category: e.category, title: e.title, chapter: e.chapter, verification: e.verification, stats: e.statBoosts! })),
+  endingPrep: game.endingPrep ?? null,
+  prepLinks: (game.endingPrep?.guideSlugs ?? []).map((sl) => entries.find((e) => e.slug === sl)).filter((e) => !!e)
+    .map((e) => ({ href: `${guidesHref}${e!.category}/#entry-${e!.slug}`, title: e!.title })),
+  updates: updatesFor(game.id).slice(0, 12),
+};
 const sections = game.guideCategories.map((c) => ({ label: c.label, href: `/games/${game.id}/guides/${c.id}/`, entryIds: entries.filter((e) => e.category === c.id).map((e) => e.id) }));
 ---
 <Base title="My progress" current="progress" description="Your saved progress, by section, with backup and restore. No sign-up needed.">
   <div class="wrap narrow">
     <h1>My progress</h1>
+    <ProgressHub client:load {...hub} />
     <aside class="notice account" aria-labelledby="acct-h">
       <h2 id="acct-h" class="hud-label">Where your progress is saved</h2>
       <p>Saved <strong>in this browser on this device</strong>, with no account. To keep playing somewhere else, use

@@ -141,6 +141,13 @@ export function validateGameBundle(
   }
 
   const entryIds = new Set(entries.map((e) => e.id));
+  if (game.endingPrep) {
+    const ids = game.endingPrep.items.map((i) => i.id);
+    if (new Set(ids).size !== ids.length) problems.push('endingPrep: duplicate item id');
+    // Checked only when the entries are loaded with the game (the real bundle), so a game-only check still passes.
+    if (entries.length) for (const sl of game.endingPrep.guideSlugs)
+      if (!entries.some((e) => e.slug === sl)) problems.push(`endingPrep: guide entry ${sl} doesn't exist`);
+  }
   for (const v of videos) for (const m of v.moments) {
     const ok = m.target.includes(':entry:') ? entryIds.has(m.target) : mapPinIds.size === 0 || mapPinIds.has(m.target);
     if (!ok) problems.push(`video ${v.id}: moment target ${m.target} doesn't exist`);
