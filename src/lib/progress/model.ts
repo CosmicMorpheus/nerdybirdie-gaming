@@ -1,4 +1,5 @@
 import { DEFAULT_SPOILER_MODE, isSpoilerMode, type SpoilerMode } from '../spoilers';
+import { isStoryPos, type StoryPos } from '../story';
 
 export const SCHEMA_VERSION = 2;
 export const STORAGE_KEY = 'nbg:progress';
@@ -25,7 +26,8 @@ export interface Progress {
   schemaVersion: typeof SCHEMA_VERSION;
   /** key: `${gameId}|${platformId}` */
   contexts: Record<string, ContextProgress>;
-  prefs: { spoilerMode: SpoilerMode; platformByGame: Record<string, string>; resume: Resume | null; map: MapState };
+  /** storyByGame: "Where are you in the story?" per game (lib/story). Added without a schema bump: older versions just drop it. */
+  prefs: { spoilerMode: SpoilerMode; platformByGame: Record<string, string>; storyByGame: Record<string, StoryPos>; resume: Resume | null; map: MapState };
   updatedAt: string;
 }
 
@@ -35,7 +37,7 @@ export function emptyProgress(): Progress {
   return {
     schemaVersion: SCHEMA_VERSION,
     contexts: {},
-    prefs: { spoilerMode: DEFAULT_SPOILER_MODE, platformByGame: {}, resume: null, map: { view: null, filters: null, pin: null } },
+    prefs: { spoilerMode: DEFAULT_SPOILER_MODE, platformByGame: {}, storyByGame: {}, resume: null, map: { view: null, filters: null, pin: null } },
     updatedAt: new Date(0).toISOString(),
   };
 }
@@ -89,6 +91,9 @@ export function migrate(raw: unknown): MigrateResult {
     if (isObj(raw.prefs.platformByGame))
       for (const [g, p] of Object.entries(raw.prefs.platformByGame))
         if (typeof p === 'string' && /^[a-z0-9-]+$/.test(g) && /^[a-z0-9-]+$/.test(p)) out.prefs.platformByGame[g] = p;
+    if (isObj(raw.prefs.storyByGame))
+      for (const [g, v] of Object.entries(raw.prefs.storyByGame))
+        if (/^[a-z0-9-]+$/.test(g) && isStoryPos(v)) out.prefs.storyByGame[g] = v;
     const r = raw.prefs.resume;
     // Same-site paths only: blocks //host, /\\host and control characters browsers would normalise into another site.
     if (isObj(r) && typeof r.href === 'string' && /^\/(?![\/\\])[\w\-./?=&,%#~]*$/.test(r.href) && typeof r.label === 'string' && typeof r.at === 'string')
@@ -160,6 +165,7 @@ export function setPrefs(p: Progress, prefs: Partial<Progress['prefs']>, now = n
       ...p.prefs,
       ...prefs,
       platformByGame: { ...p.prefs.platformByGame, ...(prefs.platformByGame ?? {}) },
+      storyByGame: { ...p.prefs.storyByGame, ...(prefs.storyByGame ?? {}) },
       map: { ...p.prefs.map, ...(prefs.map ?? {}) },
     },
     updatedAt: now.toISOString(),

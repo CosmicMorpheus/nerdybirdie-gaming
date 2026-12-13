@@ -1,4 +1,5 @@
 import type { Mood, PlayTime } from './content/schema';
+import { isLaterChapter, type StoryPos } from './story';
 
 /** What the "What should I do next?" picker needs from an entry. Spoiler-free fields only. */
 export interface Suggestable {
@@ -6,6 +7,8 @@ export interface Suggestable {
   play?: { time: PlayTime; moods: Mood[] };
   /** Only some platforms; absent = every platform. */
   platformIds?: string[];
+  /** The chapter it belongs to, if any: skipped while the player hasn't reached it. */
+  chapter?: number | null;
 }
 
 /** "I have 15 minutes", "I have an hour", or "Give me something random" (any length). */
@@ -21,6 +24,8 @@ export interface PickOptions {
   recent?: readonly string[];
   /** The player's console, if known. Platform-only entries for other consoles are skipped. */
   platformId?: string | null;
+  /** "Where are you in the story?" (lib/story): ideas from later chapters are skipped. */
+  storyPos?: StoryPos;
   /** Injected for tests; defaults to Math.random. */
   random?: () => number;
 }
@@ -39,7 +44,8 @@ export function candidates<T extends Suggestable>(items: readonly T[], o: Omit<P
     && !(e.id in o.completed)
     && fitsTime(e.play.time, o.time)
     && (o.mood === null || e.play.moods.includes(o.mood))
-    && (!e.platformIds || !o.platformId || e.platformIds.includes(o.platformId)));
+    && (!e.platformIds || !o.platformId || e.platformIds.includes(o.platformId))
+    && !isLaterChapter(e.chapter, o.storyPos));
 }
 
 /**

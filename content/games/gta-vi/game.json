@@ -129,6 +129,60 @@
       "blurb": "Credited videos we've checked and found useful."
     }
   ],
+  "goalHubs": [
+    {
+      "id": "fun-tonight",
+      "label": "Fun tonight",
+      "blurb": "Secrets, side jobs and things to do when you just want a good session.",
+      "categoryIds": [
+        "fun",
+        "secrets",
+        "side-missions"
+      ]
+    },
+    {
+      "id": "story",
+      "label": "Play the story",
+      "blurb": "Mission help chapter by chapter, plus tips that make the main story smoother.",
+      "categoryIds": [
+        "walkthrough",
+        "tips"
+      ]
+    },
+    {
+      "id": "stronger-richer",
+      "label": "Stronger & richer",
+      "blurb": "Earn money, pull off robberies, and find the best weapons and rides.",
+      "categoryIds": [
+        "money",
+        "robberies",
+        "weapons",
+        "vehicles"
+      ]
+    },
+    {
+      "id": "complete",
+      "label": "Go for 100%",
+      "blurb": "Collectibles, exploration and the trackers that count toward 100%.",
+      "categoryIds": [
+        "collectibles",
+        "exploration"
+      ],
+      "tools": [
+        "achievements",
+        "map"
+      ]
+    },
+    {
+      "id": "setup",
+      "label": "Set up",
+      "blurb": "Controls people miss and settings that make the game feel better.",
+      "categoryIds": [
+        "controls",
+        "settings"
+      ]
+    }
+  ],
   "modes": [
     {
       "id": "story",

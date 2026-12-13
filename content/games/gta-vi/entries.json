@@ -14237,7 +14237,7 @@
       "Bring a flashlight: both bunkers are dark. The safe puzzle inside gives you its own code; we don't print safe codes."
     ],
     "facts": [],
-    "chapter": null,
+    "chapter": 3,
     "mode": "story",
     "spoilerLevel": "major",
     "details": {
@@ -14297,7 +14297,7 @@
       "Walking in circles is intended. Answer every red phone and listen closely: the clues matter."
     ],
     "facts": [],
-    "chapter": null,
+    "chapter": 3,
     "mode": "story",
     "spoilerLevel": "major",
     "details": {

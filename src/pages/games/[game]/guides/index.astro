@@ -5,10 +5,16 @@ import { CREW_CALLOUTS } from '../../../../config';
 import GuideBoard from '../../../../islands/GuideBoard';
 import EntryBrowser from '../../../../islands/EntryBrowser';
 import NextUp from '../../../../islands/NextUp';
-import { games, getGame, guidePlatforms, nextUpIdeas, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
+import StoryAsk from '../../../../islands/StoryAsk';
+import { games, getGame, guidePlatforms, mapData, nextUpIdeas, publicEntries, publicObjectives, videosFor, entryMapLinks } from '../../../../lib/content/load';
 export function getStaticPaths() { return games.map((g) => ({ params: { game: g.id } })); }
 const game = getGame(Astro.params.game!);
 const entries = publicEntries(game.id);
+const toolLinks = {
+  ...(publicObjectives(game.id).length ? { achievements: { href: `/games/${game.id}/achievements/`, label: 'Achievements & trophies tracker' } } : {}),
+  ...(mapData(game.id) ? { map: { href: `/games/${game.id}/map/`, label: 'Map' } } : {}),
+};
+const chapters = entries.reduce((m, e) => Math.max(m, e.chapter ?? 0), 0);
 const categories = game.guideCategories.map((c) => ({ ...c, entryIds: entries.filter((e) => e.category === c.id).map((e) => e.id) }));
 ---
 <Base gameId={game.id} title={`${game.shortTitle} guides`} current="guides" description={`Spoiler-safe ${game.title} guide entries you can check off. Every entry lists its sources and when they were checked.`}>
@@ -25,10 +31,11 @@ const categories = game.guideCategories.map((c) => ({ ...c, entryIds: entries.fi
       <span><span class="tag v-theory">◇ Fan theory</span> what players think it means, not confirmed</span>
       <span><span class="tag paid">Paid / optional</span> needs a purchase or subscription</span>
     </p>
+    {chapters > 0 && <StoryAsk client:load gameId={game.id} chapters={chapters} />}
     {nextUpIdeas(game.id).length > 0 && <NextUp client:load gameId={game.id} ideas={nextUpIdeas(game.id)} categories={game.guideCategories} base={`/games/${game.id}/guides/`} />}
-    <GuideBoard client:load gameId={game.id} base={`/games/${game.id}/guides/`} categories={categories} />
+    <GuideBoard client:load gameId={game.id} base={`/games/${game.id}/guides/`} categories={categories} hubs={game.goalHubs} toolLinks={toolLinks} />
     <h2 class="browse-h">Search all guides</h2>
-    <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} platforms={guidePlatforms(game)} modes={game.modes} />
+    <EntryBrowser client:load gameId={game.id} categories={game.guideCategories} entries={entries} videos={videosFor(game.id)} mapLinks={entryMapLinks(game.id, entries)} protectedUrl={`/data/${game.id}/protected.json`} platforms={guidePlatforms(game)} modes={game.modes} askStory={false} />
     <div style="margin-top:32px"><CozmcInline text="Found something? Share it in the community." crew={CREW_CALLOUTS[game.id]} /></div>
   </div>
 </Base>

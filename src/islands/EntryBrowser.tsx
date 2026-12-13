@@ -7,6 +7,8 @@ import { tally } from '../lib/progress/totals';
 import { search } from '../lib/search';
 import { isSpoilerMode, modeAllows, SPOILER_MODES } from '../lib/spoilers';
 import { GUIDES_CONTEXT } from '../lib/progress/contexts';
+import { isLaterChapter } from '../lib/story';
+import StoryChapter from './StoryChapter';
 import { SaveStatus } from './SaveStatus';
 import { StorageNotice } from './StorageNotice';
 import { useProgress } from './useProgress';
@@ -28,6 +30,8 @@ interface Props {
   platforms?: { id: string; label: string; shortLabel: string }[];
   /** Game modes (Story / Online). Unavailable modes explain why when chosen. */
   modes?: Game['modes'];
+  /** Ask "Where are you in the story?" above the list. Off where the page asks it elsewhere (the guide index). */
+  askStory?: boolean;
 }
 /** 'all' = both consoles; 'pc' explains there's no PC version rather than hiding everything. */
 type PlatformChoice = 'all' | 'pc' | string;
@@ -82,7 +86,7 @@ function ControlsTable({ rows, platform, caption }: { rows: ControlRow[]; platfo
 /** Above this many entries, the all-sections view waits for a search or a section instead of listing everything. */
 const COLLAPSE_AT = 40;
 
-export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks = {}, platforms = [], modes = [] }: Props) {
+export default function EntryBrowser({ gameId, categories, entries: builtEntries, videos, protectedUrl, fixedCategory, mapLinks = {}, platforms = [], modes = [], askStory = true }: Props) {
   const state = useProgress();
   const { progress, update, remember, ready } = state;
   const key = contextKey(gameId, GUIDES_CONTEXT);
@@ -100,6 +104,10 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   const [modeFilter, setModeFilter] = useState<'all' | 'story' | 'online'>('all');
   const [activity, setActivity] = useState<'all' | Mood>('all');
   const [favOnly, setFavOnly] = useState(false);
+  // Story progress: entries past the player's chapter are folded away unless they ask, or followed a link to one.
+  const storyPos = progress.prefs.storyByGame[gameId];
+  const [showLater, setShowLater] = useState(false);
+  const [linked, setLinked] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [details, setDetails] = useState<Details | null>(null);
@@ -126,6 +134,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
       setQuery(''); setSpoiler('all'); setVerify('all'); setStatus('all'); setFavOnly(false); setActivity('all'); setModeFilter('all');
       if (!fixedCategory) setCategory(e.category);
       setOpen((o) => new Set(o).add(e.id));
+      setLinked((l) => new Set(l).add(e.id));
       requestAnimationFrame(() => document.getElementById(`entry-${e.slug}`)?.scrollIntoView({ block: 'start' }));
     };
     open();
@@ -175,6 +184,12 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
     }
     return list;
   }, [inSection, spoiler, verify, status, query, ctx, favOnly, activity, modeFilter, platform, modes]);
+  // Split off entries from chapters the player hasn't reached (after the filters, so counts match what they asked for).
+  const isHidden = (e: PublicEntry) => !showLater && isLaterChapter(e.chapter, storyPos) && !linked.has(e.id);
+  const shown = visible.filter((e) => !isHidden(e));
+  const hiddenLater = visible.length - shown.length;
+  const chapters = useMemo(() => entries.reduce((m, e) => Math.max(m, e.chapter ?? 0), 0), [entries]);
+  const hasChapters = inSection.some((e) => e.chapter);
   const moodsHere = useMemo(() => (Object.keys(MOOD_LABEL) as Mood[]).filter((m) => inSection.some((e) => e.play?.moods.includes(m))), [inSection]);
   const chosenMode = modes.find((m) => m.id === modeFilter);
 
@@ -210,7 +225,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
                         {e.spoilerLevel !== 'none' && <span class="tag miss">{SPOILER_LABEL[e.spoilerLevel]}</span>}
                         {e.paid && <span class="tag paid" title="Needs a purchase or subscription. Nothing in the game requires it.">Paid / optional</span>}
                         {category === 'all' && !fixedCategory && <span class="tag">{catLabel(e.category)}</span>}
-                        {e.chapter && <span class="tag">Chapter {e.chapter}</span>}
+                        {e.chapter && <span class={`tag${isLaterChapter(e.chapter, storyPos) ? ' ahead' : ''}`}>Chapter {e.chapter}{isLaterChapter(e.chapter, storyPos) ? ' · ahead of you' : ''}</span>}
                         {e.mode === 'online' && <span class="tag">Online</span>}
                         {timing && <span class={`tag ${timing.cls}`} title={timing.hint}>{timing.label}{e.until ? ` · until ${e.until}` : ''}</span>}
                         {e.play && <span class="tag">{PLAY_TIME_LABEL[e.play.time]}</span>}
@@ -289,12 +304,12 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
   const groups = (() => {
     const done = (items: PublicEntry[]) => items.filter((e) => e.id in ctx.completed).length;
     if (allSections) {
-      return categories.map((c) => ({ c, items: visible.filter((e) => e.category === c.id) })).filter((g) => g.items.length)
+      return categories.map((c) => ({ c, items: shown.filter((e) => e.category === c.id) })).filter((g) => g.items.length)
         .map(({ c, items }) => ({ anchor: `sec-${c.id}`, label: c.label, items, done: done(items) }));
     }
-    const keys = [...new Set(visible.map((e) => e.chapter ?? 0))].sort((x, y) => x - y);
+    const keys = [...new Set(shown.map((e) => e.chapter ?? 0))].sort((x, y) => x - y);
     return keys.map((k) => {
-      const items = visible.filter((e) => (e.chapter ?? 0) === k);
+      const items = shown.filter((e) => (e.chapter ?? 0) === k);
       return { anchor: k ? `ch-${k}` : 'ch-any', label: k ? `Chapter ${k}` : 'Any chapter', items, done: done(items) };
     });
   })();
@@ -325,6 +340,7 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
         </label>
       </div>
       <StorageNotice state={state} />
+      {askStory && hasChapters && <StoryChapter gameId={gameId} chapters={chapters} state={state} />}
 
       {inSection.length === 0 ? (
         <div class="empty" role="status">
@@ -410,6 +426,15 @@ export default function EntryBrowser({ gameId, categories, entries: builtEntries
               <ul class="list entry-list">{g.items.map(renderEntry)}</ul>
             </section>
           ))}
+          {hiddenLater > 0 && (
+            <div class="notice later-note" role="status">
+              <p>{shown.length === 0 ? 'Everything here is from chapters you haven\'t reached yet: ' : ''}{hiddenLater} {hiddenLater === 1 ? 'entry' : 'entries'} from Chapter {(storyPos as number) + 1} onwards {hiddenLater === 1 ? 'is' : 'are'} hidden, so nothing ahead of you is spoiled.</p>
+              <button type="button" class="linkish" onClick={() => setShowLater(true)}>Show {hiddenLater === 1 ? 'it' : 'them'} anyway</button>
+            </div>
+          )}
+          {showLater && typeof storyPos === 'number' && visible.some((e) => isLaterChapter(e.chapter, storyPos)) && (
+            <p class="notice later-note" role="status">Showing later chapters too. <button type="button" class="linkish" onClick={() => setShowLater(false)}>Hide them again</button></p>
+          )}
           </>)}
           {!idle && visible.length === 0 && !(chosenMode && !chosenMode.available) && <p class="empty">{favOnly && !ctx.bookmarks.length
             ? 'No favorites yet. Tap ☆ on any entry to keep it here.'

@@ -12,7 +12,8 @@ export const GET: APIRoute = () => {
     for (const e of publicEntries(g.id)) {
       // Spoiler-free fields only (never `details`).
       const cat = g.guideCategories.find((c) => c.id === e.category)?.label ?? '';
-      docs.push({ id: e.id, title: e.title, text: `${cat} · ${e.summary}`, url: `/games/${g.id}/guides/${e.category}/#entry-${e.slug}`, kind: cat || 'Guide', game: g.shortTitle });
+      docs.push({ id: e.id, title: e.title, text: `${cat} · ${e.summary}`, url: `/games/${g.id}/guides/${e.category}/#entry-${e.slug}`, kind: cat || 'Guide', game: g.shortTitle,
+        gameId: g.id, ...(e.chapter ? { chapter: e.chapter } : {}) });
     }
     for (const o of publicObjectives(g.id)) {
       const platforms = o.platformIds.map((p) => getPlatform(p).shortLabel).join(', ');

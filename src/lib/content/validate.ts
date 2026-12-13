@@ -55,6 +55,18 @@ export function validateGameBundle(
     for (const s of p.sourceIds) if (!sourceIds.has(s)) problems.push(`platform ${p.platformId}: unknown source ${s}`);
   }
   for (const s of game.availability.sourceIds) if (!sourceIds.has(s)) problems.push(`availability: unknown source ${s}`);
+  const guideIds = new Set(game.guideCategories.map((c) => c.id));
+  const hubIds = new Set<string>();
+  const inHub = new Map<string, string>();
+  for (const h of game.goalHubs ?? []) {
+    if (hubIds.has(h.id)) problems.push(`goal hub ${h.id}: duplicate id`);
+    hubIds.add(h.id);
+    for (const c of h.categoryIds) {
+      if (!guideIds.has(c)) problems.push(`goal hub ${h.id}: unknown guide section ${c}`);
+      else if (inHub.has(c)) problems.push(`goal hub ${h.id}: guide section ${c} is already in hub ${inHub.get(c)}`);
+      else inHub.set(c, h.id);
+    }
+  }
   for (const m of game.modes ?? []) {
     for (const s of m.sourceIds) if (!sourceIds.has(s)) problems.push(`mode ${m.id}: unknown source ${s}`);
     if (!m.available && (!m.note || !m.sourceIds.length || !m.checkedAt))

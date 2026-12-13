@@ -33,7 +33,7 @@ export function syncMerge(a: Progress, b: Progress): Progress {
   return {
     ...newer,
     contexts,
-    prefs: { ...older.prefs, ...newer.prefs, platformByGame: { ...older.prefs.platformByGame, ...newer.prefs.platformByGame }, map: newer.prefs.map },
+    prefs: { ...older.prefs, ...newer.prefs, platformByGame: { ...older.prefs.platformByGame, ...newer.prefs.platformByGame }, storyByGame: { ...older.prefs.storyByGame, ...newer.prefs.storyByGame }, map: newer.prefs.map },
     updatedAt: new Date(Math.max(t(a.updatedAt), t(b.updatedAt), 0)).toISOString(),
   };
 }
@@ -60,7 +60,7 @@ export function mergeGuestIntoAccount(account: Progress, guest: Progress, now = 
     contexts[key] = { completed, unchecked: { ...a.unchecked }, bookmarks: [...new Set([...a.bookmarks, ...g.bookmarks])], notes: { ...g.notes, ...a.notes } };
   }
   return {
-    merged: { ...account, contexts, prefs: { ...guest.prefs, ...account.prefs, platformByGame: { ...guest.prefs.platformByGame, ...account.prefs.platformByGame } }, updatedAt: now.toISOString() },
+    merged: { ...account, contexts, prefs: { ...guest.prefs, ...account.prefs, platformByGame: { ...guest.prefs.platformByGame, ...account.prefs.platformByGame }, storyByGame: { ...guest.prefs.storyByGame, ...account.prefs.storyByGame } }, updatedAt: now.toISOString() },
     added,
     conflictsKept,
   };

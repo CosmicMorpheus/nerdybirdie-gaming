@@ -141,7 +141,7 @@
 .quest.locked { background: transparent; border-style: dashed; box-shadow: none; }
 .quest header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .quest header .badge-px, .quest header .stamp { white-space: nowrap; flex: none; }
-.quest h2 { font: 700 20px/1.2 'Space Grotesk', var(--body); margin: 0; }
+.quest h2, .quest h3 { font: 700 20px/1.2 'Space Grotesk', var(--body); margin: 0; }
 .quest > p { margin: 6px 0 0; }
 .quest ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .quest li a { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 2px solid var(--vc-line); border-radius: 6px; text-decoration: none; background: #151a28; }
@@ -282,3 +282,27 @@
 .idea .hud-label, .idea .desc, .idea p { margin: 0; }
 .idea-title { margin: 0; font-size: 20px; }
 .search-filters { margin-top: 12px; }
+
+/* "Where are you in the story?" (StoryChapter) and the later-chapters notice in the guide. */
+.story-ask { margin: 0 0 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.story-ask-h { margin: 0; font-size: 1.25rem; }
+.story-ask > p { margin: 0; }
+.story-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.story-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 0 0 16px; }
+.story-line .hud-label { margin: 0 4px 0 0; }
+.linkish { background: none; border: 0; padding: 4px 2px; min-height: 32px; color: var(--vc-sunset); font: 600 15px var(--body);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.linkish:hover { color: var(--vc-pearl); }
+.linkish:focus-visible { outline: 2px solid var(--nb-cyan, #2ee6d6); outline-offset: 2px; border-radius: 4px; }
+.later-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 0; }
+.later-note p { margin: 0; }
+.tag.ahead { border-color: var(--vc-sunset); color: var(--vc-pearl); }
+
+/* Goal hubs on the quest board (GuideBoard with game.json goalHubs). */
+.hub-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.hub-jump .chip { display: inline-flex; align-items: center; text-decoration: none; color: var(--vc-pearl); }
+.hub-jump .chip:hover { border-color: var(--vc-sunset); }
+.hub { margin: 28px 0 0; scroll-margin-top: 90px; }
+.hub-h { margin: 0 0 4px; }
+.hub-blurb { margin: 0 0 14px; max-width: 70ch; }
+.hub-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }

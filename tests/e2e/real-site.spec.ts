@@ -110,6 +110,69 @@ test('@phone GTA VI crew callout: exact copy, central invite, optional, after th
   await expect(page.locator('aside.cz-inline')).toHaveCount(1);
 });
 
+test('@phone story chapter: ask once, hide later chapters, show anyway, remember, deep links still open', async ({ page }) => {
+  const W = REAL + '/games/gta-vi/guides/walkthrough/';
+  await page.goto(W);
+  const ask = page.locator('.story-ask');
+  await expect(ask.getByRole('heading', { name: 'Where are you in the story?' })).toBeVisible();
+  await ask.getByRole('button', { name: 'Chapter 2', exact: true }).click();
+  await expect(ask).toHaveCount(0);
+  await expect(page.locator('.story-line')).toContainText('Up to Chapter 2');
+  await expect(page.locator('h2.chapter-h')).toHaveText([/^Chapter 1/, /^Chapter 2/]);
+  await expect(page.locator('#entry-mission-bird-in-the-hand')).toHaveCount(0);
+  const note = page.locator('.later-note').first();
+  await expect(note).toContainText(/entries from Chapter 3 onwards are hidden/);
+  await note.getByRole('button', { name: /Show them anyway/ }).click();
+  await expect(page.locator('#entry-mission-bird-in-the-hand')).toBeVisible();
+  await expect(page.locator('#entry-mission-bird-in-the-hand .tag.ahead')).toContainText('ahead of you');
+  // Remembered on this device, and the "show anyway" choice is not.
+  await page.reload();
+  await expect(page.locator('.story-line')).toContainText('Up to Chapter 2');
+  await expect(page.locator('#entry-mission-bird-in-the-hand')).toHaveCount(0);
+  // A link straight to a later entry still opens it.
+  await page.goto(W + '#entry-mission-bird-in-the-hand');
+  await expect(page.locator('#entry-mission-bird-in-the-hand')).toBeVisible();
+  // Search and the picker follow it too.
+  await page.goto(REAL + '/search/?q=bird%20in%20the%20hand');
+  await expect(page.locator('.later-note')).toContainText('from story chapters you haven\'t reached');
+  await expect(page.locator('.results li')).toHaveCount(0);
+  await page.locator('.later-note').getByRole('button', { name: /Show it anyway/ }).click();
+  await expect(page.locator('.results li', { hasText: 'Bird in the Hand' })).toBeVisible();
+  // Change it: finished the story shows everything.
+  await page.goto(W);
+  await page.locator('.story-line').getByRole('button', { name: /Change/ }).click();
+  await page.locator('.story-ask').getByRole('button', { name: 'Finished the story' }).click();
+  await expect(page.locator('h2.chapter-h')).toHaveCount(5);
+  await expect(page.locator('.later-note')).toHaveCount(0);
+});
+
+test('@phone story chapter: skipping shows everything, and sections without chapters never ask', async ({ page }) => {
+  await page.goto(REAL + '/games/gta-vi/guides/controls/');
+  await expect(page.locator('li.entry').first()).toBeVisible();
+  await expect(page.locator('.story-ask')).toHaveCount(0);
+  await page.goto(REAL + '/games/gta-vi/guides/walkthrough/');
+  await page.locator('.story-ask').getByRole('button', { name: /Skip: show every chapter/ }).click();
+  await expect(page.locator('.story-line')).toContainText('Showing every chapter');
+  await expect(page.locator('h2.chapter-h')).toHaveCount(5);
+});
+
+test('goal hubs group the quest board without changing any section link', async ({ page }) => {
+  await page.goto(REAL + '/games/gta-vi/guides/');
+  const hubs = ['Fun tonight', 'Play the story', 'Stronger & richer', 'Go for 100%', 'Set up'];
+  await expect(page.locator('h2.hub-h')).toHaveText(hubs);
+  await expect(page.locator('.hub-jump a')).toHaveText(hubs);
+  const inHub = (hub: string) => page.locator('section.hub', { has: page.getByRole('heading', { name: hub, exact: true }) });
+  await expect(inHub('Fun tonight').locator('.quest h3')).toHaveText(['Fun things to do', 'Easter eggs & secrets', 'Optional missions & activities']);
+  await expect(inHub('Play the story').getByRole('link', { name: /Walkthrough/ })).toHaveAttribute('href', '/games/gta-vi/guides/walkthrough/');
+  await expect(inHub('Go for 100%').getByRole('link', { name: /Achievements & trophies tracker/ })).toHaveAttribute('href', '/games/gta-vi/achievements/');
+  await expect(inHub('Go for 100%').getByRole('link', { name: /^Map/ })).toHaveAttribute('href', '/games/gta-vi/map/');
+  await page.locator('.hub-jump a', { hasText: 'Set up' }).click();
+  await expect(page).toHaveURL(/#goal-setup$/);
+  await page.goto(REAL + '/games/gta-vi/');
+  await expect(page.locator('h3.hub-h3')).toHaveText(hubs);
+  await expect(page.locator('h3.hub-h3 a').first()).toHaveAttribute('href', '/games/gta-vi/guides/#goal-fun-tonight');
+});
+
 test('real guide entries: every entry cites a source with a check date', async ({ page }) => {
   await page.goto(REAL + '/games/gta-vi/guides/tips/');
   const entries = page.locator('li.entry');

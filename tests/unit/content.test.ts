@@ -100,6 +100,21 @@ describe('entries', () => {
     expect(online?.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(online?.sourceIds.length).toBeGreaterThan(0);
   });
+  it('goal hubs: every section in the real game is in a known hub, at most once', () => {
+    const g = validateGameBundle(realGame, realObjectives, P).game;
+    const ids = (g.goalHubs ?? []).flatMap((h) => h.categoryIds);
+    expect(g.goalHubs?.map((h) => h.label)).toEqual(['Fun tonight', 'Play the story', 'Stronger & richer', 'Go for 100%', 'Set up']);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(g.guideCategories.some((c) => c.id === id)).toBe(true);
+  });
+  it('goal hubs: rejects an unknown section, a section in two hubs, and a duplicate hub id', () => {
+    const hub = (id: string, categoryIds: string[]) => ({ id, label: id, blurb: 'x', categoryIds });
+    const [sec, sec2] = (fxGame as any).guideCategories.map((c: { id: string }) => c.id);
+    for (const hubs of [[hub('a', ['no-such-section'])], [hub('a', [sec]), hub('b', [sec])], [hub('a', [sec]), hub('a', [sec2])]]) {
+      expect(() => validateGameBundle({ ...clone(fxGame), goalHubs: hubs }, fxObjectives, P)).toThrow();
+    }
+    expect(validateGameBundle({ ...clone(fxGame), goalHubs: [hub('a', [sec])] }, fxObjectives, P).game.goalHubs).toHaveLength(1);
+  });
   it('rejects a malformed YouTube id', () => {
     const vs = clone(fxVideos) as any[];
     vs[0].youtubeId = 'https://youtu.be/x';

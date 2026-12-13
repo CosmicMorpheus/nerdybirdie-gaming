@@ -74,6 +74,7 @@ Optional card fields (all spoiler-free; they show on the card before any reveal,
 `weapons`, `collectibles`, `side-missions`, `videos`. They're set in `game.json` → `guideCategories`.
 
 - **A walkthrough mission:** `"category": "walkthrough"` and `"chapter": 1`. Mission outcomes go in `details` with `spoilerLevel` `major`.
+- **`chapter` hides entries from players who haven't got there.** Players can tell the guide which chapter they're on ("Where are you in the story?", saved on their device). Any entry with a `chapter` higher than theirs is folded away in the guide, search and "What should I do next?" unless they choose to show it. So set `chapter` on anything that only opens up, or would spoil something, from a given chapter (side missions, secrets that need Chapter 3, and so on). Leave it `null` for things available from the start.
 - **A weapon or vehicle:** use `facts` for things like type, location or cost, but only facts a source supports.
 - **A map location:** put the pin id in `mapPinIds` (e.g. `"gta-vi:map:collectible-card-086"`). That turns on "Show on map".
   Pin ids come from the map snapshot (`content/games/gta-vi/map/pins.json`, field `id`).
@@ -149,7 +150,7 @@ Nothing in the page code needs to change. Create `content/games/<new-id>/` with:
 
 | File | Required | Notes |
 |---|---|---|
-| `game.json` | Yes | Copy GTA VI's and change every value. Platforms must be officially confirmed, each with a source. Set `guideStatus` (`coming-soon` / `preview` / `available` / `archived`), `featured` (home page), `access` (`{ "tier": "free" }`; paid tiers fail the build until approved, see `docs/MONETIZATION.md`), optional `platformNote` |
+| `game.json` | Yes | Copy GTA VI's and change every value. Optional `goalHubs` group the guide sections on the quest board (each section in at most one hub; sections left out appear under "More guides"). Platforms must be officially confirmed, each with a source. Set `guideStatus` (`coming-soon` / `preview` / `available` / `archived`), `featured` (home page), `access` (`{ "tier": "free" }`; paid tiers fail the build until approved, see `docs/MONETIZATION.md`), optional `platformNote` |
 | `entries.json` | Yes (can be `[]`) | Ids start with `<new-id>:entry:` |
 | `objectives.json` | Yes (can be `[]`) | Ids start with `<new-id>:` |
 | `videos.json` | Optional | |

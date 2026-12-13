@@ -225,7 +225,7 @@ export function entryMapLinks(gameId: string, entries: { id: string; mapPinIds: 
 export function nextUpIdeas(gameId: string) {
   return publicEntries(gameId).filter((e) => e.play && e.status === 'published').map((e) => ({
     id: e.id, slug: e.slug, category: e.category, title: e.title, summary: e.summary, where: e.where, needs: e.needs,
-    reward: e.reward, play: e.play, platformIds: e.platformIds, spoilerLevel: e.spoilerLevel,
+    reward: e.reward, play: e.play, platformIds: e.platformIds, spoilerLevel: e.spoilerLevel, chapter: e.chapter,
   }));
 }
 

@@ -7,6 +7,9 @@ export interface SearchDoc {
   kind: string;
   /** Game short title, for the Game filter. Absent for site pages. */
   game?: string;
+  /** Guide entries only: the game id and the entry's chapter, so search can respect "Where are you in the story?". */
+  gameId?: string;
+  chapter?: number;
 }
 
 export function normalize(s: string): string {

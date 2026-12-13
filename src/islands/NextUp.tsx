@@ -6,7 +6,7 @@ import { candidates, pickNext, type TimeChoice } from '../lib/suggest';
 import { useProgress } from './useProgress';
 import './tracker.css';
 
-type Idea = Pick<PublicEntry, 'id' | 'slug' | 'category' | 'title' | 'summary' | 'where' | 'needs' | 'reward' | 'play' | 'platformIds' | 'spoilerLevel'>;
+type Idea = Pick<PublicEntry, 'id' | 'slug' | 'category' | 'title' | 'summary' | 'where' | 'needs' | 'reward' | 'play' | 'platformIds' | 'spoilerLevel' | 'chapter'>;
 interface Props {
   gameId: string;
   /** Spoiler-free fields of entries that have a `play` tag. */
@@ -34,6 +34,7 @@ export default function NextUp({ gameId, ideas, categories, base, compact }: Pro
   const key = contextKey(gameId, GUIDES_CONTEXT);
   const ctx = progress.contexts[key] ?? emptyContext();
   const platformId = progress.prefs.platformByGame[gameId] ?? null;
+  const storyPos = progress.prefs.storyByGame[gameId];
   const [time, setTime] = useState<TimeChoice | null>(null);
   const [mood, setMood] = useState<Mood | null>(null);
   const [pick, setPick] = useState<Idea | null>(null);
@@ -46,18 +47,18 @@ export default function NextUp({ gameId, ideas, categories, base, compact }: Pro
   function suggest(t: TimeChoice, m: Mood | null) {
     setTime(t);
     setTried(true);
-    const next = pickNext(ideas, { time: t, mood: m, completed: ctx.completed, recent, platformId });
+    const next = pickNext(ideas, { time: t, mood: m, completed: ctx.completed, recent, platformId, storyPos });
     setPick(next);
     if (next) setRecent((r) => [next.id, ...r.filter((x) => x !== next.id)].slice(0, 8));
   }
-  const left = time ? candidates(ideas, { time, mood, completed: ctx.completed, platformId }).length : null;
+  const left = time ? candidates(ideas, { time, mood, completed: ctx.completed, platformId, storyPos }).length : null;
   const fav = pick ? ctx.bookmarks.includes(pick.id) : false;
   const H = compact ? 'h3' : 'h2';
 
   return (
     <section class="nextup panel" aria-labelledby="nextup-h">
       <H id="nextup-h" class="nextup-h">What should I do next?</H>
-      <p class="small muted">Pick how long you've got. We'll suggest something you haven't checked off yet, spoiler-free.</p>
+      <p class="small muted">Pick how long you've got. We'll suggest something you haven't checked off yet, spoiler-free.{typeof storyPos === 'number' ? ` Only ideas up to Chapter ${storyPos}.` : ''}</p>
       <div class="nextup-times" role="group" aria-label="How much time do you have?">
         {TIMES.map((t) => (
           <button key={t.id} type="button" class={`btn ${t.id === 'any' ? 'btn-quiet' : 'btn-primary'}`} aria-pressed={time === t.id}

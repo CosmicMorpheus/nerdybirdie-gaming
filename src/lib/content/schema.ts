@@ -82,6 +82,14 @@ export const Game = z.strictObject({
   /** Guide sections, in display order (from the original brief's site structure). */
   guideCategories: z.array(Category.extend({ blurb: z.string().min(1) })).min(1),
   /**
+   * Goal hubs on the guide index and game page: guide sections grouped by what the player wants to do ("Fun tonight",
+   * "Play the story"…). Sections keep their own pages and URLs; a section belongs to at most one hub, and any section
+   * left out shows under "More guides". `tools` adds links to the game's other tools (achievements tracker, map).
+   */
+  goalHubs: z
+    .array(z.strictObject({ id: slug, label: z.string().min(1), blurb: z.string().min(1), categoryIds: z.array(slug).min(1), tools: z.array(z.enum(['achievements', 'map'])).optional() }))
+    .optional(),
+  /**
    * Game modes the guide can filter by (e.g. Story Mode, GTA Online). A mode that isn't out yet is listed with
    * available: false and a sourced note, so the filter can say so honestly instead of showing an empty list.
    */

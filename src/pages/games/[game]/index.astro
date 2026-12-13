@@ -17,6 +17,14 @@ const guidesHref = `/games/${game.id}/guides/`;
 const allQuests = game.guideCategories.map((c) => ({ ...c, count: entries.filter((e) => e.category === c.id).length }));
 const quests = allQuests.filter((q) => q.count > 0);
 const soon = allQuests.filter((q) => q.count === 0);
+// Goal hubs (game.json goalHubs) group the quest board; sections not in a hub follow under "More guides".
+const hubs = game.goalHubs ?? [];
+const hubGroups = hubs.length
+  ? [
+      ...hubs.map((hub) => ({ hub: hub as { id: string; label: string; blurb: string } | null, quests: hub.categoryIds.map((id) => quests.find((q) => q.id === id)).filter((q): q is (typeof quests)[number] => !!q) })),
+      { hub: { id: 'more', label: 'More guides', blurb: '' }, quests: quests.filter((q) => !hubs.some((h) => h.categoryIds.includes(q.id))) },
+    ].filter((g) => g.quests.length)
+  : [{ hub: null, quests }];
 const ideas = nextUpIdeas(game.id);
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
@@ -44,17 +52,23 @@ const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US'
 
     <section class="block" aria-labelledby="quests-h">
       <div class="head-row"><h2 id="quests-h">Quest board</h2><a href={guidesHref}>All guides →</a></div>
-      <ul class="quests">
-        {quests.map((q) => (
-          <li>
-            <a href={`${guidesHref}${q.id}/`}>
-              <span class="q-title">{q.label}</span>
-              <span class="small muted">{q.blurb}</span>
-              <span class="badge-px">{`${q.count} entr${q.count > 1 ? 'ies' : 'y'}`}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {hubGroups.map((g) => (
+        <div class="hub-group">
+          {g.hub && <h3 class="hub-h3"><a href={`${guidesHref}#goal-${g.hub.id}`}>{g.hub.label}</a></h3>}
+          {g.hub?.blurb && <p class="small muted hub-blurb">{g.hub.blurb}</p>}
+          <ul class="quests">
+            {g.quests.map((q) => (
+              <li>
+                <a href={`${guidesHref}${q.id}/`}>
+                  <span class="q-title">{q.label}</span>
+                  <span class="small muted">{q.blurb}</span>
+                  <span class="badge-px">{`${q.count} entr${q.count > 1 ? 'ies' : 'y'}`}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       {soon.length > 0 && <p class="soon-line small muted">Coming as we verify them: {soon.map((q) => q.label).join(', ')}.</p>}
     </section>
 
@@ -94,6 +108,11 @@ const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US'
   .quests .badge-px { margin-top: auto; align-self: flex-start; }
   .q-title { font: 700 19px/1.2 'Space Grotesk', var(--body); }
   .soon-line { margin: 14px 0 0; }
+  .hub-group { margin: 22px 0 0; }
+  .hub-h3 { margin: 0 0 2px; font-size: 20px; }
+  .hub-h3 a { color: var(--vc-pearl); text-decoration: none; }
+  .hub-h3 a:hover { color: var(--vc-sunset); text-decoration: underline; }
+  .hub-blurb { margin: 0; max-width: 70ch; }
   .how h2 { font-size: 24px; }
   .how ol { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
   .how li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
