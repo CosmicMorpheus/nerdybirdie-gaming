@@ -13012,32 +13012,71 @@
     "gameId": "gta-vi",
     "slug": "secret-hell-hole",
     "category": "secrets",
-    "title": "The party at the \"Hell Hole\" in Port Gellhorn",
-    "summary": "A late-night house party in northern Port Gellhorn goes very wrong, in the best way. The reward is a permanent health boost and a unique gun. It's one of the game's biggest secrets.",
+    "title": "The metalhead house party in Port Gellhorn",
+    "summary": "Two friendly metalheads in a red-lit garage invite you to a party that goes very, very wrong, in the best way. Survive it for a permanent health boost, a unique shotgun, new clothes and a van. It's one of the game's best secrets.",
     "steps": [
-      "Finish Chapter 2 first.",
-      "Between midnight and 4 AM, go to northern Port Gellhorn. Look for a yellow house with a red-lit garage and a \"Welcome to the Hell Hole\" sign.",
-      "Talk to the partygoers: choose \"Having Fun?\", sit down for a beer, then \"It's Good\". Wait for Steve's van and choose \"Get In\".",
-      "At the bonfire, hold L2/LT to stare into it. Have your best weapons and armour ready."
+      "Finish Chapter 2 first. It isn't missable, so there's no rush.",
+      "Go to the yellow house on Gellhorn Ave in northern Port Gellhorn at night. The right moment is when the garage is open, lit red and playing heavy metal. Around midnight is the safe bet: VGC says midnight to 4 AM, Push Square says from about 8 PM.",
+      "Chat with the two metalheads and have a beer with them. VGC's dialogue path: \"Having Fun?\", sit down, then \"It's Good\".",
+      "When their friend's van pulls up, get in.",
+      "At the bonfire, hold L2/LT to stare into it. Bring your best weapons (a shotgun helps) and armour.",
+      "Died? You can try again: go back to the house at night, or return to the bonfire (see the spoiler notes for how)."
     ],
-    "facts": [],
+    "facts": [
+      {
+        "label": "Available from",
+        "value": "After Chapter 2 (not missable)"
+      },
+      {
+        "label": "Time",
+        "value": "Night; around midnight (sources differ: from ~8 PM vs midnight to 4 AM)"
+      },
+      {
+        "label": "Sign on the house",
+        "value": "VGC: \"Welcome to the Hell Hole\"; Push Square: \"Welcome to the Hellhouse\""
+      }
+    ],
     "chapter": 2,
     "mode": "story",
     "spoilerLevel": "major",
     "details": {
-      "summary": "You fight waves of demons. The boss's health bar stays black (invulnerable) until the headless demons it summons explode near it, so keep moving and lure them in.",
+      "summary": "You wake up in hell. Fast demons rush you and slow ones walk, so shoot the fast ones first. The boss stays put and summons goats and exploding demons; you can only hurt him when his health bar at the bottom turns from black to red.",
       "steps": [
-        "Afterwards, collect the Hellspawn Comshot 12 by the throne.",
-        "You also get a Circles of Hell shirt and demon tattoos."
+        "Clear the goats and exploding demons while the bar is black, then unload on the boss when it goes red.",
+        "Retry: at the bonfire (North Kelly County) at night, eat the mushrooms on the carved wooden chair and stare into the fire again.",
+        "Rewards: a permanent max Health boost, the Circles of Hell top and a demon tattoo (get it inked at any parlour). The Hellspawn Comshot 12 shotgun is on the carved chair next to where you wake up.",
+        "Go back to the house afterwards: the Circles of Hell Youga van is parked outside, unlocked. Scan it for the standout-vehicles list and register it at a Pay 'n' Spray if you want to keep it."
       ]
     },
-    "verification": "unconfirmed",
+    "verification": "confirmed",
     "sources": [
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: Satan Walkthrough & How to Kill the Devil",
+        "url": "https://www.pushsquare.com/guides/gta-6-satan-walkthrough",
+        "checkedAt": "2026-12-13",
+        "supports": "Start, timing (from ~8 PM), the fight, all rewards, the van and retries"
+      },
       {
         "publisher": "VGC",
         "title": "GTA 6 Hell Mission Guide: How to get a permanent health boost",
         "url": "https://www.videogameschronicle.com/guide/gta-6-hell-mission-guide-how-to-get-a-permanent-health-boost/",
-        "checkedAt": "2026-12-07"
+        "checkedAt": "2026-12-07",
+        "supports": "Start, timing (midnight to 4 AM), dialogue choices, the fight and rewards"
+      },
+      {
+        "publisher": "GamesRadar+",
+        "title": "All GTA 6 stat boost missions",
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-increase-stats-missions/",
+        "checkedAt": "2026-12-13",
+        "supports": "Around midnight, garage open and lit red, mushrooms for retries, permanent health boost"
+      },
+      {
+        "publisher": "Push Square",
+        "title": "GTA 6: All Permanent Stat Boosts & How to Get Them",
+        "url": "https://www.pushsquare.com/guides/gta-6-permanent-stat-boosts",
+        "checkedAt": "2026-12-13",
+        "supports": "Permanent Health boost; Chapter 2 onwards; not missable"
       },
       {
         "publisher": "VGC",
@@ -13046,7 +13085,7 @@
         "checkedAt": "2026-12-07"
       }
     ],
-    "platformNote": "Details from VGC's guide and its round-up of paranormal missions (same publisher).",
+    "platformNote": "Confirmed by two independent guides (VGC and Push Square), with GamesRadar agreeing on the time and the health boost. They differ on the start time and the sign's wording, shown above. The van also appears in IGN's standout-vehicle list (see Rare vehicles). IGN has no page for the quest itself that we could read: its site refused our requests on 2026-12-13.",
     "gameVersion": null,
     "mapPinIds": [],
     "objectiveIds": [],
@@ -13058,13 +13097,13 @@
         "chaos"
       ]
     },
-    "where": "Northern Port Gellhorn",
+    "where": "Yellow house on Gellhorn Ave, northern Port Gellhorn",
     "needs": [
       "Chapter 2 finished",
-      "Midnight to 4 AM",
+      "Night (around midnight)",
       "Weapons and armour"
     ],
-    "reward": "Permanent health boost and a unique gun"
+    "reward": "Permanent health boost, a unique shotgun, clothes and a van"
   },
   {
     "id": "gta-vi:entry:secret-capri-pentagram",

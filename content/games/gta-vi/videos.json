@@ -333,5 +333,25 @@
         "verified": false
       }
     ]
+  },
+  {
+    "id": "gravegaming-metalhead-party-bwx6zveyiza",
+    "url": "https://www.youtube.com/watch?v=BWX6zvEyizA",
+    "title": "Port Gellhorn metalhead party walkthrough (GRAVE GAMING)",
+    "creator": "GRAVE GAMING",
+    "channelUrl": "https://www.youtube.com/@GRAVEGAMING",
+    "spoilerLevel": "major",
+    "status": "review",
+    "availability": "unknown",
+    "checkedAt": null,
+    "notes": "Supplied by the site owner on 2026-12-13 for the Port Gellhorn party secret. Title and channel checked with YouTube oEmbed on 2026-12-13. The creator's title names the boss, so we show our own spoiler-safe label. The video and its description could not be opened from the build environment (YouTube asked for a captcha), so it has not been watched and the start time is unknown (0). Approve after watching.",
+    "moments": [
+      {
+        "target": "gta-vi:entry:secret-hell-hole",
+        "start": 0,
+        "label": "The metalhead house party, start to finish",
+        "verified": false
+      }
+    ]
   }
 ]
