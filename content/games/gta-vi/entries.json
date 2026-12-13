@@ -14556,6 +14556,88 @@
     ]
   },
   {
+    "id": "gta-vi:entry:secret-martha-and-lyle",
+    "gameId": "gta-vi",
+    "slug": "secret-martha-and-lyle",
+    "category": "secrets",
+    "title": "Martha and Lyle: the game's Bonnie and Clyde hideouts",
+    "summary": "An outlaw couple's two hideouts in Lummox County: a shot-up cabin in Moreau and a shed off Rockledge Rd near Bonanza. Between them you get two unique guns, their getaway car, $500 and a cheat.",
+    "steps": [
+      "The cabin: an isolated cabin in Moreau with a bullet-riddled entrance. Go round the back, down into the cellar, and inspect the fireplace for Martha's 1922 pistol and $500. A collectible card lies on the cabin floor.",
+      "The car: Martha's Vamos, a Declasse muscle car, waits in an abandoned shed at the end of a road off Rockledge Rd, Bonanza, beside a house on a ledge. It's unlocked.",
+      "Open the trunk before you drive off: Lyle's H&L .38 revolver is inside.",
+      "Finding the car unlocks the Cataclysm cheat (it shows up through the Progress menu).",
+      "Register the Vamos at a Pay 'n' Spray to keep it, or sell it for about $1,510.",
+      "Take a look around the shed before you leave: a scrapbook, newspaper cuttings and wall drawings tell the couple's story. A letter at the Rusty Willis Jr. Hunting Supplies Ammu-Nation adds to it."
+    ],
+    "facts": [
+      {
+        "label": "Area",
+        "value": "Lummox County (Moreau and Bonanza)"
+      },
+      {
+        "label": "Weapons",
+        "value": "Martha's 1922, Lyle's H&L .38"
+      }
+    ],
+    "chapter": null,
+    "mode": "story",
+    "spoilerLevel": "minor",
+    "details": {
+      "summary": "Martha Washington and Lyle McKenzie were a 1960s outlaw couple in the GTA universe, a deliberate nod to Bonnie and Clyde (and to Jason and Lucia). A plaque in the cabin remembers two officers, Daniel Corman and Chris Deponte, who died trying to stop them.",
+      "steps": [
+        "The scrapbook says they met much the way Jason and Lucia did, swapped guns as a token (the revolver was Martha's first), made their name robbing a Capri liquor truck and then hit the Druthers State Bank.",
+        "Martha's letter in the Ammu-Nation suggests her own mother tipped off the sheriff about the bank job, which sent them to the cabin.",
+        "A body with a missing leg lies in the shed. It isn't confirmed whose it is, but it hints that at least one of them didn't get away. The car's 1974 registration muddies the plaque's story that they fled the country in the 1960s."
+      ]
+    },
+    "verification": "unconfirmed",
+    "sources": [
+      {
+        "publisher": "GTABase",
+        "title": "How to Get Bonnie and Clyde's Car and Weapons in GTA 6",
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-get-bonnie-and-clydes-car-and-weapons-in-gta-6",
+        "checkedAt": "2026-12-13",
+        "supports": "Cabin, fireplace, trunk, story clues"
+      },
+      {
+        "publisher": "IGN",
+        "title": "Standout Vehicles",
+        "url": "https://www.ign.com/wikis/gta-6/Standout_Vehicles",
+        "checkedAt": "2026-11-26",
+        "supports": "Martha's Vamos location and sell value"
+      },
+      {
+        "publisher": "PC Gamer",
+        "title": "Here's every cheat in GTA 6",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/",
+        "checkedAt": "2026-12-13",
+        "supports": "Cataclysm cheat unlocked by Martha's Vamos"
+      },
+      {
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Weapons",
+        "url": "https://www.powerpyx.com/gta-6-all-weapons/",
+        "checkedAt": "2026-12-13",
+        "supports": "Martha's 1922 and Lyle's H&L .38 exist"
+      }
+    ],
+    "platformNote": null,
+    "gameVersion": null,
+    "mapPinIds": [],
+    "objectiveIds": [],
+    "status": "published",
+    "where": "Moreau cabin, then a shed off Rockledge Rd, Bonanza (Lummox County)",
+    "reward": "Martha's 1922 pistol, Lyle's H&L .38, Martha's Vamos, $500 and the Cataclysm cheat",
+    "play": {
+      "time": "hour",
+      "moods": [
+        "explore",
+        "spooky"
+      ]
+    }
+  },
+  {
     "id": "gta-vi:entry:secret-marbelle-hotel",
     "gameId": "gta-vi",
     "slug": "secret-marbelle-hotel",

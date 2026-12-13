@@ -373,5 +373,25 @@
         "verified": false
       }
     ]
+  },
+  {
+    "id": "robbinrams-bonnie-clyde-hideout-uvtfchsdfbq",
+    "url": "https://www.youtube.com/watch?v=uvTfcHsdfBQ",
+    "title": "The secret Bonnie and Clyde hideout (Robbin Rams)",
+    "creator": "Robbin Rams",
+    "channelUrl": "https://www.youtube.com/@RobbinRams",
+    "spoilerLevel": "minor",
+    "status": "review",
+    "availability": "unknown",
+    "checkedAt": null,
+    "notes": "Supplied by the site owner on 2026-12-13. Title (\"I Found the Secret Bonnie & Clyde Hideout in GTA 6\") and channel checked with YouTube oEmbed on 2026-12-13. Not watched from the build environment, so the start time is unknown (0) and nothing in the entry comes from it. Marked Mild because the hideout's story clues may be shown. Approve after watching.",
+    "moments": [
+      {
+        "target": "gta-vi:entry:secret-martha-and-lyle",
+        "start": 0,
+        "label": "Martha and Lyle's hideouts, start to finish",
+        "verified": false
+      }
+    ]
   }
 ]
