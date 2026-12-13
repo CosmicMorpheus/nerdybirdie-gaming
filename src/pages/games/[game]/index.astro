@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CozmcInline from '../../../components/CozmcInline.astro';
+import { CREW_CALLOUTS } from '../../../config';
 import NextUp from '../../../islands/NextUp';
 import { games, getGame, getPlatform, mapData, nextUpIdeas, publicEntries, publicObjectives, sourcesFor } from '../../../lib/content/load';
 
@@ -68,7 +69,7 @@ const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US'
       <p class="small muted">Spoiler-free by default. Saved on this device, no sign-up. <a href="/progress/#move">Continue in another browser</a>.</p>
     </section>
 
-    <CozmcInline text={`Playing ${game.shortTitle}? Swap tips with the community.`} />
+    <CozmcInline text={`Playing ${game.shortTitle}? Swap tips with the community.`} crew={CREW_CALLOUTS[game.id]} />
   </div>
 </Base>
 <style>

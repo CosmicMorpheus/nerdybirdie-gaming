@@ -17,6 +17,23 @@ export const COZMC = {
   gtaHelpChannel: '',
 } as const;
 
+/**
+ * Crew callout per game, shown in the COZMC strip at the foot of the game page, the guide index and every guide section
+ * (docs/COMMUNITY_PLAN.md). Uses the central invite above. Stage "interest" = case 1: Rockstar has confirmed no
+ * invite-only sessions or community servers, so the copy promises no lobby, server or spot. Move to a later stage only
+ * after an official Rockstar announcement and founder approval, recorded in docs/DECISIONS.md.
+ */
+export interface CrewCallout { stage: 'interest'; title: string; text: string; button: string; note: string }
+export const CREW_CALLOUTS: Readonly<Record<string, CrewCallout>> = {
+  'gta-vi': {
+    stage: 'interest',
+    title: 'Find your GTA crew.',
+    text: 'Join the COZMC Discord to trade tips, meet players on your platform, and hear about future crew nights.',
+    button: 'Join the COZMC Discord',
+    note: 'Optional: every guide here stays free and works without joining.',
+  },
+};
+
 /** The future central Nerdy Birdie site. Hidden everywhere until the founder supplies it. */
 export const PARENT_SITE_URL = 'https://nerdy-birdie.com/';
 

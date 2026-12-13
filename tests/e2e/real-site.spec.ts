@@ -81,6 +81,35 @@ test('@phone mobile menu has both community links', async ({ page }) => {
   await expect(sheet.getByRole('link', { name: /Explore COZMC.US/ })).toHaveAttribute('href', 'https://cozmc.us/');
 });
 
+test('@phone GTA VI crew callout: exact copy, central invite, optional, after the guide', async ({ page }) => {
+  for (const path of ['/games/gta-vi/', '/games/gta-vi/guides/', '/games/gta-vi/guides/tips/']) {
+    await page.goto(REAL + path);
+    const c = page.locator('aside.cz-inline.crew');
+    await expect(c, path).toHaveCount(1);
+    await expect(c.getByRole('heading', { level: 2 })).toHaveText('Find your GTA crew.');
+    await expect(c).toContainText('Join the COZMC Discord to trade tips, meet players on your platform, and hear about future crew nights.');
+    await expect(c).toContainText('Optional: every guide here stays free and works without joining.');
+    expect(await c.innerText(), `${path}: no promises`).not.toMatch(/guarantee|server|reserve|lobby/i);
+    const join = c.getByRole('link', { name: /^Join the COZMC Discord/ });
+    await expect(join).toHaveAttribute('href', 'https://discord.gg/VBeBE7MSSq');
+    await expect(join).toHaveAttribute('target', '_blank');
+    await expect(join).toHaveAttribute('rel', /noopener/);
+    await expect(c.getByRole('link', { name: /^cozmc\.us/ })).toHaveAttribute('href', 'https://cozmc.us/');
+    const h1 = await page.locator('h1').boundingBox();
+    const box = await c.boundingBox();
+    expect(box!.y, `${path}: callout sits below the page content`).toBeGreaterThan(h1!.y + 200);
+  }
+  // The guide works without joining: entries show and open with no Discord step.
+  await page.goto(REAL + '/games/gta-vi/guides/tips/');
+  const first = page.locator('li.entry').first();
+  await first.getByRole('button', { name: /More details/ }).click();
+  await expect(first.locator('summary', { hasText: 'Sources and last checked' })).toBeVisible();
+  // Other pages keep the general strip.
+  await page.goto(REAL + '/games/gta-vi/achievements/');
+  await expect(page.locator('aside.cz-inline.crew')).toHaveCount(0);
+  await expect(page.locator('aside.cz-inline')).toHaveCount(1);
+});
+
 test('real guide entries: every entry cites a source with a check date', async ({ page }) => {
   await page.goto(REAL + '/games/gta-vi/guides/tips/');
   const entries = page.locator('li.entry');

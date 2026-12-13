@@ -6,7 +6,7 @@ import MapChecklist from '../../../../islands/MapChecklist';
 import SpotChecklist from '../../../../islands/SpotChecklist';
 import Discoveries from '../../../../islands/Discoveries';
 import NextUp from '../../../../islands/NextUp';
-import { DISCOVERY_FEED, DISCOVERY_SECTIONS } from '../../../../config';
+import { DISCOVERY_FEED, DISCOVERY_SECTIONS, CREW_CALLOUTS } from '../../../../config';
 import { creatorsFor, games, guidePlatforms, mapData, nextUpIdeas, publicEntries, videosFor, entryMapLinks } from '../../../../lib/content/load';
 
 export function getStaticPaths() {
@@ -60,7 +60,7 @@ const hasCreators = creatorsFor(game.id).length > 0;
       <a class="btn btn-quiet" href={`/games/${game.id}/guides/`}>← Quest board</a>
       {next && <a class="btn btn-primary" href={`/games/${game.id}/guides/${next.id}/`}>Next: {next.label} →</a>}
     </nav>
-    <CozmcInline text="Know something we're missing? Tell the community." />
+    <CozmcInline text="Know something we're missing? Tell the community." crew={CREW_CALLOUTS[game.id]} />
   </div>
 </Base>
 <style>
