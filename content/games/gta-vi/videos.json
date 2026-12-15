@@ -361,16 +361,16 @@
     "creator": "TheGigaDad",
     "channelUrl": "https://www.youtube.com/@TheGigaDad",
     "spoilerLevel": "none",
-    "status": "review",
-    "availability": "unknown",
-    "checkedAt": null,
-    "notes": "Supplied by the site owner on 2026-12-13. Title and channel checked with YouTube oEmbed on 2026-12-13 (\"The BEST Trucks and Off-Road Vehicles in GTA 6! (Locations & Best Upgrades)\"). Not watched from the build environment, so the start time is unknown (0) and the upgrade advice in it is not used in any entry. Approve after watching.",
+    "status": "approved",
+    "availability": "available",
+    "checkedAt": "2026-12-15",
+    "notes": "Supplied by the site owner on 2026-12-13. Title and channel checked with YouTube oEmbed on 2026-12-13 (\"The BEST Trucks and Off-Road Vehicles in GTA 6! (Locations & Best Upgrades)\"). Not watched from the build environment, so the start time is unknown (0) and the upgrade advice in it is not used in any entry. Approved by the site owner on 2026-12-15 (moment starts at 0:00, the start of the video). Nothing in our entries comes from the video.",
     "moments": [
       {
         "target": "gta-vi:entry:vehicles-standout-trucks-vans",
         "start": 0,
         "label": "Best trucks and off-roaders, where to find them and what to upgrade",
-        "verified": false
+        "verified": true
       }
     ]
   },
@@ -381,16 +381,16 @@
     "creator": "Robbin Rams",
     "channelUrl": "https://www.youtube.com/@RobbinRams",
     "spoilerLevel": "minor",
-    "status": "review",
-    "availability": "unknown",
-    "checkedAt": null,
-    "notes": "Supplied by the site owner on 2026-12-13. Title (\"I Found the Secret Bonnie & Clyde Hideout in GTA 6\") and channel checked with YouTube oEmbed on 2026-12-13. Not watched from the build environment, so the start time is unknown (0) and nothing in the entry comes from it. Marked Mild because the hideout's story clues may be shown. Approve after watching.",
+    "status": "approved",
+    "availability": "available",
+    "checkedAt": "2026-12-15",
+    "notes": "Supplied by the site owner on 2026-12-13. Title (\"I Found the Secret Bonnie & Clyde Hideout in GTA 6\") and channel checked with YouTube oEmbed on 2026-12-13. Not watched from the build environment, so the start time is unknown (0) and nothing in the entry comes from it. Marked Mild because the hideout's story clues may be shown. Approved by the site owner on 2026-12-15 (moment starts at 0:00, the start of the video). Nothing in our entries comes from the video.",
     "moments": [
       {
         "target": "gta-vi:entry:secret-martha-and-lyle",
         "start": 0,
         "label": "Martha and Lyle's hideouts, start to finish",
-        "verified": false
+        "verified": true
       }
     ]
   }
