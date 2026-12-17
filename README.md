@@ -3,8 +3,7 @@
 Free, spoiler-safe game guides and trackers — walkthroughs, maps, checklists and achievement trackers — starting with Grand Theft Auto VI.
 A product of **Nerdy Birdie LLC**, credited in the footer and on the About page.
 
-**Status (27 Nov 2026):** built as the public version at https://gameguides-nerdy-birdie.live, **password-protected**, not indexed.
-This branch adds the ecosystem-alignment changes (`docs/ARCHITECTURE_AUDIT_2026-11-27.md`); not deployed.
+**Status:** see the latest deploy rows in `docs/DECISIONS.md`.
 
 ## Mission
 

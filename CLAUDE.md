@@ -1,5 +1,20 @@
 # Claude Code project instructions — Nerdy Birdie Gaming
 
+## Start of every session
+Before editing, check and say:
+1. **Repo:** `CosmicMorpheus/nerdybirdie-gaming`, not COZMC. It is public: anything committed here is public.
+2. **Branch and changes:** `git status -sb`, then compare with `origin/main` and with the branch@commit in the latest deploy row of `docs/DECISIONS.md`. Name the branch, how far it is from both, and anything uncommitted or unpushed.
+3. **Where it goes:** both sites are upload deploys, each needs the founder's go-ahead, and each deploy is logged in `docs/DECISIONS.md` (deploy ID, commit, rollback target).
+
+   | Target | Netlify project | Address |
+   |---|---|---|
+   | Live (password on) | nerdybirdiegameguides | https://gameguides-nerdy-birdie.live |
+   | Test (password on) | nerdybirdie-guides-staging | https://nerdybirdie-guides-staging.netlify.app |
+
+4. **Paid guides:** production builds keep `PUBLIC_PAYWALL` unset; only the test site sets it.
+5. **Passwords:** never write a password, or a founder message that contains one, into files, commit messages or the decision log. Write "changed (shared in chat only)".
+6. **New branches** say what they do: `feature/<topic>`, `fix/<topic>`, `docs/<topic>`. Leave existing branch names as they are.
+
 ## Mission and authority
 Build a standalone premium, independent gaming companion starting with GTA VI; reusable across games and platforms. Founder owns product, branding, release, spending and integration decisions. Read `00_READ_ME_FIRST.md`, `01_START_CLAUDE_HERE.md` and the four specs in `docs/` before changing code. Latest product spec supersedes original reference. Keep a short decision log and milestone status; never claim a test or verification was performed unless it was.
 
